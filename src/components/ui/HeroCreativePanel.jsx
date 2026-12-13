@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import PortfolioTilt from "./PortfolioTilt";
 import { mediaPreview } from "../../lib/mediaPreview";
 const ideas = [
@@ -45,10 +45,7 @@ export default function HeroCreativePanel({ profile }) {
       </div>
       <div className="hero-idea-board">
         <div className="hero-idea-top">
-          <span className="eyebrow">
-            <Sparkles size={13} />
-            The idea room
-          </span>
+          <span className="eyebrow">The idea room</span>
           <div aria-label="Explore the creative process">
             {ideas.map((item, index) => (
               <button

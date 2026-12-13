@@ -11,7 +11,6 @@ import {
   X,
   Check,
   User,
-  Sparkles,
   Code2,
   FileJson,
 } from "lucide-react";
@@ -424,7 +423,7 @@ const ManageAbout = () => {
                     )}
                     {item.funFacts?.length > 0 && (
                       <div className="badge badge-outline gap-1">
-                        <Sparkles size={12} /> {item.funFacts.length} fun facts
+                        {item.funFacts.length} fun facts
                       </div>
                     )}
                   </div>
@@ -437,7 +436,6 @@ const ManageAbout = () => {
                           key={i}
                           className="badge badge-secondary badge-sm gap-1"
                         >
-                          <Sparkles size={10} />
                           {fact}
                         </span>
                       ))}

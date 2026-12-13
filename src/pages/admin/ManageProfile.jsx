@@ -15,7 +15,6 @@ import {
   Twitter,
   Instagram,
   Youtube,
-  Sparkles,
   Info,
   CheckCircle,
 } from "lucide-react";
@@ -107,7 +106,6 @@ const ManageProfile = () => {
           />
         </div>
         <div className="badge badge-primary badge-lg gap-2 px-4 py-3 shadow-md">
-          <Sparkles size={14} />
           Portfolio Admin
         </div>
       </div>

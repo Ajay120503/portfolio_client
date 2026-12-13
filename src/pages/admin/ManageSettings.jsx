@@ -14,7 +14,6 @@ import {
   Globe,
   Search,
   Link2,
-  Sparkles,
   ShieldAlert,
   Menu,
 } from "lucide-react";
@@ -144,7 +143,6 @@ const ManageSettings = () => {
           />
         </div>
         <div className="badge badge-primary badge-lg gap-2 px-4 py-3 shadow-md">
-          <Sparkles size={14} />
           Admin Panel
         </div>
       </div>

@@ -10,7 +10,6 @@ import {
   Trash2,
   X,
   Check,
-  Sparkles,
   DollarSign,
   Layers3,
   Tag,
@@ -145,9 +144,6 @@ const ManageServices = () => {
       {showForm && (
         <div className="card bg-base-100/80 backdrop-blur-sm public-card rounded-3xl p-6 md:p-8 shadow-xl">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-              <Sparkles size={24} />
-            </div>
             <div>
               <h3 className="text-xl font-bold">
                 {editing ? "Edit Service" : "Add Service"}
@@ -359,9 +355,6 @@ const ManageServices = () => {
         </div>
       ) : (
         <div className="card bg-base-100/60 backdrop-blur-sm public-card rounded-3xl p-16 text-center">
-          <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-            <Sparkles size={42} className="text-primary" />
-          </div>
           <h3 className="text-xl font-bold mb-2">No services added yet</h3>
           <p className="text-base-content/65 max-w-md mx-auto">
             Add your first service offering to showcase what you provide.
