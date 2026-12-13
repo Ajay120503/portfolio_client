@@ -1,6 +1,5 @@
 import HeroCreativePanel from "../../components/ui/HeroCreativePanel";
 import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
-import BlurText from "../../components/reactbits/BlurText";
 import { ServicesSection } from "./Services";
 import { EducationSection } from "./Education";
 import ProjectShowcase from "../../components/ui/ProjectShowcase";
@@ -93,34 +92,13 @@ export default function Home() {
           ) : hasProfile ? (
             <section className="hero-layout">
               <motion.div {...reveal}>
-                <div className="flex items-center gap-3">
-                  <span className="w-6 h-px bg-primary" />
-                  <p className="eyebrow">
-                    {profile?.tagline || "Developer & creative thinker"}
-                  </p>
-                </div>
-                <h1
-                  className="hero-heading"
-                  aria-label="Good ideas. Bold execution."
-                >
-                  <BlurText
-                    text="Good ideas."
-                    trigger="load"
-                    delay={70}
-                    distance={20}
-                    blur={6}
-                    stepDuration={0.2}
-                  />
-                  <BlurText
-                    text="Bold execution."
-                    trigger="load"
-                    className="text-primary"
-                    delay={70}
-                    distance={20}
-                    blur={6}
-                    stepDuration={0.2}
-                  />
-                </h1>
+                <PublicSectionHeading
+                  as="h1"
+                  kicker={profile?.tagline || "Developer & creative thinker"}
+                  title="Good ideas."
+                  accent="Bold execution."
+                  className="home-page-heading"
+                />
                 {profile?.fullName && (
                   <p className="text-lg font-medium mb-3">
                     Hi, I’m {profile.fullName}.

@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -9,7 +10,6 @@ import {
   Lock,
   Mail,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useSettings } from "../../hooks/usePortfolioData";
@@ -86,13 +86,12 @@ const Login = () => {
               </span>
             </div>
 
-            <h1 className="mb-3 text-4xl font-black leading-tight bg-primary/10   text-primary">
-              Welcome Back
-            </h1>
-            <p className="mx-auto max-w-sm leading-relaxed text-base-content/65">
-              Sign in to manage your portfolio, projects, experience, skills,
-              and website settings.
-            </p>
+            <AdminPageHeading
+              kicker="Portfolio workspace"
+              title="Welcome Back"
+              description="Sign in to manage your portfolio, projects, experience, skills, and website settings."
+              className="admin-heading--centered"
+            />
           </div>
 
           <div className="px-8 py-8">

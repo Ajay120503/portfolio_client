@@ -229,22 +229,15 @@ export const EditsSection = ({ showHero = true }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="mb-16 text-center"
+            className="public-page-heading"
           >
-            <div className="relative z-10 inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-primary/10   text-primary mb-6 shadow-xl backdrop-blur-sm">
-              <Camera size={44} />
-            </div>
             <PublicSectionHeading
               as="h1"
               kicker="The creative playground"
               title="Creative"
               accent="Edits"
+              description="A curated showcase of photo edits, video productions, and creative work. Click any piece to explore, like your favorites, and get inspired."
             />
-            <p className="max-w-2xl mx-auto text-base sm:text-lg text-base-content/70 leading-relaxed">
-              A curated showcase of photo edits, video productions, and creative
-              work. Click any piece to explore, like your favorites, and get
-              inspired.
-            </p>
           </motion.div>
         )}
 

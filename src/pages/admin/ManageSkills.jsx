@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
@@ -10,7 +11,6 @@ import {
   X,
   Check,
   Layers3,
-  Sparkles,
   Code2,
   Database,
   Server,
@@ -163,15 +163,12 @@ const ManageSkills = () => {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="admin-page-header">
         <div>
-          <h2 className="text-3xl font-black flex items-center gap-2 bg-primary/10   text-primary">
-            <Sparkles className="text-primary" size={28} />
-            Manage Skills
-          </h2>
-          <p className="text-base-content/65 mt-1">
-            Organize and showcase your technical expertise
-          </p>
+          <AdminPageHeading
+            title="Manage Skills"
+            description="Organize and showcase your technical expertise"
+          />
         </div>
         <button
           onClick={() => (showForm ? cancelForm() : setShowForm(true))}

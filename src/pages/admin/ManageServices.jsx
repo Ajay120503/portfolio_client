@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
@@ -13,7 +14,6 @@ import {
   DollarSign,
   Layers3,
   Tag,
-  Star,
 } from "lucide-react";
 
 import { servicesAPI } from "../../api";
@@ -123,15 +123,12 @@ const ManageServices = () => {
   return (
     <div className="space-y-8">
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="admin-page-header">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
-            <Sparkles className="text-primary" size={28} />
-            Manage Services
-          </h2>
-          <p className="text-base-content/65 mt-1 text-sm">
-            Create, edit, and organize your offered services.
-          </p>
+          <AdminPageHeading
+            title="Manage Services"
+            description="Create, edit, and organize your offered services."
+          />
         </div>
         <button
           onClick={() => (showForm ? closeForm() : setShowForm(true))}

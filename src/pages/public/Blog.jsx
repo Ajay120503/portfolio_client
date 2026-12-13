@@ -7,7 +7,6 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import {
-  BookOpen,
   Clock,
   Eye,
   FileText,
@@ -57,23 +56,15 @@ const Blog = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-8 sm:mb-10 md:mb-14"
+              className="public-page-heading"
             >
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-primary/10 text-primary mb-6">
-                <BookOpen size={40} />
-              </div>
-
               <PublicSectionHeading
                 as="h1"
                 kicker="Articles & ideas"
                 title="Notes from"
                 accent="the workbench."
+                description="Thoughts, tutorials, cybersecurity insights, and modern web development articles crafted with experience and passion."
               />
-
-              <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-base-content/70 leading-relaxed">
-                Thoughts, tutorials, cybersecurity insights, and modern web
-                development articles crafted with experience and passion.
-              </p>
             </motion.div>
 
             {/* STATS */}

@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
@@ -14,7 +15,6 @@ import {
   MapPin,
   Briefcase,
   Code2,
-  Award,
 } from "lucide-react";
 
 import { experienceAPI } from "../../api";
@@ -139,15 +139,12 @@ const ManageExperience = () => {
   return (
     <div className="space-y-8">
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="admin-page-header">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
-            <Briefcase className="text-primary" size={28} />
-            Manage Experience
-          </h2>
-          <p className="text-base-content/65 mt-1 text-sm">
-            Add and manage your work experience timeline
-          </p>
+          <AdminPageHeading
+            title="Manage Experience"
+            description="Add and manage your work experience timeline"
+          />
         </div>
         <button
           onClick={() => (showForm ? closeForm() : setShowForm(true))}

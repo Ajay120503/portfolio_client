@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import { Link } from "react-router-dom";
 import {
@@ -57,16 +58,12 @@ export default function Dashboard() {
   ];
   return (
     <div className="space-y-7">
-      <div className="flex flex-wrap justify-between items-end gap-4">
-        <div>
-          <p className="eyebrow mb-3">Your portfolio, at a glance</p>
-          <h1 className="text-3xl font-bold tracking-tight">
-            Workspace overview<span className="text-primary">.</span>
-          </h1>
-          <p className="text-sm text-base-content/65 mt-2">
-            A clear view of your content and the people reaching out.
-          </p>
-        </div>
+      <div className="admin-page-header">
+        <AdminPageHeading
+          kicker="Your portfolio, at a glance"
+          title="Workspace overview"
+          description="A clear view of your content and the people reaching out."
+        />
         <AsyncButton
           onClick={() => refetch()}
           busy={isFetching}

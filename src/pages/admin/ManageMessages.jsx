@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import { useDebouncedValue } from "../../hooks/useDebouncedValue";
 import Pagination from "../../components/ui/Pagination";
@@ -15,7 +16,6 @@ import {
   MessageSquare,
   ChevronRight,
   Inbox,
-  Sparkles,
 } from "lucide-react";
 import { contactAPI } from "../../api";
 import { ConfirmModal } from "../../components/ui/Modal";
@@ -84,12 +84,12 @@ const ManageMessages = () => {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div className="admin-page-header">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
-            <Mail className="text-primary" size={28} />
-            Inbox Messages
-          </h2>
+          <AdminPageHeading
+            title="Inbox Messages"
+            description="Read and manage conversations from your portfolio."
+          />
           <div className="flex items-center gap-3 mt-2 flex-wrap">
             <div className="badge badge-primary badge-lg gap-1 px-4 py-3">
               <MessageSquare size={14} />

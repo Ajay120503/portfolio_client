@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
@@ -15,7 +16,6 @@ import {
   Quote,
   Building2,
   User,
-  Sparkles,
 } from "lucide-react";
 
 import { testimonialsAPI } from "../../api";
@@ -117,15 +117,12 @@ const ManageTestimonials = () => {
   return (
     <div className="space-y-8">
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="admin-page-header">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
-            <Sparkles className="text-primary" size={28} />
-            Manage Testimonials
-          </h2>
-          <p className="text-base-content/65 mt-1 text-sm">
-            Add and manage client reviews & feedback
-          </p>
+          <AdminPageHeading
+            title="Manage Testimonials"
+            description="Add and manage client reviews & feedback"
+          />
         </div>
         <button
           onClick={() => (showForm ? closeForm() : setShowForm(true))}

@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import Pagination from "../../components/ui/Pagination";
 import { useState } from "react";
@@ -12,12 +13,9 @@ import {
   Check,
   Star,
   StarOff,
-  ExternalLink,
   Github,
   FolderOpen,
-  Sparkles,
   Globe,
-  Link2,
   Tag,
   Code2,
 } from "lucide-react";
@@ -149,15 +147,12 @@ const ManageProjects = () => {
   return (
     <div className="space-y-8">
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="admin-page-header">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
-            <Sparkles className="text-primary" size={28} />
-            Manage Projects
-          </h2>
-          <p className="text-base-content/65 mt-1 text-sm">
-            Create, edit and organize your portfolio projects.
-          </p>
+          <AdminPageHeading
+            title="Manage Projects"
+            description="Create, edit and organize your portfolio projects."
+          />
         </div>
         <button
           onClick={() => (showForm ? closeForm() : setShowForm(true))}

@@ -105,23 +105,15 @@ const Contact = () => {
               initial={{ opacity: 0, y: 35 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-10 sm:mb-12 md:mb-16"
+              className="public-page-heading"
             >
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-primary/10 text-primary mb-6">
-                <MessageSquare size={40} />
-              </div>
-
               <PublicSectionHeading
                 as="h1"
                 kicker="Get in touch"
                 title="A good idea"
                 accent="starts here."
+                description="Have a project idea, collaboration opportunity, or just want to say hello? I’d love to hear from you."
               />
-
-              <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-base-content/70 leading-relaxed">
-                Have a project idea, collaboration opportunity, or just want to
-                say hello? I’d love to hear from you.
-              </p>
             </motion.div>
 
             {/* MAIN GRID */}

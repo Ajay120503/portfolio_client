@@ -51,3 +51,7 @@ Education uses Depth Carousel for multiple records on desktop, with real text co
 ### About page identity dossier
 
 The About page uses an editorial profile spread: a typographic chapter heading, a portrait identity card, formatted biography, compact linked personal details, and a highlights strip populated from the existing About/Profile records. Personal notes cycle through saved fun facts with explicit previous/next controls. Empty optional groups are omitted. Availability appears only when enabled, and the résumé action is shown only when a stored résumé URL exists. The desktop portrait stays beside the story; mobile layouts stack into a full-width portrait and single-column details. No new data fields or animation dependencies are required.
+
+### Consistent page headings
+
+Public page titles share the Projects typography, kicker, accent, description, and responsive spacing through `PublicSectionHeading`, including About, Home, article and project details. Admin routes share `AdminPageHeading`, using the Overview typography and a static title with a lemon full stop. Toolbar actions stay in a wrapping `admin-page-header` so titles and actions remain readable on narrow screens.

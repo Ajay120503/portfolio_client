@@ -20,7 +20,7 @@ import Footer from "../../components/layout/Footer";
 import PortfolioTilt from "../../components/ui/PortfolioTilt";
 import SectionReveal from "../../components/ui/SectionReveal";
 import RichContent from "../../components/ui/RichContent";
-import BlurText from "../../components/reactbits/BlurText";
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import { SkeletonText } from "../../components/ui/Loader";
 import {
   useAbout,
@@ -206,11 +206,14 @@ export default function About() {
           ) : !hasContent ? (
             <section className="about-empty">
               <p className="eyebrow">About / A new chapter</p>
-              <h1>
-                {isError
-                  ? "A little trouble connecting."
-                  : "This chapter is being written."}
-              </h1>
+              <PublicSectionHeading
+                as="h1"
+                title={
+                  isError
+                    ? "A little trouble connecting."
+                    : "This chapter is being written."
+                }
+              />
               <p>
                 {isError
                   ? "The story couldn’t load. Please try again."
@@ -229,34 +232,12 @@ export default function About() {
           ) : (
             <>
               <header className="about-opener">
-                <div className="about-opener-meta">
-                  <p className="eyebrow">
-                    Portfolio / The person behind the work
-                  </p>
-                  <span>About — 01</span>
-                </div>
-                <div className="about-headline">
-                  <h1 aria-label={heading}>
-                    <BlurText
-                      text={heading}
-                      delay={65}
-                      blur={5}
-                      distance={18}
-                      stepDuration={0.2}
-                    />
-                  </h1>
-                  <svg
-                    className="about-asterisk"
-                    viewBox="0 0 100 100"
-                    aria-hidden="true"
-                  >
-                    <g stroke="currentColor" strokeWidth="2">
-                      <path d="M50 4v92M4 50h92M17 17l66 66M17 83l66-66" />
-                      <circle cx="50" cy="50" r="22" fill="#000" />
-                    </g>
-                    <circle cx="50" cy="50" r="6" fill="currentColor" />
-                  </svg>
-                </div>
+                <PublicSectionHeading
+                  as="h1"
+                  kicker="About / The person behind the work"
+                  title={heading}
+                  description={about?.subheading}
+                />
                 {(hasStory || details.length > 0 || facts.length > 0) && (
                   <nav
                     className="about-chapter-nav"

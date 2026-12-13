@@ -3159,3 +3159,92 @@ textarea::placeholder {
     font-size: 0.7rem;
   }
 }
+
+/* Shared page headings: Projects on public routes, Overview in the workspace. */
+.section-heading > div {
+  min-width: 0;
+  flex: 1;
+}
+.section-heading-title {
+  overflow-wrap: anywhere;
+}
+.section-heading-description {
+  flex: 0 1 22rem;
+  overflow-wrap: anywhere;
+}
+.home-page-heading {
+  margin-bottom: 2rem;
+}
+.section-heading--detail {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.section-heading--detail .section-heading-description {
+  flex: auto;
+  max-width: 48rem;
+}
+.about-opener > .section-heading {
+  margin-bottom: 2rem;
+}
+.admin-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+.admin-page-header > :first-child {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.admin-heading {
+  text-align: left;
+  min-width: 0;
+}
+.admin-heading-title {
+  font-size: clamp(1.65rem, 2.5vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--color-base-content);
+  overflow-wrap: anywhere;
+}
+.admin-heading-description {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #e7efb0a6;
+  max-width: 44rem;
+}
+.admin-heading--centered {
+  text-align: center;
+}
+.admin-heading--centered .admin-heading-description {
+  margin-inline: auto;
+}
+@media (max-width: 767px) {
+  .section-heading-description {
+    flex: auto;
+  }
+  .admin-page-header {
+    align-items: stretch;
+  }
+  .admin-page-header > :first-child {
+    flex-basis: 100%;
+  }
+  .admin-page-header > .flex {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .admin-page-header .input {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .admin-page-header input {
+    min-width: 0;
+    width: 100%;
+  }
+}

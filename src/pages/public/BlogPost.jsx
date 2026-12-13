@@ -1,3 +1,4 @@
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
@@ -13,7 +14,7 @@ import {
   Newspaper,
 } from "lucide-react";
 
-import RichContent from '../../components/ui/RichContent';
+import RichContent from "../../components/ui/RichContent";
 
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
@@ -52,9 +53,7 @@ const BlogPost = () => {
         <div className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
           <FileQuestion size={76} className="mb-5 text-primary/65" />
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3">
-            Post Not Found
-          </h2>
+          <PublicSectionHeading as="h1" title="Post Not Found" />
 
           <p className="text-base-content/65 max-w-md mb-8">
             The article you are looking for may have been removed or the URL
@@ -143,14 +142,13 @@ const BlogPost = () => {
               </div>
 
               {/* TITLE */}
-              <h1 className="public-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-4 sm:mb-6">
-                <span className="public-gradient-text">{post.title}</span>
-              </h1>
-
-              {/* EXCERPT */}
-              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-base-content/70 leading-relaxed mb-6 sm:mb-8 max-w-4xl">
-                {post.excerpt}
-              </p>
+              <PublicSectionHeading
+                as="h1"
+                kicker="Article"
+                title={post.title}
+                description={post.excerpt}
+                className="section-heading--detail"
+              />
 
               {/* META INFO */}
               <div className=" public-card rounded-2xl flex flex-wrap items-center justify-between gap-4 sm:gap-5 mb-8 sm:mb-10 p-5 sm:p-8">

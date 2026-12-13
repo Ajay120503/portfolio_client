@@ -1,4 +1,5 @@
-import RichContent from '../../components/ui/RichContent';
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
+import RichContent from "../../components/ui/RichContent";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
@@ -14,7 +15,6 @@ import {
   ChevronRight,
   FileQuestion,
   FileText,
-  FolderKanban,
   ImageIcon,
 } from "lucide-react";
 
@@ -59,9 +59,7 @@ const ProjectDetail = () => {
         <Navbar />
         <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 text-center">
           <FileQuestion size={72} className="mb-5 text-primary/65" />
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3">
-            Project not found
-          </h2>
+          <PublicSectionHeading as="h1" title="Project not found" />
           <p className="text-base-content/65 mb-6 max-w-md">
             The project you’re looking for doesn’t exist or may have been
             removed.
@@ -105,8 +103,7 @@ const ProjectDetail = () => {
             <div
               className="absolute inset-0 opacity-[0.04]"
               style={{
-                backgroundImage:
-                  "var(--color-primary)",
+                backgroundImage: "var(--color-primary)",
                 backgroundSize: "22px 22px",
               }}
             />
@@ -193,20 +190,13 @@ const ProjectDetail = () => {
               >
                 {/* Title block */}
                 <motion.div variants={fadeUp}>
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-5">
-                    <FolderKanban size={14} className="text-primary" />
-                    <span className="uppercase tracking-[0.2em] text-xs text-primary font-semibold">
-                      Project Showcase
-                    </span>
-                  </div>
-
-                  <h1 className="public-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-5 leading-tight">
-                    {project.title}
-                  </h1>
-
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-base-content/70 leading-relaxed max-w-4xl">
-                    {project.description}
-                  </p>
+                  <PublicSectionHeading
+                    as="h1"
+                    kicker="Project showcase"
+                    title={project.title}
+                    description={project.description}
+                    className="section-heading--detail"
+                  />
                 </motion.div>
 
                 {/* Meta row */}
@@ -321,8 +311,7 @@ const ProjectDetail = () => {
                           rel="noopener noreferrer"
                           className="btn rounded-2xl w-full justify-between border-none text-primary-content hover:brightness-110"
                           style={{
-                            background:
-                              "var(--color-primary)",
+                            background: "var(--color-primary)",
                           }}
                         >
                           <span className="flex items-center gap-2">

@@ -1,20 +1,20 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import { useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import {
+  Link as LinkIcon,
   Upload,
   Save,
   User,
-  Briefcase,
   Globe,
   Github,
   Linkedin,
   Twitter,
   Instagram,
   Youtube,
-  Link as LinkIcon,
   Sparkles,
   Info,
   CheckCircle,
@@ -99,15 +99,12 @@ const ManageProfile = () => {
   return (
     <div className="space-y-8">
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="admin-page-header">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
-            <User className="text-primary" size={28} />
-            Manage Profile
-          </h2>
-          <p className="text-base-content/65 mt-1 text-sm">
-            Customize your portfolio profile information
-          </p>
+          <AdminPageHeading
+            title="Manage Profile"
+            description="Customize your portfolio profile information"
+          />
         </div>
         <div className="badge badge-primary badge-lg gap-2 px-4 py-3 shadow-md">
           <Sparkles size={14} />

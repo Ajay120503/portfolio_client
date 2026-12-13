@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import Pagination from "../../components/ui/Pagination";
 import { useState } from "react";
@@ -17,7 +18,6 @@ import {
   CalendarDays,
   Tag,
   FolderOpen,
-  Sparkles,
   FileText,
 } from "lucide-react";
 
@@ -172,15 +172,12 @@ const ManageBlog = () => {
   return (
     <div className="space-y-8">
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="admin-page-header">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
-            <Sparkles className="text-primary" size={28} />
-            Manage Blog Posts
-          </h2>
-          <p className="text-base-content/65 mt-1 text-sm">
-            Create, edit and manage all your blog articles
-          </p>
+          <AdminPageHeading
+            title="Manage Blog Posts"
+            description="Create, edit and manage all your blog articles"
+          />
         </div>
         <button
           onClick={() => (showForm ? closeForm() : setShowForm(true))}

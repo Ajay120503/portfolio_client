@@ -1,3 +1,4 @@
+import AdminPageHeading from "../../components/ui/AdminPageHeading";
 import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
@@ -12,7 +13,6 @@ import {
   User,
   Sparkles,
   Code2,
-  Eye,
   FileJson,
 } from "lucide-react";
 
@@ -156,15 +156,12 @@ const ManageAbout = () => {
   return (
     <div className="space-y-8">
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="admin-page-header">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
-            <User className="text-primary" size={28} />
-            Manage About
-          </h2>
-          <p className="text-base-content/65 mt-1 text-sm">
-            Customize your portfolio about section – tell your story.
-          </p>
+          <AdminPageHeading
+            title="Manage About"
+            description="Customize your portfolio about section – tell your story."
+          />
         </div>
         <button
           onClick={() => {
