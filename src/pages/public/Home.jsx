@@ -1,3 +1,9 @@
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
+import BlurText from "../../components/reactbits/BlurText";
+import PortfolioTilt from "../../components/ui/PortfolioTilt";
+import { mediaPreview } from "../../lib/mediaPreview";
+import { ServicesSection } from "./Services";
+import { EducationSection } from "./Education";
 import ProjectCarousel from "../../components/ui/ProjectCarousel";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -29,33 +35,27 @@ const reveal = {
   transition: { duration: 0.45 },
 };
 function SelectedWork() {
-  const { data, isPending, isError, refetch } = useProjects({ limit: 8 });
-  const projects = data?.data || [];
+  const { data, isPending } = useProjects({ limit: 8 });
+  const projects = (data?.data || []).filter(
+    (project) => project?.title?.trim() && project?.slug,
+  );
+  if (!isPending && !projects.length) return null;
   return (
     <section id="selected-work" className="public-section">
       <div className="public-container">
         <div className="flex flex-wrap gap-5 items-end justify-between mb-10">
           <div>
-            <p className="eyebrow mb-4">01 / Selected work</p>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-              Ideas made <span className="text-primary">real.</span>
-            </h2>
+            <PublicSectionHeading
+              kicker="01 / Selected work"
+              title="Ideas made"
+              accent="real."
+            />
           </div>
           <Link to="/projects" className="btn btn-outline btn-sm">
             All projects <ArrowUpRight size={16} />
           </Link>
         </div>
-        {isError ? (
-          <div role="alert" className="public-card p-6 rounded-lg">
-            Projects could not be loaded.{" "}
-            <button
-              className="btn btn-sm btn-outline ml-3"
-              onClick={() => refetch()}
-            >
-              Try again
-            </button>
-          </div>
-        ) : isPending ? (
+        {isPending && !projects.length ? (
           <div className="grid md:grid-cols-3 gap-6">
             {[1, 2, 3].map((n) => (
               <SkeletonCard key={n} />
@@ -64,25 +64,19 @@ function SelectedWork() {
         ) : (
           <ProjectCarousel projects={projects} />
         )}
-
-        {!isPending && !isError && projects.length === 0 && (
-          <p className="border border-base-300 rounded-lg p-8 text-base-content/55">
-            New work is on the way. Let’s talk about what we could create
-            together.
-          </p>
-        )}
       </div>
     </section>
   );
 }
 export default function Home() {
-  const { data: profile, isPending, isError, refetch } = useProfile();
+  const { data: profile, isPending } = useProfile();
   const { data: settings } = useSettings();
-  const initials = (profile?.fullName || "Portfolio")
-    .split(" ")
-    .slice(0, 2)
-    .map((name) => name[0])
-    .join("");
+  const hasProfile = [
+    profile?.fullName,
+    profile?.tagline,
+    profile?.subTagline,
+    profile?.avatar?.url,
+  ].some((value) => typeof value === "string" && value.trim());
   return (
     <HelmetProvider>
       <Helmet>
@@ -104,17 +98,7 @@ export default function Home() {
         <main id="main-content">
           {isPending ? (
             <Loader text="Bringing the portfolio together…" />
-          ) : isError ? (
-            <div className="loading-studio" role="alert">
-              <p className="text-2xl font-bold">A little trouble connecting.</p>
-              <p className="text-base-content/55 text-center">
-                The portfolio couldn’t load. Please try again.
-              </p>
-              <button onClick={() => refetch()} className="btn btn-primary">
-                Try again
-              </button>
-            </div>
-          ) : (
+          ) : hasProfile ? (
             <section className="hero-layout">
               <motion.div {...reveal}>
                 <div className="flex items-center gap-3">
@@ -123,19 +107,33 @@ export default function Home() {
                     {profile?.tagline || "Developer & creative thinker"}
                   </p>
                 </div>
-                <h1 className="hero-heading">
-                  Thoughtful
-                  <br />
-                  ideas.{" "}
-                  <em>
-                    Lasting
-                    <br />
-                    impact.
-                  </em>
+                <h1
+                  className="hero-heading"
+                  aria-label="Thoughtful ideas. Lasting impact."
+                >
+                  <BlurText
+                    text="Thoughtful ideas."
+                    trigger="load"
+                    delay={70}
+                    distance={20}
+                    blur={6}
+                    stepDuration={0.2}
+                  />
+                  <BlurText
+                    text="Lasting impact."
+                    trigger="load"
+                    className="text-primary"
+                    delay={70}
+                    distance={20}
+                    blur={6}
+                    stepDuration={0.2}
+                  />
                 </h1>
-                <p className="text-lg font-medium mb-3">
-                  Hi, I’m {profile?.fullName || "a digital creator"}.
-                </p>
+                {profile?.fullName && (
+                  <p className="text-lg font-medium mb-3">
+                    Hi, I’m {profile.fullName}.
+                  </p>
+                )}
                 <p className="text-sm md:text-base leading-relaxed text-base-content/55 max-w-lg">
                   {profile?.bio ||
                     profile?.subTagline ||
@@ -188,13 +186,13 @@ export default function Home() {
                       <Linkedin size={20} />
                     </a>
                   )}
-                  <a
-                    href="#selected-work"
+                  <Link
+                    to="/contact"
                     className="inline-flex gap-2 items-center text-xs uppercase tracking-widest"
                   >
                     <ArrowDown size={16} />
-                    Scroll to explore
-                  </a>
+                    Start a conversation
+                  </Link>
                 </div>
               </motion.div>
               <motion.div
@@ -202,18 +200,17 @@ export default function Home() {
                 transition={{ duration: 0.55, delay: 0.1 }}
                 className="hero-portrait"
               >
-                {profile?.avatar?.url ? (
-                  <img
-                    src={profile.avatar.url}
-                    alt={profile.fullName || "Portfolio portrait"}
-                    fetchPriority="high"
-                  />
-                ) : (
-                  <div className="hero-monogram" aria-hidden="true">
-                    {initials}
-                    <span className="text-4xl">↗</span>
-                  </div>
-                )}
+                <PortfolioTilt
+                  src={
+                    profile?.avatar?.url ||
+                    mediaPreview(
+                      profile.fullName || profile.tagline,
+                      "PORTFOLIO",
+                    )
+                  }
+                  alt={profile.fullName || "Portfolio portrait"}
+                  className="hero-portrait-tilt"
+                />
                 <div className="hero-caption">
                   <div>
                     <p className="text-xs uppercase tracking-widest font-bold">
@@ -229,11 +226,15 @@ export default function Home() {
                 </div>
               </motion.div>
             </section>
-          )}
-          <SelectedWork />
-          <ExperienceSection />
-          <SkillsSection showHero={false} />
-          <TestimonialsSection />
+          ) : null}
+          <div id="portfolio-sections">
+            <SelectedWork />
+            <SkillsSection showHero={false} hideWhenEmpty />
+            <ExperienceSection hideWhenEmpty />
+            <TestimonialsSection hideWhenEmpty />
+            <ServicesSection showHero={false} showCta={false} hideWhenEmpty />
+            <EducationSection hideWhenEmpty />
+          </div>
         </main>
         <Footer />
       </div>

@@ -1,3 +1,4 @@
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import { motion } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 
@@ -33,9 +34,17 @@ const schema = z.object({
 
   email: z.string().trim().max(254).email("Invalid email address"),
 
-  subject: z.string().trim().max(200).min(3, "Subject must be at least 3 characters"),
+  subject: z
+    .string()
+    .trim()
+    .max(200)
+    .min(3, "Subject must be at least 3 characters"),
 
-  message: z.string().trim().max(5000).min(10, "Message must be at least 10 characters"),
+  message: z
+    .string()
+    .trim()
+    .max(5000)
+    .min(10, "Message must be at least 10 characters"),
 });
 
 const socialIcons = {
@@ -68,7 +77,10 @@ const Contact = () => {
 
       reset();
     } catch (error) {
-      toast.error(error.response?.data?.message || "Failed to send message. Please try again.");
+      toast.error(
+        error.response?.data?.message ||
+          "Failed to send message. Please try again.",
+      );
     }
   };
 
@@ -99,11 +111,12 @@ const Contact = () => {
                 <MessageSquare size={40} />
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5">
-                <span className="bg-primary/10    bg-clip-text text-transparent">
-                  Get In Touch
-                </span>
-              </h1>
+              <PublicSectionHeading
+                as="h1"
+                kicker="Get in touch"
+                title="A good idea"
+                accent="starts here."
+              />
 
               <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-base-content/70 leading-relaxed">
                 Have a project idea, collaboration opportunity, or just want to
@@ -365,8 +378,7 @@ const Contact = () => {
                         disabled={isSubmitting}
                         className="btn btn-primary w-full h-14 rounded-2xl text-base font-semibold border-none shadow-xl hover:scale-[1.01] transition-all duration-300"
                         style={{
-                          background:
-                            "var(--color-primary)",
+                          background: "var(--color-primary)",
                         }}
                       >
                         {isSubmitting ? (

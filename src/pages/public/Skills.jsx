@@ -1,3 +1,4 @@
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
@@ -27,7 +28,7 @@ const categoryIcons = {
   Other: Layers,
 };
 
-export function SkillsSection({ showHero = true }) {
+export function SkillsSection({ showHero = true, hideWhenEmpty = false }) {
   const { data: skills = [], isPending, isError, refetch } = useSkills();
   const [category, setCategory] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
@@ -43,29 +44,17 @@ export function SkillsSection({ showHero = true }) {
   const selected =
     visible.find((skill) => skill._id === selectedId) || visible[0];
   const Icon = categoryIcons[currentCategory] || Layers;
+  if (hideWhenEmpty && !isPending && !skills.length) return null;
   return (
     <section className="public-section stack-section" id="skills">
       <div className="public-container">
-        <div className="stack-heading">
-          <div>
-            <p className="eyebrow mb-4">02 / The working stack</p>
-            <h2
-              className={
-                showHero
-                  ? "public-title"
-                  : "text-4xl md:text-5xl font-bold tracking-tight"
-              }
-            >
-              My stack.
-              <br />
-              <span className="text-primary">Your next idea.</span>
-            </h2>
-          </div>
-          <p>
-            From what you see to what makes it work. Explore the technologies I
-            bring to every build.
-          </p>
-        </div>
+        <PublicSectionHeading
+          as={showHero ? "h1" : "h2"}
+          kicker="02 / The working stack"
+          title="My stack."
+          accent="Your next idea."
+          description="From what you see to what makes it work. Explore the technologies I bring to every build."
+        />
         {isPending ? (
           <div className="grid md:grid-cols-3 gap-4 mt-10">
             {[1, 2, 3].map((n) => (

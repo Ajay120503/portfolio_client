@@ -1,3 +1,5 @@
+import SectionReveal from "../../components/ui/SectionReveal";
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Helmet, HelmetProvider } from "react-helmet-async";
@@ -6,20 +8,24 @@ import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import { useServices, useSettings } from "../../hooks/usePortfolioData";
 import { SkeletonCard } from "../../components/ui/Loader";
-export function ServicesSection({ showHero = true, showCta = true }) {
+export function ServicesSection({
+  showHero = true,
+  showCta = true,
+  hideWhenEmpty = false,
+}) {
   const { data: services = [], isPending, isError, refetch } = useServices();
+  if (hideWhenEmpty && !isPending && !services.length) return null;
   return (
-    <section className="public-section">
+    <section id="services" className="public-section">
       <div className="public-container">
-        <p className="eyebrow mb-4">What I can help with</p>
-        <h1 className={showHero ? "public-title" : "text-4xl font-bold"}>
-          Built around <span className="text-primary">your idea.</span>
-        </h1>
-        <p className="mt-5 mb-10 text-base-content/55 max-w-xl leading-relaxed">
-          Thoughtful design and dependable development, from an early concept to
-          a finished experience.
-        </p>
-        {isError ? (
+        <PublicSectionHeading
+          as={showHero ? "h1" : "h2"}
+          kicker="05 / What I can help with"
+          title="Built around"
+          accent="your idea."
+          description="Thoughtful design and dependable development, from an early concept to a finished experience."
+        />
+        {isError && !services.length ? (
           <div role="alert">
             Services couldn’t load.{" "}
             <button
@@ -34,44 +40,44 @@ export function ServicesSection({ showHero = true, showCta = true }) {
             {isPending
               ? [1, 2, 3].map((n) => <SkeletonCard key={n} />)
               : services.map((service) => (
-                  <motion.article
-                    key={service._id}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4 }}
-                    className="public-card public-card-hover p-7 rounded-xl flex flex-col"
-                  >
-                    <Code2 className="text-primary mb-8" size={28} />
-                    <h2 className="text-xl font-bold mb-3">{service.title}</h2>
-                    <p className="text-sm text-base-content/55 leading-relaxed mb-6">
-                      {service.description}
-                    </p>
-                    <ul className="space-y-3 mb-8">
-                      {service.features?.map((feature, i) => (
-                        <li key={i} className="text-sm flex items-start gap-2">
-                          <Check
-                            size={16}
-                            className="text-primary shrink-0 mt-0.5"
-                          />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-auto pt-5 border-t border-base-300 flex items-center justify-between gap-3">
-                      <span className="text-sm font-semibold text-primary">
-                        {service.price || "Let’s discuss"}
-                      </span>
-                      <Link
-                        to="/contact"
-                        aria-label={`Discuss ${service.title}`}
-                        className="btn btn-sm btn-outline"
-                      >
-                        Get in touch
-                        <ArrowUpRight size={15} />
-                      </Link>
-                    </div>
-                  </motion.article>
+                  <SectionReveal key={service._id} className="service-reveal">
+                    <article className="public-card service-editorial p-7 rounded-xl flex flex-col">
+                      <Code2 className="text-primary mb-8" size={28} />
+                      <h2 className="text-xl font-bold mb-3">
+                        {service.title}
+                      </h2>
+                      <p className="text-sm text-base-content/55 leading-relaxed mb-6">
+                        {service.description}
+                      </p>
+                      <ul className="space-y-3 mb-8">
+                        {service.features?.map((feature, i) => (
+                          <li
+                            key={i}
+                            className="text-sm flex items-start gap-2"
+                          >
+                            <Check
+                              size={16}
+                              className="text-primary shrink-0 mt-0.5"
+                            />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-auto pt-5 border-t border-base-300 flex items-center justify-between gap-3">
+                        <span className="text-sm font-semibold text-primary">
+                          {service.price || "Let’s discuss"}
+                        </span>
+                        <Link
+                          to="/contact"
+                          aria-label={`Discuss ${service.title}`}
+                          className="btn btn-sm btn-outline"
+                        >
+                          Get in touch
+                          <ArrowUpRight size={15} />
+                        </Link>
+                      </div>
+                    </article>
+                  </SectionReveal>
                 ))}
           </div>
         )}

@@ -26,3 +26,9 @@ The skills section is an interactive category/technology explorer. The public cu
 React Bits source attribution, license, and portfolio modifications are documented in `src/components/reactbits/`. Both effects retain the black/lemon styling without gradient surfaces.
 
 Run interaction checks with `npm test`, lint with `npm run lint`, and build with `npm run build`.
+
+### Content-aware homepage sections
+
+The homepage renders projects, skills, experience, testimonials, services, and education only when they have content. A missing profile also omits the hero. Requests still show loading feedback while pending; settled empty or unavailable collections leave no heading, empty card, or spacer on the homepage. Background refresh errors preserve cached content. Dedicated content pages retain explanatory empty states and retry controls.
+
+Shared public headings use React Bits BlurText, section/card reveals use AnimatedContent, and the hero/about portraits use TiltedCard. These styles use the existing black/lemon palette. Admin layouts are unaffected. The source attribution and adaptation notes live in `src/components/reactbits/README.md`.

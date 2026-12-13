@@ -1,5 +1,7 @@
-import { useDebouncedValue } from '../../hooks/useDebouncedValue';
-import Pagination from '../../components/ui/Pagination';
+import SectionReveal from "../../components/ui/SectionReveal";
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
+import { useDebouncedValue } from "../../hooks/useDebouncedValue";
+import Pagination from "../../components/ui/Pagination";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -28,7 +30,8 @@ const Blog = () => {
   const debouncedSearch = useDebouncedValue(search);
   const { data, isLoading } = useBlogs({
     search: debouncedSearch || undefined,
-    page, limit: 12,
+    page,
+    limit: 12,
   });
 
   const blogs = useMemo(() => data?.data || [], [data]);
@@ -60,12 +63,12 @@ const Blog = () => {
                 <BookOpen size={40} />
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5">
-                Developer{" "}
-                <span className="bg-primary/10    bg-clip-text text-transparent">
-                  Blog
-                </span>
-              </h1>
+              <PublicSectionHeading
+                as="h1"
+                kicker="Articles & ideas"
+                title="Notes from"
+                accent="the workbench."
+              />
 
               <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-base-content/70 leading-relaxed">
                 Thoughts, tutorials, cybersecurity insights, and modern web
@@ -130,7 +133,10 @@ const Blog = () => {
                   type="text"
                   placeholder="Search articles, tutorials, technologies..."
                   value={search}
-                  onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setPage(1);
+                  }}
                   className="input input-bordered input-lg public-input w-full pl-14 shadow-xl"
                 />
               </div>
@@ -148,13 +154,10 @@ const Blog = () => {
                 {/* BLOG GRID */}
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
                   {blogs.map((post, i) => (
-                    <motion.article
+                    <SectionReveal
                       key={post._id}
-                      initial={{ opacity: 0, y: 40 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.08 }}
-                      whileHover={{ y: -8 }}
                       className="group"
+                      delay={Math.min(i * 0.05, 0.2)}
                     >
                       <div className="public-card public-card-hover rounded-4xl overflow-hidden h-full">
                         {/* IMAGE */}
@@ -231,7 +234,7 @@ const Blog = () => {
                           </div>
                         </div>
                       </div>
-                    </motion.article>
+                    </SectionReveal>
                   ))}
                 </div>
 
@@ -271,7 +274,14 @@ const Blog = () => {
           </div>
         </section>
 
-        <div className="max-w-7xl mx-auto px-6 pb-12"><Pagination pagination={data?.pagination} page={page} onChange={setPage} busy={isLoading} /></div>
+        <div className="max-w-7xl mx-auto px-6 pb-12">
+          <Pagination
+            pagination={data?.pagination}
+            page={page}
+            onChange={setPage}
+            busy={isLoading}
+          />
+        </div>
         <Footer />
       </div>
     </HelmetProvider>

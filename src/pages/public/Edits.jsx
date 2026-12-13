@@ -1,3 +1,4 @@
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import { mediaPreview } from "../../lib/mediaPreview";
 import CreativeDriftWall from "../../components/ui/CreativeDriftWall";
 import { createPortal } from "react-dom";
@@ -588,12 +589,12 @@ export const EditsSection = ({ showHero = true }) => {
             <div className="relative z-10 inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-primary/10   text-primary mb-6 shadow-xl backdrop-blur-sm">
               <Camera size={44} />
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight">
-              Creative{" "}
-              <span className="bg-primary/10    bg-clip-text text-transparent">
-                Edits
-              </span>
-            </h1>
+            <PublicSectionHeading
+              as="h1"
+              kicker="The creative playground"
+              title="Creative"
+              accent="Edits"
+            />
             <p className="max-w-2xl mx-auto text-base sm:text-lg text-base-content/70 leading-relaxed">
               A curated showcase of photo edits, video productions, and creative
               work. Click any piece to explore, like your favorites, and get

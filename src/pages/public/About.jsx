@@ -1,4 +1,6 @@
-import RichContent from '../../components/ui/RichContent';
+import PortfolioTilt from "../../components/ui/PortfolioTilt";
+import { mediaPreview } from "../../lib/mediaPreview";
+import RichContent from "../../components/ui/RichContent";
 import { motion } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import {
@@ -74,47 +76,14 @@ const About = () => {
                 transition={{ duration: 0.7, ease: "easeOut" }}
                 className="lg:col-span-2 flex justify-center"
               >
-                <div className="relative group">
-                  {/* Rotating gradient ring */}
-                  <div
-                    className="absolute -inset-4 rounded-full opacity-70 blur-md group-hover:opacity-100 transition duration-500"
-                    style={{
-                      background:
-                        "var(--color-primary)",
-                      animation: "spin 8s linear infinite",
-                    }}
-                  />
-                  <div className="relative bg-base-100 p-1.5 rounded-full shadow-2xl">
-                    <div className="rounded-full overflow-hidden w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 ring-1 ring-base-300/40">
-                      {about?.profileImage?.url ? (
-                        <img
-                          src={about.profileImage.url}
-                          alt={about?.fullName || "Profile"}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition duration-700 group-hover:scale-110"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-primary/10   flex items-center justify-center">
-                          <User size={80} className="text-primary/60" />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Floating badge */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6 }}
-                    className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-base-100 public-card shadow-lg rounded-full px-4 py-2 text-xs font-semibold"
-                  >
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-75 animate-ping" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
-                    </span>
-                    Available for work
-                  </motion.div>
-                </div>
+                <PortfolioTilt
+                  src={
+                    about?.profileImage?.url ||
+                    mediaPreview(about?.heading || "About me", "ABOUT")
+                  }
+                  alt={about?.heading || "About me"}
+                  className="about-portrait-tilt"
+                />
               </motion.div>
 
               {/* Content */}
