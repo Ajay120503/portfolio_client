@@ -4241,3 +4241,25 @@ textarea::placeholder {
   letter-spacing: -0.02em;
   display: block;
 }
+
+/* Edits uses the same black catalogue canvas and spacing as Projects. */
+.edits-filters {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-base-300);
+}
+.edits-filters .btn {
+  min-height: 2.75rem;
+  box-shadow: none;
+}
+.edits-filters > div > :last-child {
+  flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .edits-showcase-section .creative-drift-stage {
+    width: calc(100% + 2.5rem);
+    margin-inline: -1.25rem;
+    border-inline: 0;
+    border-radius: 0;
+  }
+}

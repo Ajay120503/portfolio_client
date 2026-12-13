@@ -1,3 +1,4 @@
+import CollectionState from "../../components/ui/CollectionState";
 import EditViewer from "../../components/ui/EditViewer";
 import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import { mediaPreview } from "../../lib/mediaPreview";
@@ -105,7 +106,7 @@ const EditCard = ({ item, index, onClick, onLike, isLikedByUser }) => {
 
 // ── Main Edits Section with all enhancements ─────────────────────────────────
 export const EditsSection = ({ showHero = true }) => {
-  const { data: rawEdits, isLoading } = useEdits();
+  const { data: rawEdits, isLoading, isError, refetch } = useEdits();
   const [localEdits, setLocalEdits] = useState([]);
   const [likedMap, setLikedMap] = useState({});
   const [activeCategory, setActiveCategory] = useState("all");
@@ -197,32 +198,9 @@ export const EditsSection = ({ showHero = true }) => {
     [localEdits],
   );
 
-  if (isLoading) {
-    return (
-      <section className="py-32 flex justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <div className="loading loading-spinner loading-lg text-primary" />
-          <p className="text-base-content/65 animate-pulse">
-            Loading creative edits...
-          </p>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section
-      id="edits"
-      className="relative overflow-hidden px-4 py-12 sm:px-6 lg:px-8"
-    >
-      {/* Animated background elements */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        {/* <div className="absolute top-0 -left-40 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse" /> */}
-        {/* <div className="absolute bottom-0 -right-40 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse delay-1000" /> */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-200 bg-accent/10 rounded-full blur-3xl" />
-      </div>
-
-      <div className="relative mx-auto max-w-7xl">
+    <section id="edits" className="public-section edits-showcase-section">
+      <div className="public-container">
         {showHero && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -241,8 +219,8 @@ export const EditsSection = ({ showHero = true }) => {
           </motion.div>
         )}
 
-        {/* Sticky filter + sort bar */}
-        <div className="sticky top-20 z-20 bg-base-100/80 backdrop-blur-md rounded-2xl p-3 mb-10 shadow-lg border border-base-200">
+        {/* Filters share the catalogue surface used by Projects. */}
+        <div className="edits-filters">
           <div className="flex flex-wrap gap-3 justify-between items-center">
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
@@ -250,11 +228,8 @@ export const EditsSection = ({ showHero = true }) => {
                   key={cat}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-sm ${
-                    activeCategory === cat
-                      ? "bg-primary text-primary-content shadow-md shadow-primary/30 scale-105"
-                      : "bg-base-200/80 text-base-content/70 hover:text-base-content hover:bg-base-200"
-                  }`}
+                  aria-pressed={activeCategory === cat}
+                  className={`btn btn-sm ${activeCategory === cat ? "btn-primary" : "btn-outline"}`}
                 >
                   {cat === "all"
                     ? `All (${localEdits.length})`
@@ -269,11 +244,8 @@ export const EditsSection = ({ showHero = true }) => {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setOrderType("default")}
-                className={`p-2 rounded-full transition-all ${
-                  orderType === "default"
-                    ? "bg-primary/20 text-primary"
-                    : "bg-base-200 text-base-content/65 hover:bg-base-300"
-                }`}
+                aria-pressed={orderType === "default"}
+                className={`btn btn-sm btn-square ${orderType === "default" ? "btn-primary" : "btn-outline"}`}
                 title="Default order"
               >
                 <ArrowUpDown size={18} />
@@ -281,11 +253,8 @@ export const EditsSection = ({ showHero = true }) => {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setOrderType("likes")}
-                className={`p-2 rounded-full transition-all ${
-                  orderType === "likes"
-                    ? "bg-primary/20 text-primary"
-                    : "bg-base-200 text-base-content/65 hover:bg-base-300"
-                }`}
+                aria-pressed={orderType === "likes"}
+                className={`btn btn-sm btn-square ${orderType === "likes" ? "btn-primary" : "btn-outline"}`}
                 title="Most liked"
               >
                 <TrendingUp size={18} />
@@ -293,11 +262,8 @@ export const EditsSection = ({ showHero = true }) => {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setOrderType("random")}
-                className={`p-2 rounded-full transition-all ${
-                  orderType === "random"
-                    ? "bg-primary/20 text-primary"
-                    : "bg-base-200 text-base-content/65 hover:bg-base-300"
-                }`}
+                aria-pressed={orderType === "random"}
+                className={`btn btn-sm btn-square ${orderType === "random" ? "btn-primary" : "btn-outline"}`}
                 title="Random shuffle"
               >
                 <Shuffle size={18} />
@@ -308,7 +274,7 @@ export const EditsSection = ({ showHero = true }) => {
                   animate={{ scale: 1 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setOrderType("default")}
-                  className="p-2 rounded-full bg-base-200 text-primary hover:bg-base-300"
+                  className="btn btn-sm btn-square btn-outline"
                   title="Reset order"
                 >
                   <RefreshCw size={18} />
@@ -323,8 +289,8 @@ export const EditsSection = ({ showHero = true }) => {
             <div>
               <p className="eyebrow">The creative playground</p>
               <p>
-                {reduced
-                  ? "Motion reduced. Explore each piece at your pace."
+                {reduced || viewMode === "grid"
+                  ? "Explore each piece at your pace. Open an edit for a closer look."
                   : "A moving collection. Hover to pause, click to explore."}
               </p>
             </div>
@@ -362,7 +328,13 @@ export const EditsSection = ({ showHero = true }) => {
             </div>
           </div>
         )}
-        {filteredEdits.length === 0 ? (
+        {isLoading || (isError && !localEdits.length) ? (
+          <CollectionState
+            pending={isLoading}
+            error={isError}
+            onRetry={refetch}
+          />
+        ) : filteredEdits.length === 0 ? (
           <div className="text-center py-24">
             <Camera size={56} className="mx-auto text-base-content/65 mb-4" />
             <p className="text-base-content/65 text-lg">
@@ -427,9 +399,9 @@ const Edits = () => {
           content="Creative photo and video edits showcase - unique edits gallery with interactive features"
         />
       </Helmet>
-      <div className="public-page min-h-screen bg-primary/10  ">
+      <div className="public-page min-h-screen">
         <Navbar />
-        <main>
+        <main id="main-content">
           <EditsSection />
         </main>
         <Footer />
