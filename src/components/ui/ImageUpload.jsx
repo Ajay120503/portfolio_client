@@ -76,7 +76,7 @@ const ImageUpload = ({
               <Image size={26} />
             </div>
             <p className="font-semibold">Upload image</p>
-            <p className="mt-1 text-sm text-base-content/50">{helperText}</p>
+            <p className="mt-1 text-sm text-base-content/65">{helperText}</p>
           </div>
         )}
 

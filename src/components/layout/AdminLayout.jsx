@@ -98,9 +98,9 @@ export default function AdminLayout() {
         <div className="admin-brand flex items-center justify-between">
           <Link to="/admin">
             <span className="text-primary font-black text-xl tracking-tight">
-              PORTFOLIO<span className="text-base-content/40"> /</span>
+              PORTFOLIO<span className="text-base-content/65"> /</span>
             </span>
-            <span className="block text-xs text-base-content/50 mt-1">
+            <span className="block text-xs text-base-content/65 mt-1">
               Content workspace
             </span>
           </Link>
@@ -160,7 +160,7 @@ export default function AdminLayout() {
               <Menu size={20} />
             </button>
             <p className="text-sm">
-              <span className="text-base-content/40">Workspace / </span>
+              <span className="text-base-content/65">Workspace / </span>
               {section}
             </p>
           </div>
@@ -175,7 +175,7 @@ export default function AdminLayout() {
             </Link>
             <div className="border-l border-base-300 pl-4 text-sm">
               <p className="font-semibold">{admin?.name || "Administrator"}</p>
-              <p className="text-xs text-base-content/40">Portfolio admin</p>
+              <p className="text-xs text-base-content/65">Portfolio admin</p>
             </div>
           </div>
         </header>

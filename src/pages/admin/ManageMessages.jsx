@@ -1,5 +1,6 @@
-import { useDebouncedValue } from '../../hooks/useDebouncedValue';
-import Pagination from '../../components/ui/Pagination';
+import AsyncButton from "../../components/ui/AsyncButton";
+import { useDebouncedValue } from "../../hooks/useDebouncedValue";
+import Pagination from "../../components/ui/Pagination";
 import { useState } from "react";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
@@ -29,14 +30,17 @@ const ManageMessages = () => {
   const debouncedSearch = useDebouncedValue(search);
   const { data, isLoading, refetch, isFetching } = useQuery({
     queryKey: ["messages", page, debouncedSearch],
-    queryFn: () => contactAPI.getAll({ page, search: debouncedSearch, limit: 20 }).then((r) => r.data),
+    queryFn: () =>
+      contactAPI
+        .getAll({ page, search: debouncedSearch, limit: 20 })
+        .then((r) => r.data),
   });
 
   const messages = Array.isArray(data?.data)
     ? data.data
     : Array.isArray(data)
-    ? data
-    : [];
+      ? data
+      : [];
   const unreadCount =
     data?.unreadCount ?? messages.filter((msg) => !msg.isRead).length;
 
@@ -54,7 +58,10 @@ const ManageMessages = () => {
 
   const readMutation = useMutation({
     mutationFn: contactAPI.markAsRead,
-    onSuccess: () => { invalidate(); setSelectedMsg(msg => msg ? { ...msg, isRead: true } : msg); },
+    onSuccess: () => {
+      invalidate();
+      setSelectedMsg((msg) => (msg ? { ...msg, isRead: true } : msg));
+    },
     onError: () => toast.error("Could not mark this message as read"),
   });
 
@@ -79,7 +86,7 @@ const ManageMessages = () => {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <Mail className="text-primary" size={28} />
             Inbox Messages
           </h2>
@@ -98,24 +105,27 @@ const ManageMessages = () => {
         </div>
         <div className="flex items-center gap-3">
           <label className="input input-bordered flex items-center gap-2 rounded-xl bg-base-100/50">
-            <Search size={16} className="text-base-content/40" />
+            <Search size={16} className="text-base-content/65" />
             <input
               type="text"
               className="grow"
               placeholder="Search by name, email, subject..."
               value={search}
-              onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
             />
           </label>
-          <button
-            onClick={refetch}
-            className={`btn btn-outline rounded-xl gap-2 ${
-              isFetching ? "loading" : ""
-            }`}
+          <AsyncButton
+            onClick={() => refetch()}
+            busy={isFetching}
+            busyLabel="Refreshing…"
+            icon={<RefreshCcw size={16} />}
+            className="btn-outline rounded-xl"
           >
-            {!isFetching && <RefreshCcw size={16} />}
-            {!isFetching && "Refresh"}
-          </button>
+            Refresh
+          </AsyncButton>
         </div>
       </div>
 
@@ -130,7 +140,7 @@ const ManageMessages = () => {
             <Inbox size={42} className="text-primary" />
           </div>
           <h3 className="text-xl font-bold mb-2">No messages found</h3>
-          <p className="text-base-content/60">
+          <p className="text-base-content/65">
             {search
               ? "Try a different search term."
               : "Your inbox is currently empty."}
@@ -162,10 +172,8 @@ const ManageMessages = () => {
                 >
                   <div className="flex items-start gap-3">
                     <div
-                      className={`shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center font-bold text-white shadow-sm ${
-                        msg.isRead
-                          ? "bg-base-400/50"
-                          : "bg-primary/10  "
+                      className={`shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center font-bold text-base-content shadow-sm ${
+                        msg.isRead ? "bg-base-400/50" : "bg-primary/10  "
                       }`}
                     >
                       {msg?.name?.[0]?.toUpperCase() || "U"}
@@ -186,17 +194,17 @@ const ManageMessages = () => {
                       <p className="text-sm font-medium truncate mt-1">
                         {msg.subject}
                       </p>
-                      <p className="text-xs text-base-content/50 truncate mt-1">
+                      <p className="text-xs text-base-content/65 truncate mt-1">
                         {msg.email}
                       </p>
-                      <div className="flex items-center gap-1 text-[11px] text-base-content/40 mt-2">
+                      <div className="flex items-center gap-1 text-[11px] text-base-content/65 mt-2">
                         <Clock size={11} />
                         {new Date(msg.createdAt).toLocaleDateString()}
                       </div>
                     </div>
                     <ChevronRight
                       size={16}
-                      className="text-base-content/30 group-hover:text-primary transition-colors"
+                      className="text-base-content/65 group-hover:text-primary transition-colors"
                     />
                   </div>
                 </div>
@@ -213,7 +221,7 @@ const ManageMessages = () => {
                     <h3 className="text-2xl font-bold leading-tight">
                       {selectedMsg.subject}
                     </h3>
-                    <div className="flex flex-wrap items-center gap-2 text-sm text-base-content/60 mt-3">
+                    <div className="flex flex-wrap items-center gap-2 text-sm text-base-content/65 mt-3">
                       <User size={14} />
                       <span>{selectedMsg.name}</span>
                       <span>•</span>
@@ -224,7 +232,7 @@ const ManageMessages = () => {
                         {selectedMsg.email}
                       </a>
                     </div>
-                    <div className="text-xs text-base-content/40 mt-2">
+                    <div className="text-xs text-base-content/65 mt-2">
                       {new Date(selectedMsg.createdAt).toLocaleString()}
                     </div>
                   </div>
@@ -280,7 +288,7 @@ const ManageMessages = () => {
                   <Mail size={42} className="text-primary" />
                 </div>
                 <h3 className="text-xl font-bold mb-2">No message selected</h3>
-                <p className="text-base-content/60 max-w-sm">
+                <p className="text-base-content/65 max-w-sm">
                   Choose a message from the left sidebar to read its content.
                 </p>
               </div>
@@ -290,7 +298,12 @@ const ManageMessages = () => {
       )}
 
       {/* Delete Modal */}
-      <Pagination pagination={data?.pagination} page={page} onChange={setPage} busy={isFetching} />
+      <Pagination
+        pagination={data?.pagination}
+        page={page}
+        onChange={setPage}
+        busy={isFetching}
+      />
       <ConfirmModal
         isOpen={!!deleteId}
         onClose={() => setDeleteId(null)}

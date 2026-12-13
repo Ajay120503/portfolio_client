@@ -1,20 +1,12 @@
+import HeroCreativePanel from "../../components/ui/HeroCreativePanel";
 import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import BlurText from "../../components/reactbits/BlurText";
-import PortfolioTilt from "../../components/ui/PortfolioTilt";
-import { mediaPreview } from "../../lib/mediaPreview";
 import { ServicesSection } from "./Services";
 import { EducationSection } from "./Education";
 import ProjectCarousel from "../../components/ui/ProjectCarousel";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  ArrowDown,
-  Download,
-  Github,
-  Linkedin,
-  Code2,
-} from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin } from "lucide-react";
 import { HelmetProvider, Helmet } from "react-helmet-async";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
@@ -109,10 +101,10 @@ export default function Home() {
                 </div>
                 <h1
                   className="hero-heading"
-                  aria-label="Thoughtful ideas. Lasting impact."
+                  aria-label="Good ideas. Bold execution."
                 >
                   <BlurText
-                    text="Thoughtful ideas."
+                    text="Good ideas."
                     trigger="load"
                     delay={70}
                     distance={20}
@@ -120,7 +112,7 @@ export default function Home() {
                     stepDuration={0.2}
                   />
                   <BlurText
-                    text="Lasting impact."
+                    text="Bold execution."
                     trigger="load"
                     className="text-primary"
                     delay={70}
@@ -134,7 +126,7 @@ export default function Home() {
                     Hi, I’m {profile.fullName}.
                   </p>
                 )}
-                <p className="text-sm md:text-base leading-relaxed text-base-content/55 max-w-lg">
+                <p className="text-sm md:text-base leading-relaxed text-base-content/65 max-w-lg">
                   {profile?.bio ||
                     profile?.subTagline ||
                     "I turn complex challenges into useful, carefully crafted digital experiences. Explore my work and let’s build something meaningful."}
@@ -165,7 +157,7 @@ export default function Home() {
                     </a>
                   )}
                 </div>
-                <div className="flex items-center gap-5 mt-10 text-base-content/50">
+                <div className="flex items-center gap-5 mt-10 text-base-content/65">
                   {profile?.socialLinks?.github && (
                     <a
                       href={profile.socialLinks.github}
@@ -190,7 +182,7 @@ export default function Home() {
                     to="/contact"
                     className="inline-flex gap-2 items-center text-xs uppercase tracking-widest"
                   >
-                    <ArrowDown size={16} />
+                    <ArrowUpRight size={16} />
                     Start a conversation
                   </Link>
                 </div>
@@ -198,32 +190,8 @@ export default function Home() {
               <motion.div
                 {...reveal}
                 transition={{ duration: 0.55, delay: 0.1 }}
-                className="hero-portrait"
               >
-                <PortfolioTilt
-                  src={
-                    profile?.avatar?.url ||
-                    mediaPreview(
-                      profile.fullName || profile.tagline,
-                      "PORTFOLIO",
-                    )
-                  }
-                  alt={profile.fullName || "Portfolio portrait"}
-                  className="hero-portrait-tilt"
-                />
-                <div className="hero-caption">
-                  <div>
-                    <p className="text-xs uppercase tracking-widest font-bold">
-                      {profile?.isAvailableForWork
-                        ? profile.availabilityText || "Available for work"
-                        : "Made with purpose"}
-                    </p>
-                    <p className="text-sm mt-1">
-                      {profile?.location || "Ideas without boundaries"}
-                    </p>
-                  </div>
-                  <ArrowUpRight size={28} />
-                </div>
+                <HeroCreativePanel profile={profile} />
               </motion.div>
             </section>
           ) : null}

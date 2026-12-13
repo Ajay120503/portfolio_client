@@ -1,4 +1,5 @@
-import Pagination from '../../components/ui/Pagination';
+import AsyncButton from "../../components/ui/AsyncButton";
+import Pagination from "../../components/ui/Pagination";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -32,8 +33,8 @@ const ManageBlog = () => {
   const blogPosts = Array.isArray(data)
     ? data
     : Array.isArray(data?.data)
-    ? data.data
-    : [];
+      ? data.data
+      : [];
 
   const queryClient = useQueryClient();
 
@@ -88,12 +89,21 @@ const ManageBlog = () => {
     try {
       const { data } = await blogAPI.getById(summary._id);
       const item = data.data;
-      reset({ title: item.title, slug: item.slug, excerpt: item.excerpt, content: item.content || '', tags: item.tags?.join(', ') || '', category: item.category || '', published: item.published, featured: item.featured });
+      reset({
+        title: item.title,
+        slug: item.slug,
+        excerpt: item.excerpt,
+        content: item.content || "",
+        tags: item.tags?.join(", ") || "",
+        category: item.category || "",
+        published: item.published,
+        featured: item.featured,
+      });
       setEditing(item);
       setShowForm(true);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: "instant" });
     } catch {
-      toast.error('Could not load the article. Please try again.');
+      toast.error("Could not load the article. Please try again.");
     }
   };
 
@@ -141,11 +151,11 @@ const ManageBlog = () => {
             v
               ?.split(",")
               .map((tag) => tag.trim())
-              .filter(Boolean) || []
-          )
+              .filter(Boolean) || [],
+          ),
         );
       } else if (k === "content") {
-        formData.append(k, v || '');
+        formData.append(k, v || "");
       } else {
         formData.append(k, v ?? "");
       }
@@ -164,11 +174,11 @@ const ManageBlog = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <Sparkles className="text-primary" size={28} />
             Manage Blog Posts
           </h2>
-          <p className="text-base-content/60 mt-1 text-sm">
+          <p className="text-base-content/65 mt-1 text-sm">
             Create, edit and manage all your blog articles
           </p>
         </div>
@@ -194,7 +204,7 @@ const ManageBlog = () => {
               <h3 className="text-xl font-bold">
                 {editing ? "Edit Blog Post" : "Create Blog Post"}
               </h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Fill in the details below
               </p>
             </div>
@@ -268,7 +278,7 @@ const ManageBlog = () => {
                   className="input input-bordered rounded-xl"
                   placeholder="React, Node.js, MongoDB"
                 />
-                <p className="text-xs text-base-content/50 mt-1">
+                <p className="text-xs text-base-content/65 mt-1">
                   Separate tags with commas
                 </p>
               </div>
@@ -307,18 +317,15 @@ const ManageBlog = () => {
             </div>
 
             <div className="flex gap-3 pt-2">
-              <button
+              <AsyncButton
                 type="submit"
-                disabled={createMut.isPending || updateMut.isPending}
-                className="btn btn-primary rounded-xl gap-2 px-8"
+                busy={createMut.isPending || updateMut.isPending}
+                busyLabel="Saving…"
+                icon={<Check size={18} />}
+                className="btn-primary rounded-xl gap-2 px-8"
               >
-                {createMut.isPending || updateMut.isPending ? (
-                  <span className="loading loading-spinner loading-sm"></span>
-                ) : (
-                  <Check size={16} />
-                )}
                 {editing ? "Update" : "Publish"}
-              </button>
+              </AsyncButton>
               <button
                 type="button"
                 onClick={closeForm}
@@ -342,7 +349,7 @@ const ManageBlog = () => {
             <FolderOpen size={42} className="text-primary" />
           </div>
           <h3 className="text-xl font-bold mb-2">No Blog Posts Yet</h3>
-          <p className="text-base-content/60 max-w-md mx-auto">
+          <p className="text-base-content/65 max-w-md mx-auto">
             Start by creating your first blog article.
           </p>
         </div>
@@ -385,7 +392,7 @@ const ManageBlog = () => {
 
               {/* Content */}
               <div className="p-5">
-                <div className="flex items-center gap-3 text-xs text-base-content/60 mb-2">
+                <div className="flex items-center gap-3 text-xs text-base-content/65 mb-2">
                   <span className="flex items-center gap-1">
                     <FolderOpen size={12} />
                     {post.category || "General"}
@@ -429,14 +436,14 @@ const ManageBlog = () => {
                   <div className="flex gap-1">
                     <button
                       onClick={() => startEdit(post)}
-                      className="btn btn-xs btn-ghost gap-1 text-base-content/60 hover:text-primary transition-colors"
+                      className="btn btn-xs btn-ghost gap-1 text-base-content/65 hover:text-primary transition-colors"
                     >
                       <Pencil size={14} />
                       Edit
                     </button>
                     <button
                       onClick={() => setDeleteId(post._id)}
-                      className="btn btn-xs btn-ghost gap-1 text-base-content/60 hover:text-error transition-colors"
+                      className="btn btn-xs btn-ghost gap-1 text-base-content/65 hover:text-error transition-colors"
                     >
                       <Trash2 size={14} />
                       Delete
@@ -490,7 +497,12 @@ const ManageBlog = () => {
       )}
 
       {/* DELETE MODAL */}
-      <Pagination pagination={data?.pagination} page={page} onChange={setPage} busy={isLoading} />
+      <Pagination
+        pagination={data?.pagination}
+        page={page}
+        onChange={setPage}
+        busy={isLoading}
+      />
       <ConfirmModal
         isOpen={!!deleteId}
         onClose={() => setDeleteId(null)}

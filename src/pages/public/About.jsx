@@ -105,7 +105,7 @@ const About = () => {
                   variants={fadeUp}
                   className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-tight"
                 >
-                  <span className="bg-primary/10    bg-clip-text text-transparent">
+                  <span className="bg-primary/10    text-primary">
                     {about?.heading || "Creative Developer"}
                   </span>
                 </motion.h1>
@@ -160,7 +160,7 @@ const About = () => {
                     <User size={28} />
                   </div>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-5">
-                    <span className="bg-primary/10    bg-clip-text text-transparent">
+                    <span className="bg-primary/10    text-primary">
                       Personal Details
                     </span>
                   </h2>
@@ -186,7 +186,7 @@ const About = () => {
                             <Icon size={20} />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs uppercase tracking-wider text-base-content/50 font-semibold mb-1">
+                            <p className="text-xs uppercase tracking-wider text-base-content/65 font-semibold mb-1">
                               {detail.key}
                             </p>
                             <h3 className="text-base font-semibold wrap-break-word text-base-content">
@@ -215,7 +215,7 @@ const About = () => {
                     <Trophy size={28} />
                   </div>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-5">
-                    <span className="bg-primary/10    bg-clip-text text-transparent">
+                    <span className="bg-primary/10    text-primary">
                       Achievements
                     </span>
                   </h2>
@@ -236,7 +236,7 @@ const About = () => {
                         <div className="text-4xl mb-3 inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
                           {h.icon || <Trophy size={28} />}
                         </div>
-                        <div className="text-3xl md:text-4xl font-extrabold bg-primary/10   bg-clip-text text-transparent mb-1">
+                        <div className="text-3xl md:text-4xl font-extrabold bg-primary/10   text-primary mb-1">
                           {h.value}
                         </div>
                         <div className="text-xs md:text-sm text-base-content/70 font-medium uppercase tracking-wider">

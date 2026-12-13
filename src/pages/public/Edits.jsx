@@ -1,8 +1,9 @@
+import EditViewer from "../../components/ui/EditViewer";
 import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import { mediaPreview } from "../../lib/mediaPreview";
 import CreativeDriftWall from "../../components/ui/CreativeDriftWall";
 import { createPortal } from "react-dom";
-import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   motion,
   AnimatePresence,
@@ -12,23 +13,12 @@ import {
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import {
   Heart,
-  Eye,
-  X,
-  ChevronLeft,
-  ChevronRight,
   Play,
-  Maximize2,
-  Wrench,
-  Tag,
-  Sparkles,
   Camera,
   TrendingUp,
   Shuffle,
   ArrowUpDown,
   RefreshCw,
-  Star,
-  Volume2,
-  VolumeX,
   Pause,
   LayoutGrid,
   Layers,
@@ -46,351 +36,6 @@ const CATEGORY_LABELS = {
   reel: "Reels",
   "before-after": "Before & After",
   other: "Other",
-};
-
-// ── Before/After slider (enhanced) ───────────────────────────────────────────
-const BeforeAfterSlider = ({ before, after }) => {
-  const [pos, setPos] = useState(50);
-  const ref = useRef(null);
-  const dragging = useRef(false);
-
-  const update = useCallback((clientX) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    const pct = Math.max(
-      0,
-      Math.min(100, ((clientX - rect.left) / rect.width) * 100),
-    );
-    setPos(pct);
-  }, []);
-
-  useEffect(() => {
-    const onUp = () => {
-      dragging.current = false;
-    };
-    const onMove = (e) => {
-      if (!dragging.current) return;
-      update(e.touches ? e.touches[0].clientX : e.clientX);
-    };
-    window.addEventListener("mouseup", onUp);
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("touchend", onUp);
-    window.addEventListener("touchmove", onMove, { passive: true });
-    return () => {
-      window.removeEventListener("mouseup", onUp);
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("touchend", onUp);
-      window.removeEventListener("touchmove", onMove);
-    };
-  }, [update]);
-
-  return (
-    <div
-      ref={ref}
-      className="relative w-full aspect-video overflow-hidden rounded-2xl cursor-ew-resize select-none shadow-2xl"
-      onMouseDown={(e) => {
-        dragging.current = true;
-        update(e.clientX);
-      }}
-      onTouchStart={(e) => {
-        dragging.current = true;
-        update(e.touches[0].clientX);
-      }}
-    >
-      <img
-        src={after}
-        className="absolute inset-0 w-full h-full object-cover"
-        alt="after"
-      />
-      <div
-        className="absolute inset-0 overflow-hidden"
-        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-      >
-        <img
-          src={before}
-          className="absolute inset-0 w-full h-full object-cover"
-          alt="before"
-        />
-      </div>
-      <div
-        className="absolute top-0 bottom-0"
-        style={{ left: `${pos}%`, transform: "translateX(-50%)" }}
-      >
-        <div className="w-0.5 h-full bg-white/90 shadow-lg" />
-        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white shadow-xl flex items-center justify-center ring-2 ring-white/30">
-          <ChevronLeft size={14} className="text-black" />
-          <ChevronRight size={14} className="text-black" />
-        </div>
-      </div>
-      <input
-        type="range"
-        min="0"
-        max="100"
-        value={pos}
-        onChange={(event) => setPos(Number(event.target.value))}
-        onMouseDown={(event) => event.stopPropagation()}
-        onTouchStart={(event) => event.stopPropagation()}
-        aria-label="Compare before and after"
-        className="absolute bottom-4 left-4 z-20 range range-primary range-xs w-[calc(100%-2rem)]"
-      />
-      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-white text-xs font-bold tracking-wide shadow-sm">
-        BEFORE
-      </span>
-      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-white text-xs font-bold tracking-wide shadow-sm">
-        AFTER
-      </span>
-    </div>
-  );
-};
-
-// ── Enhanced Lightbox with gestures and interactions ─────────────────────────
-const Lightbox = ({ items, startIndex, onClose, onLike, onView, likedIds }) => {
-  const [current, setCurrent] = useState(startIndex);
-  const [likedLocal, setLikedLocal] = useState({});
-  const [touchStart, setTouchStart] = useState(0);
-  const countedRef = useRef(new Set());
-  const dialogRef = useRef(null);
-  const item = items[current];
-  useEffect(() => {
-    const previous = document.activeElement;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const root = dialogRef.current;
-    root.querySelector("button")?.focus();
-    const trap = (event) => {
-      if (event.key !== "Tab") return;
-      const elements = [
-        ...root.querySelectorAll(
-          "button:not(:disabled), a[href], input, video[controls]",
-        ),
-      ];
-      const first = elements[0];
-      const last = elements[elements.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    };
-    document.addEventListener("keydown", trap);
-    return () => {
-      document.body.style.overflow = overflow;
-      document.removeEventListener("keydown", trap);
-      if (previous?.isConnected) previous.focus();
-    };
-  }, []);
-
-  useEffect(() => {
-    const itemId = items[current]?._id;
-    if (itemId && !countedRef.current.has(itemId)) {
-      countedRef.current.add(itemId);
-      if (onView) onView(itemId);
-    }
-  }, [current, items, onView]);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "ArrowLeft") setCurrent((c) => Math.max(0, c - 1));
-      if (e.key === "ArrowRight")
-        setCurrent((c) => Math.min(items.length - 1, c + 1));
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [items.length, onClose]);
-
-  const handleLike = async (id) => {
-    if (likedLocal[id] || likedIds[id]) return;
-    setLikedLocal((l) => ({ ...l, [id]: true }));
-    if (onLike) {
-      const saved = await onLike(id);
-      if (saved === false)
-        setLikedLocal((previous) => ({ ...previous, [id]: false }));
-    }
-  };
-
-  const handleTouchStart = (e) => setTouchStart(e.touches[0].clientX);
-  const handleTouchEnd = (e) => {
-    const diff = touchStart - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) setCurrent((c) => Math.min(items.length - 1, c + 1));
-      else setCurrent((c) => Math.max(0, c - 1));
-    }
-    setTouchStart(0);
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      ref={dialogRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Creative edit viewer"
-      className="fixed inset-0 z-100 bg-black/95 backdrop-blur-xl flex items-center justify-center"
-      onClick={onClose}
-    >
-      <button
-        onClick={onClose}
-        aria-label="Close creative edit viewer"
-        className="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-all flex items-center justify-center backdrop-blur-sm"
-      >
-        <X size={22} className="text-white" />
-      </button>
-
-      {current > 0 && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setCurrent((c) => c - 1);
-          }}
-          aria-label="Previous creative edit"
-          className="absolute left-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition-all flex items-center justify-center backdrop-blur-sm"
-        >
-          <ChevronLeft size={24} className="text-white" />
-        </button>
-      )}
-      {current < items.length - 1 && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setCurrent((c) => c + 1);
-          }}
-          aria-label="Next creative edit"
-          className="absolute right-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition-all flex items-center justify-center backdrop-blur-sm"
-        >
-          <ChevronRight size={24} className="text-white" />
-        </button>
-      )}
-
-      <div
-        className="w-full max-w-6xl mx-auto px-4 flex flex-col lg:flex-row gap-6 items-center"
-        onClick={(e) => e.stopPropagation()}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        <div className="flex-1 w-full">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={item._id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-            >
-              {item.category === "before-after" &&
-              item.beforeImage?.url &&
-              item.afterImage?.url ? (
-                <BeforeAfterSlider
-                  before={item.beforeImage.url}
-                  after={item.afterImage.url}
-                />
-              ) : item.mediaType === "video" ? (
-                <video
-                  src={item.media.url}
-                  className="w-full rounded-2xl max-h-[75vh] object-contain shadow-2xl"
-                  controls
-                  autoPlay
-                  loop
-                />
-              ) : (
-                <img
-                  src={item.media.url}
-                  className="w-full rounded-2xl max-h-[75vh] object-contain shadow-2xl"
-                  alt={item.title}
-                  loading="lazy"
-                />
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        <div className="w-full lg:w-80 shrink-0 text-white space-y-5 bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-white/50">
-              {CATEGORY_LABELS[item.category] || item.category}
-            </span>
-            <h3 className="text-2xl font-bold mt-1">{item.title}</h3>
-            {item.description && (
-              <p className="text-white/60 text-sm mt-2 leading-relaxed">
-                {item.description}
-              </p>
-            )}
-          </div>
-
-          <div className="flex items-center gap-5">
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => handleLike(item._id)}
-              aria-label={`Like ${item.title}`}
-              disabled={likedLocal[item._id] || likedIds[item._id]}
-              className={`flex items-center gap-1.5 text-sm font-semibold transition-colors ${
-                likedLocal[item._id] || likedIds[item._id]
-                  ? "text-primary"
-                  : "text-white/50 hover:text-primary"
-              }`}
-            >
-              <Heart
-                size={18}
-                className={
-                  likedLocal[item._id] || likedIds[item._id]
-                    ? "fill-primary"
-                    : ""
-                }
-              />
-              {item.likes + (likedLocal[item._id] ? 1 : 0)}
-            </motion.button>
-            <span className="flex items-center gap-1.5 text-sm text-white/40">
-              <Eye size={16} /> {item.views}
-            </span>
-          </div>
-
-          {item.tools?.length > 0 && (
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-white/50 mb-2 flex items-center gap-1">
-                <Wrench size={12} /> Tools
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {item.tools.map((t) => (
-                  <span
-                    key={t}
-                    className="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-white/80"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {item.tags?.length > 0 && (
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-white/50 mb-2 flex items-center gap-1">
-                <Tag size={12} /> Tags
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {item.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/20 text-primary"
-                  >
-                    #{t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="pt-2 text-xs text-white/30 text-center border-t border-white/10">
-            {current + 1} / {items.length}
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
 };
 
 // A static grid keeps every edit reachable with a keyboard or reduced motion.
@@ -557,7 +202,7 @@ export const EditsSection = ({ showHero = true }) => {
       <section className="py-32 flex justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="loading loading-spinner loading-lg text-primary" />
-          <p className="text-base-content/50 animate-pulse">
+          <p className="text-base-content/65 animate-pulse">
             Loading creative edits...
           </p>
         </div>
@@ -634,7 +279,7 @@ export const EditsSection = ({ showHero = true }) => {
                 className={`p-2 rounded-full transition-all ${
                   orderType === "default"
                     ? "bg-primary/20 text-primary"
-                    : "bg-base-200 text-base-content/60 hover:bg-base-300"
+                    : "bg-base-200 text-base-content/65 hover:bg-base-300"
                 }`}
                 title="Default order"
               >
@@ -646,7 +291,7 @@ export const EditsSection = ({ showHero = true }) => {
                 className={`p-2 rounded-full transition-all ${
                   orderType === "likes"
                     ? "bg-primary/20 text-primary"
-                    : "bg-base-200 text-base-content/60 hover:bg-base-300"
+                    : "bg-base-200 text-base-content/65 hover:bg-base-300"
                 }`}
                 title="Most liked"
               >
@@ -658,7 +303,7 @@ export const EditsSection = ({ showHero = true }) => {
                 className={`p-2 rounded-full transition-all ${
                   orderType === "random"
                     ? "bg-primary/20 text-primary"
-                    : "bg-base-200 text-base-content/60 hover:bg-base-300"
+                    : "bg-base-200 text-base-content/65 hover:bg-base-300"
                 }`}
                 title="Random shuffle"
               >
@@ -726,8 +371,8 @@ export const EditsSection = ({ showHero = true }) => {
         )}
         {filteredEdits.length === 0 ? (
           <div className="text-center py-24">
-            <Camera size={56} className="mx-auto text-base-content/20 mb-4" />
-            <p className="text-base-content/50 text-lg">
+            <Camera size={56} className="mx-auto text-base-content/65 mb-4" />
+            <p className="text-base-content/65 text-lg">
               No edits in this category yet.
             </p>
           </div>
@@ -762,7 +407,7 @@ export const EditsSection = ({ showHero = true }) => {
       {lightboxIndex !== null &&
         createPortal(
           <AnimatePresence>
-            <Lightbox
+            <EditViewer
               items={viewerItems}
               startIndex={lightboxIndex}
               onClose={closeLightbox}

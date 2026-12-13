@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -103,8 +104,8 @@ const ManageServices = () => {
             value
               ?.split(",")
               .map((f) => f.trim())
-              .filter(Boolean) || []
-          )
+              .filter(Boolean) || [],
+          ),
         );
       } else {
         formData.append(key, value ?? "");
@@ -124,11 +125,11 @@ const ManageServices = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <Sparkles className="text-primary" size={28} />
             Manage Services
           </h2>
-          <p className="text-base-content/60 mt-1 text-sm">
+          <p className="text-base-content/65 mt-1 text-sm">
             Create, edit, and organize your offered services.
           </p>
         </div>
@@ -154,7 +155,7 @@ const ManageServices = () => {
               <h3 className="text-xl font-bold">
                 {editing ? "Edit Service" : "Add Service"}
               </h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Fill all service details below
               </p>
             </div>
@@ -198,7 +199,7 @@ const ManageServices = () => {
                 <div className="relative">
                   <DollarSign
                     size={16}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/40"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/65"
                   />
                   <input
                     {...register("price")}
@@ -216,7 +217,7 @@ const ManageServices = () => {
                 <div className="relative">
                   <Layers3
                     size={16}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/40"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/65"
                   />
                   <input
                     {...register("order")}
@@ -249,24 +250,21 @@ const ManageServices = () => {
                 className="input input-bordered rounded-xl w-full"
                 placeholder="Responsive Design, SEO Optimization, API Integration"
               />
-              <p className="text-xs text-base-content/50 mt-1">
+              <p className="text-xs text-base-content/65 mt-1">
                 Separate features with commas
               </p>
             </div>
 
             <div className="flex gap-3 pt-2">
-              <button
+              <AsyncButton
                 type="submit"
-                disabled={loading}
-                className="btn btn-primary rounded-xl gap-2 px-8"
+                busy={loading}
+                busyLabel="Saving…"
+                icon={<Check size={18} />}
+                className="btn-primary rounded-xl gap-2 px-8"
               >
-                {loading ? (
-                  <span className="loading loading-spinner loading-sm"></span>
-                ) : (
-                  <Check size={16} />
-                )}
                 {editing ? "Update" : "Save"}
-              </button>
+              </AsyncButton>
               <button
                 type="button"
                 onClick={closeForm}
@@ -344,14 +342,14 @@ const ManageServices = () => {
                   <div className="flex flex-col gap-2">
                     <button
                       onClick={() => startEdit(item)}
-                      className="btn btn-xs btn-circle btn-ghost text-base-content/60 hover:text-primary transition-colors"
+                      className="btn btn-xs btn-circle btn-ghost text-base-content/65 hover:text-primary transition-colors"
                       title="Edit"
                     >
                       <Pencil size={14} />
                     </button>
                     <button
                       onClick={() => setDeleteId(item._id)}
-                      className="btn btn-xs btn-circle btn-ghost text-base-content/60 hover:text-error transition-colors"
+                      className="btn btn-xs btn-circle btn-ghost text-base-content/65 hover:text-error transition-colors"
                       title="Delete"
                     >
                       <Trash2 size={14} />
@@ -368,7 +366,7 @@ const ManageServices = () => {
             <Sparkles size={42} className="text-primary" />
           </div>
           <h3 className="text-xl font-bold mb-2">No services added yet</h3>
-          <p className="text-base-content/60 max-w-md mx-auto">
+          <p className="text-base-content/65 max-w-md mx-auto">
             Add your first service offering to showcase what you provide.
           </p>
         </div>

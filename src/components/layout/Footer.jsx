@@ -31,7 +31,7 @@ export default function Footer() {
             </h2>
             {profile?.email && (
               <a
-                className="inline-block mt-5 text-sm text-base-content/60 hover:text-primary"
+                className="inline-block mt-5 text-sm text-base-content/65 hover:text-primary"
                 href={`mailto:${profile.email}`}
               >
                 {profile.email}
@@ -42,7 +42,7 @@ export default function Footer() {
             Start a conversation <ArrowUpRight size={18} />
           </Link>
         </div>
-        <div className="flex flex-wrap justify-between gap-5 border-t border-base-300 pt-7 text-xs text-base-content/45">
+        <div className="flex flex-wrap justify-between gap-5 border-t border-base-300 pt-7 text-xs text-base-content/65">
           <p>
             {settings?.footerText ||
               `© ${new Date().getFullYear()} ${profile?.fullName || "Portfolio"}. Built with purpose.`}

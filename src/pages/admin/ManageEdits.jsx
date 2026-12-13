@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 // src/pages/admin/ManageEdits.jsx
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
@@ -147,11 +148,11 @@ const ManageEdits = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <Sparkles className="text-primary" size={28} />
             Manage Edits
           </h2>
-          <p className="text-base-content/60 mt-1 text-sm">
+          <p className="text-base-content/65 mt-1 text-sm">
             Showcase your creative photo and video edits
           </p>
         </div>
@@ -177,7 +178,7 @@ const ManageEdits = () => {
               <h3 className="text-xl font-bold">
                 {editing ? "Edit Edit" : "Add New Edit"}
               </h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Fill in the details below
               </p>
             </div>
@@ -299,7 +300,7 @@ const ManageEdits = () => {
                   className="input input-bordered rounded-xl"
                   placeholder="portrait, nature, ..."
                 />
-                <p className="text-xs text-base-content/50 mt-1">
+                <p className="text-xs text-base-content/65 mt-1">
                   Comma separated
                 </p>
               </div>
@@ -314,7 +315,7 @@ const ManageEdits = () => {
                   className="input input-bordered rounded-xl"
                   placeholder="Photoshop, Lightroom, ..."
                 />
-                <p className="text-xs text-base-content/50 mt-1">
+                <p className="text-xs text-base-content/65 mt-1">
                   Comma separated
                 </p>
               </div>
@@ -340,18 +341,15 @@ const ManageEdits = () => {
             </div>
 
             <div className="flex gap-3 pt-2">
-              <button
+              <AsyncButton
                 type="submit"
-                disabled={createMut.isPending || updateMut.isPending}
-                className="btn btn-primary rounded-xl gap-2 px-8"
+                busy={createMut.isPending || updateMut.isPending}
+                busyLabel="Saving…"
+                icon={<Check size={18} />}
+                className="btn-primary rounded-xl gap-2 px-8"
               >
-                {createMut.isPending || updateMut.isPending ? (
-                  <span className="loading loading-spinner loading-sm" />
-                ) : (
-                  <Check size={16} />
-                )}
                 {editing ? "Update" : "Create"}
-              </button>
+              </AsyncButton>
               <button
                 type="button"
                 onClick={closeForm}
@@ -375,7 +373,7 @@ const ManageEdits = () => {
             <Layers size={42} className="text-primary" />
           </div>
           <h3 className="text-xl font-bold mb-2">No Edits Yet</h3>
-          <p className="text-base-content/60 max-w-md mx-auto">
+          <p className="text-base-content/65 max-w-md mx-auto">
             Start by adding your first photo or video edit.
           </p>
         </div>
@@ -403,7 +401,7 @@ const ManageEdits = () => {
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <Video size={32} className="text-base-content/30" />
+                      <Video size={32} className="text-base-content/65" />
                     </div>
                   )
                 ) : (
@@ -462,7 +460,7 @@ const ManageEdits = () => {
                   </div>
                 )}
 
-                <div className="flex items-center gap-4 mt-4 text-xs text-base-content/50">
+                <div className="flex items-center gap-4 mt-4 text-xs text-base-content/65">
                   <span>👁 {item.views} views</span>
                   <span>❤️ {item.likes} likes</span>
                   <span>

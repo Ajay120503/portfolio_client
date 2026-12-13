@@ -46,7 +46,7 @@ export function ServicesSection({
                       <h2 className="text-xl font-bold mb-3">
                         {service.title}
                       </h2>
-                      <p className="text-sm text-base-content/55 leading-relaxed mb-6">
+                      <p className="text-sm text-base-content/65 leading-relaxed mb-6">
                         {service.description}
                       </p>
                       <ul className="space-y-3 mb-8">
@@ -82,7 +82,7 @@ export function ServicesSection({
           </div>
         )}
         {!isPending && !isError && !services.length && (
-          <p className="text-base-content/50">
+          <p className="text-base-content/65">
             Have a project in mind? Get in touch to discuss it.
           </p>
         )}
@@ -92,7 +92,7 @@ export function ServicesSection({
               <h2 className="font-bold text-2xl">
                 Something different in mind?
               </h2>
-              <p className="text-sm text-base-content/55 mt-2">
+              <p className="text-sm text-base-content/65 mt-2">
                 Every great collaboration starts with a conversation.
               </p>
             </div>

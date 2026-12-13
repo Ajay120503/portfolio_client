@@ -97,7 +97,7 @@ const RichTextEditor = ({
 
       <div className="relative">
         {!value && (
-          <p className="pointer-events-none absolute left-4 top-4 text-sm text-base-content/35">
+          <p className="pointer-events-none absolute left-4 top-4 text-sm text-base-content/65">
             {placeholder}
           </p>
         )}

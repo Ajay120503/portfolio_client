@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -118,11 +119,11 @@ const ManageTestimonials = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <Sparkles className="text-primary" size={28} />
             Manage Testimonials
           </h2>
-          <p className="text-base-content/60 mt-1 text-sm">
+          <p className="text-base-content/65 mt-1 text-sm">
             Add and manage client reviews & feedback
           </p>
         </div>
@@ -148,7 +149,7 @@ const ManageTestimonials = () => {
               <h3 className="text-xl font-bold">
                 {editing ? "Edit Testimonial" : "Add Testimonial"}
               </h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Fill client review details below
               </p>
             </div>
@@ -263,7 +264,7 @@ const ManageTestimonials = () => {
             <div className="flex items-center justify-between rounded-xl bg-base-200/70 p-4 public-card">
               <div>
                 <p className="font-medium">Visible on website</p>
-                <p className="text-sm text-base-content/60">
+                <p className="text-sm text-base-content/65">
                   Show this testimonial publicly
                 </p>
               </div>
@@ -275,18 +276,15 @@ const ManageTestimonials = () => {
             </div>
 
             <div className="flex gap-3 pt-2">
-              <button
+              <AsyncButton
                 type="submit"
-                disabled={loading}
-                className="btn btn-primary rounded-xl gap-2 px-8"
+                busy={loading}
+                busyLabel="Saving…"
+                icon={<Check size={18} />}
+                className="btn-primary rounded-xl gap-2 px-8"
               >
-                {loading ? (
-                  <span className="loading loading-spinner loading-sm"></span>
-                ) : (
-                  <Check size={16} />
-                )}
                 {editing ? "Update" : "Save"}
-              </button>
+              </AsyncButton>
               <button
                 type="button"
                 onClick={closeForm}
@@ -310,7 +308,7 @@ const ManageTestimonials = () => {
             <Quote size={42} className="text-primary" />
           </div>
           <h3 className="text-xl font-bold mb-2">No testimonials yet</h3>
-          <p className="text-base-content/60 max-w-md mx-auto">
+          <p className="text-base-content/65 max-w-md mx-auto">
             Add your first client review to build trust and showcase success
             stories.
           </p>
@@ -334,7 +332,7 @@ const ManageTestimonials = () => {
                       />
                     ) : (
                       <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-                        <User size={28} className="text-primary/60" />
+                        <User size={28} className="text-primary/65" />
                       </div>
                     )}
                   </div>
@@ -346,7 +344,7 @@ const ManageTestimonials = () => {
                         <h3 className="text-lg font-bold truncate">
                           {item.name}
                         </h3>
-                        <div className="flex items-center gap-2 text-sm text-base-content/60 mt-0.5">
+                        <div className="flex items-center gap-2 text-sm text-base-content/65 mt-0.5">
                           {item.role && <span>{item.role}</span>}
                           {item.company && (
                             <>
@@ -399,7 +397,7 @@ const ManageTestimonials = () => {
                       <div className="flex gap-1">
                         <button
                           onClick={() => startEdit(item)}
-                          className="btn btn-xs btn-circle btn-ghost text-base-content/60 hover:text-primary transition-colors"
+                          className="btn btn-xs btn-circle btn-ghost text-base-content/65 hover:text-primary transition-colors"
                           title="Edit"
                         >
                           <Pencil size={14} />
@@ -411,7 +409,7 @@ const ManageTestimonials = () => {
                               data: { isVisible: !item.isVisible },
                             })
                           }
-                          className="btn btn-xs btn-circle btn-ghost text-base-content/60 hover:text-success transition-colors"
+                          className="btn btn-xs btn-circle btn-ghost text-base-content/65 hover:text-success transition-colors"
                           title={item.isVisible ? "Hide" : "Show"}
                         >
                           {item.isVisible ? (
@@ -422,7 +420,7 @@ const ManageTestimonials = () => {
                         </button>
                         <button
                           onClick={() => setDeleteId(item._id)}
-                          className="btn btn-xs btn-circle btn-ghost text-base-content/60 hover:text-error transition-colors"
+                          className="btn btn-xs btn-circle btn-ghost text-base-content/65 hover:text-error transition-colors"
                           title="Delete"
                         >
                           <Trash2 size={14} />

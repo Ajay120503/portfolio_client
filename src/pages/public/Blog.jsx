@@ -126,7 +126,7 @@ const Blog = () => {
               <div className="relative">
                 <Search
                   size={20}
-                  className="absolute left-5 top-1/2 -translate-y-1/2 text-base-content/40"
+                  className="absolute left-5 top-1/2 -translate-y-1/2 text-base-content/65"
                 />
 
                 <input
@@ -170,7 +170,7 @@ const Blog = () => {
                             />
                           ) : (
                             <div className="w-full h-full bg-primary/10    flex items-center justify-center">
-                              <FileText size={64} className="text-primary/60" />
+                              <FileText size={64} className="text-primary/65" />
                             </div>
                           )}
 
@@ -213,7 +213,7 @@ const Blog = () => {
 
                           {/* FOOTER */}
                           <div className="mt-auto pt-5">
-                            <div className="flex items-center justify-between text-sm text-base-content/50 mb-4">
+                            <div className="flex items-center justify-between text-sm text-base-content/65 mb-4">
                               <div className="flex items-center gap-1">
                                 <Eye size={14} />
                                 <span>{post.views} views</span>
@@ -248,14 +248,14 @@ const Blog = () => {
                     <div className="max-w-md mx-auto">
                       <Inbox
                         size={72}
-                        className="mx-auto mb-6 text-primary/60"
+                        className="mx-auto mb-6 text-primary/65"
                       />
 
                       <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3">
                         No Articles Found
                       </h2>
 
-                      <p className="text-base-content/60 mb-8">
+                      <p className="text-base-content/65 mb-8">
                         Try searching with different keywords or check back
                         later for new content.
                       </p>

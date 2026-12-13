@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -100,11 +101,11 @@ const ManageProfile = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <User className="text-primary" size={28} />
             Manage Profile
           </h2>
-          <p className="text-base-content/60 mt-1 text-sm">
+          <p className="text-base-content/65 mt-1 text-sm">
             Customize your portfolio profile information
           </p>
         </div>
@@ -133,7 +134,7 @@ const ManageProfile = () => {
                     />
                   ) : (
                     <div className="w-full h-full bg-primary/10   flex items-center justify-center">
-                      <User size={60} className="text-primary/60" />
+                      <User size={60} className="text-primary/65" />
                     </div>
                   )}
                 </div>
@@ -166,7 +167,7 @@ const ManageProfile = () => {
               <div className="mt-5">
                 {profile?.isAvailableForWork ? (
                   <div className="badge badge-success gap-2 px-4 py-3 shadow-sm">
-                    <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
                     Available for Work
                   </div>
                 ) : (
@@ -220,7 +221,7 @@ const ManageProfile = () => {
                 <CheckCircle size={20} className="text-primary" />
                 Basic Information
               </h3>
-              <p className="text-sm text-base-content/60 mt-1">
+              <p className="text-sm text-base-content/65 mt-1">
                 Main profile details displayed on your portfolio hero section
               </p>
             </div>
@@ -311,7 +312,7 @@ const ManageProfile = () => {
                 <Globe size={20} className="text-primary" />
                 Social Links
               </h3>
-              <p className="text-sm text-base-content/60 mt-1">
+              <p className="text-sm text-base-content/65 mt-1">
                 Add your professional social profiles – leave empty to hide the
                 icon
               </p>
@@ -336,18 +337,15 @@ const ManageProfile = () => {
           </div>
 
           {/* Save Button */}
-          <button
+          <AsyncButton
             type="submit"
-            disabled={saving}
-            className="btn btn-primary w-full h-14 text-base gap-3 rounded-2xl shadow-lg hover:shadow-xl transition-all"
+            busy={saving}
+            busyLabel="Saving…"
+            icon={<Save size={18} />}
+            className="btn-primary w-full h-14 text-base gap-3 rounded-2xl shadow-lg hover:shadow-xl transition-all"
           >
-            {saving ? (
-              <span className="loading loading-spinner loading-sm"></span>
-            ) : (
-              <Save size={20} />
-            )}
-            {saving ? "Saving Profile..." : "Save Profile"}
-          </button>
+            Save Profile
+          </AsyncButton>
         </div>
       </form>
     </div>

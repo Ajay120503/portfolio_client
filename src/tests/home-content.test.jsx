@@ -89,7 +89,7 @@ it("omits every empty collection from the homepage without empty headings or mes
   expect(
     screen.getByRole("heading", {
       level: 1,
-      name: "Thoughtful ideas. Lasting impact.",
+      name: "Good ideas. Bold execution.",
     }),
   ).toBeTruthy();
 });

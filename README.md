@@ -32,3 +32,11 @@ Run interaction checks with `npm test`, lint with `npm run lint`, and build with
 The homepage renders projects, skills, experience, testimonials, services, and education only when they have content. A missing profile also omits the hero. Requests still show loading feedback while pending; settled empty or unavailable collections leave no heading, empty card, or spacer on the homepage. Background refresh errors preserve cached content. Dedicated content pages retain explanatory empty states and retry controls.
 
 Shared public headings use React Bits BlurText, section/card reveals use AnimatedContent, and the hero/about portraits use TiltedCard. These styles use the existing black/lemon palette. Admin layouts are unaffected. The source attribution and adaptation notes live in `src/components/reactbits/README.md`.
+
+### Viewer, contrast, and loading controls
+
+Creative edits open in a full-screen viewer with a contained media stage and an independently scrolling details panel on desktop. On smaller screens, the image and details stack below a sticky control bar. Arrow keys navigate edits, Escape closes the viewer, and comparison/video controls keep their own keyboard behavior. Media failures retain the description and offer the original asset link.
+
+The homepage idea room provides Sketch/Shape/Share previews alongside the portrait. It does not invent project metrics or availability.
+
+`AsyncButton` reserves a shared grid cell for both its idle and busy labels and a fixed icon slot. All admin submit, delete, and refresh controls use it so loading does not change button dimensions. Admin busy icons remain static. Opacity-based white utility remapping was removed; muted text now uses a readable minimum opacity, with contrast regression tests covering black, translucent lemon surfaces, and solid lemon controls.

@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -27,8 +28,8 @@ const ManageExperience = () => {
   const experiences = Array.isArray(data)
     ? data
     : Array.isArray(data?.data)
-    ? data.data
-    : [];
+      ? data.data
+      : [];
 
   const queryClient = useQueryClient();
 
@@ -120,8 +121,8 @@ const ManageExperience = () => {
             value
               ?.split(",")
               .map((tech) => tech.trim())
-              .filter(Boolean) || []
-          )
+              .filter(Boolean) || [],
+          ),
         );
       } else {
         formData.append(key, value ?? "");
@@ -140,11 +141,11 @@ const ManageExperience = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <Briefcase className="text-primary" size={28} />
             Manage Experience
           </h2>
-          <p className="text-base-content/60 mt-1 text-sm">
+          <p className="text-base-content/65 mt-1 text-sm">
             Add and manage your work experience timeline
           </p>
         </div>
@@ -170,7 +171,7 @@ const ManageExperience = () => {
               <h3 className="text-xl font-bold">
                 {editing ? "Edit Experience" : "Add Experience"}
               </h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Fill all important professional details
               </p>
             </div>
@@ -291,17 +292,15 @@ const ManageExperience = () => {
             </div>
 
             <div className="flex gap-3 pt-2">
-              <button
+              <AsyncButton
                 type="submit"
-                disabled={createMutation.isPending || updateMutation.isPending}
-                className="btn btn-primary rounded-xl gap-2 px-8"
+                busy={createMutation.isPending || updateMutation.isPending}
+                busyLabel="Saving…"
+                icon={<Check size={18} />}
+                className="btn-primary rounded-xl gap-2 px-8"
               >
-                {(createMutation.isPending || updateMutation.isPending) && (
-                  <span className="loading loading-spinner loading-sm"></span>
-                )}
-                <Check size={16} />
                 {editing ? "Update" : "Save"}
-              </button>
+              </AsyncButton>
               <button
                 type="button"
                 onClick={closeForm}
@@ -325,7 +324,7 @@ const ManageExperience = () => {
             <Building2 size={42} className="text-primary" />
           </div>
           <h3 className="text-xl font-bold mb-2">No experience entries yet</h3>
-          <p className="text-base-content/60 max-w-md mx-auto">
+          <p className="text-base-content/65 max-w-md mx-auto">
             Add your professional experience to showcase your career journey.
           </p>
         </div>
@@ -347,7 +346,7 @@ const ManageExperience = () => {
                     />
                   ) : (
                     <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center">
-                      <Building2 size={32} className="text-primary/60" />
+                      <Building2 size={32} className="text-primary/65" />
                     </div>
                   )}
                 </div>
@@ -368,7 +367,7 @@ const ManageExperience = () => {
                     {item.company}
                   </p>
 
-                  <div className="flex flex-wrap gap-4 text-sm text-base-content/60 mb-3">
+                  <div className="flex flex-wrap gap-4 text-sm text-base-content/65 mb-3">
                     <div className="flex items-center gap-1.5">
                       <MapPin size={14} />
                       <span>{item.location || "Remote"}</span>
@@ -384,11 +383,14 @@ const ManageExperience = () => {
                         {item.isCurrent
                           ? "Present"
                           : item.endDate
-                          ? new Date(item.endDate).toLocaleDateString("en-US", {
-                              month: "short",
-                              year: "numeric",
-                            })
-                          : "Present"}
+                            ? new Date(item.endDate).toLocaleDateString(
+                                "en-US",
+                                {
+                                  month: "short",
+                                  year: "numeric",
+                                },
+                              )
+                            : "Present"}
                       </span>
                     </div>
                   </div>

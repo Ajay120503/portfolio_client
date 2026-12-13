@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -117,11 +118,11 @@ const ManageEducation = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <GraduationCap className="text-primary" size={28} />
             Manage Education
           </h2>
-          <p className="text-base-content/60 mt-1 text-sm">
+          <p className="text-base-content/65 mt-1 text-sm">
             Manage your academic qualifications and studies
           </p>
         </div>
@@ -147,7 +148,7 @@ const ManageEducation = () => {
               <h3 className="text-xl font-bold">
                 {editing ? "Edit Education" : "Add Education"}
               </h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Fill your academic information
               </p>
             </div>
@@ -224,7 +225,7 @@ const ManageEducation = () => {
               <div className="flex items-center justify-between rounded-xl bg-base-200 p-4">
                 <div>
                   <span className="block font-medium">Currently Studying</span>
-                  <span className="text-sm text-base-content/60">
+                  <span className="text-sm text-base-content/65">
                     Mark this education as ongoing
                   </span>
                 </div>
@@ -269,17 +270,15 @@ const ManageEducation = () => {
             </div>
 
             <div className="flex gap-3 pt-2">
-              <button
+              <AsyncButton
                 type="submit"
-                disabled={createMut.isPending || updateMut.isPending}
-                className="btn btn-primary rounded-xl gap-2 px-8"
+                busy={createMut.isPending || updateMut.isPending}
+                busyLabel="Saving…"
+                icon={<Check size={18} />}
+                className="btn-primary rounded-xl gap-2 px-8"
               >
-                {(createMut.isPending || updateMut.isPending) && (
-                  <span className="loading loading-spinner loading-sm"></span>
-                )}
-                <Check size={16} />
                 {editing ? "Update" : "Save"}
-              </button>
+              </AsyncButton>
               <button
                 type="button"
                 onClick={closeForm}
@@ -303,7 +302,7 @@ const ManageEducation = () => {
             <GraduationCap size={42} className="text-primary" />
           </div>
           <h3 className="text-xl font-bold mb-2">No education added yet</h3>
-          <p className="text-base-content/60 max-w-md mx-auto">
+          <p className="text-base-content/65 max-w-md mx-auto">
             Add your educational qualifications to showcase your academic
             background.
           </p>
@@ -327,7 +326,7 @@ const ManageEducation = () => {
                       />
                     ) : (
                       <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-                        <Building2 size={28} className="text-primary/60" />
+                        <Building2 size={28} className="text-primary/65" />
                       </div>
                     )}
                   </div>
@@ -348,7 +347,7 @@ const ManageEducation = () => {
                       {edu.degree}
                       {edu.field ? ` in ${edu.field}` : ""}
                     </p>
-                    <div className="flex flex-wrap items-center gap-3 mt-2 text-xs md:text-sm text-base-content/60">
+                    <div className="flex flex-wrap items-center gap-3 mt-2 text-xs md:text-sm text-base-content/65">
                       <div className="flex items-center gap-1">
                         <Calendar size={14} />
                         <span>
@@ -374,13 +373,13 @@ const ManageEducation = () => {
                   <div className="flex flex-col gap-2">
                     <button
                       onClick={() => startEdit(edu)}
-                      className="btn btn-xs btn-circle btn-ghost text-base-content/60 hover:text-primary transition-colors"
+                      className="btn btn-xs btn-circle btn-ghost text-base-content/65 hover:text-primary transition-colors"
                     >
                       <Pencil size={14} />
                     </button>
                     <button
                       onClick={() => setDeleteId(edu._id)}
-                      className="btn btn-xs btn-circle btn-ghost text-base-content/60 hover:text-error transition-colors"
+                      className="btn btn-xs btn-circle btn-ghost text-base-content/65 hover:text-error transition-colors"
                     >
                       <Trash2 size={14} />
                     </button>

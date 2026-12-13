@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import {
@@ -70,7 +71,9 @@ const Login = () => {
               <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-primary/10   shadow-xl transition-transform hover:scale-105 duration-300">
                 <Code2
                   size={40}
-                  className={theme === "black" ? "text-black" : "text-white"}
+                  className={
+                    theme === "black" ? "text-black" : "text-base-content"
+                  }
                 />
               </div>
             </div>
@@ -83,10 +86,10 @@ const Login = () => {
               </span>
             </div>
 
-            <h1 className="mb-3 text-4xl font-black leading-tight bg-primary/10   bg-clip-text text-transparent">
+            <h1 className="mb-3 text-4xl font-black leading-tight bg-primary/10   text-primary">
               Welcome Back
             </h1>
-            <p className="mx-auto max-w-sm leading-relaxed text-base-content/60">
+            <p className="mx-auto max-w-sm leading-relaxed text-base-content/65">
               Sign in to manage your portfolio, projects, experience, skills,
               and website settings.
             </p>
@@ -96,7 +99,7 @@ const Login = () => {
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Email field */}
               <div className="form-control">
-                <label className="label">
+                <label className="label" htmlFor="admin-email">
                   <span className="label-text text-sm font-semibold">
                     Email Address
                   </span>
@@ -104,9 +107,10 @@ const Login = () => {
                 <div className="group relative">
                   <Mail
                     size={18}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-base-content/40 transition-all group-focus-within:text-primary"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-base-content/65 transition-all group-focus-within:text-primary"
                   />
                   <input
+                    id="admin-email"
                     type="email"
                     value={email}
                     autoComplete="username"
@@ -120,7 +124,7 @@ const Login = () => {
 
               {/* Password field */}
               <div className="form-control">
-                <label className="label">
+                <label className="label" htmlFor="admin-password">
                   <span className="label-text text-sm font-semibold">
                     Password
                   </span>
@@ -128,9 +132,10 @@ const Login = () => {
                 <div className="group relative">
                   <Lock
                     size={18}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-base-content/40 transition-all group-focus-within:text-primary"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-base-content/65 transition-all group-focus-within:text-primary"
                   />
                   <input
+                    id="admin-password"
                     type={showPassword ? "text" : "password"}
                     value={password}
                     autoComplete="current-password"
@@ -142,7 +147,7 @@ const Login = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword((value) => !value)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-base-content/40 transition-colors hover:text-primary"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-base-content/65 transition-colors hover:text-primary"
                   >
                     {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                   </button>
@@ -150,48 +155,19 @@ const Login = () => {
               </div>
 
               {/* Submit button */}
-              <button
+              <AsyncButton
                 type="submit"
-                disabled={loading}
-                className="btn mt-4 h-14 w-full rounded-xl border-none text-sm font-bold text-white shadow-lg transition-all hover:shadow-xl hover:scale-[1.02] disabled:scale-100"
-                style={{
-                  background:
-                    "var(--color-primary)",
-                }}
+                busy={loading}
+                busyLabel="Signing in…"
+                icon={<ArrowRight size={18} />}
+                className="btn-primary mt-4 h-14 w-full rounded-xl border-none text-sm font-bold text-primary-content shadow-lg transition-all hover:shadow-xl hover:scale-[1.02] disabled:scale-100"
               >
-                {loading ? (
-                  <>
-                    <span
-                      className={`loading loading-spinner loading-sm ${
-                        theme === "black" ? "text-black" : "text-white"
-                      }`}
-                    />
-                    <span
-                      className={`${
-                        theme === "black" ? "text-black" : "text-white"
-                      }`}
-                    >
-                      Signing In...
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <div
-                      className={`flex justify-center items-center space-x-1
-                        ${theme === "black" ? "text-black" : "text-white"}
-                      `}
-                    >
-                      <Sparkles size={18} />
-                      Access Dashboard
-                      <ArrowRight size={18} />
-                    </div>
-                  </>
-                )}
-              </button>
+                Access Dashboard
+              </AsyncButton>
             </form>
 
             {/* Demo hint */}
-            {/* <p className="mt-6 text-center text-xs text-base-content/40">
+            {/* <p className="mt-6 text-center text-xs text-base-content/65">
               Demo credentials pre-filled
             </p> */}
           </div>

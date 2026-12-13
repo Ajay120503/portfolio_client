@@ -1,8 +1,8 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-
 
 import {
   Save,
@@ -138,11 +138,11 @@ const ManageSettings = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <Settings className="text-primary" size={28} />
             Site Settings
           </h2>
-          <p className="text-base-content/60 mt-1 text-sm">
+          <p className="text-base-content/65 mt-1 text-sm">
             Customize your portfolio appearance and behavior
           </p>
         </div>
@@ -161,7 +161,7 @@ const ManageSettings = () => {
             </div>
             <div>
               <h3 className="text-xl font-bold">General Settings</h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Main website information
               </p>
             </div>
@@ -183,7 +183,9 @@ const ManageSettings = () => {
                 <label className="label">
                   <span className="label-text font-medium">Default Theme</span>
                 </label>
-                <p className="input flex items-center text-sm">Dark · Black & lemon</p>
+                <p className="input flex items-center text-sm">
+                  Dark · Black & lemon
+                </p>
               </div>
             </div>
 
@@ -229,7 +231,7 @@ const ManageSettings = () => {
                 <ShieldAlert className="text-warning" size={22} />
                 <div>
                   <p className="font-medium">Maintenance Mode</p>
-                  <p className="text-sm text-base-content/60">
+                  <p className="text-sm text-base-content/65">
                     Temporarily disable public access
                   </p>
                 </div>
@@ -251,13 +253,16 @@ const ManageSettings = () => {
             </div>
             <div>
               <h3 className="text-xl font-bold">Appearance</h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Portfolio appearance
               </p>
             </div>
           </div>
 
-          <p className="text-sm text-base-content/60 mb-6">One consistent dark appearance, using black and lemon across your portfolio and workspace.</p>
+          <p className="text-sm text-base-content/65 mb-6">
+            One consistent dark appearance, using black and lemon across your
+            portfolio and workspace.
+          </p>
 
           <div className="form-control">
             <label className="label">
@@ -281,13 +286,13 @@ const ManageSettings = () => {
                 fontFamily: fontStacks[watch("fontFamily")] || fontStacks.inter,
               }}
             >
-              <p className="text-xs text-base-content/40 mb-1 font-sans">
+              <p className="text-xs text-base-content/65 mb-1 font-sans">
                 Preview
               </p>
               <p className="text-base font-semibold text-base-content">
                 The quick brown fox jumps over the lazy dog
               </p>
-              <p className="text-sm text-base-content/60 mt-0.5">
+              <p className="text-sm text-base-content/65 mt-0.5">
                 Aa Bb Cc — 0123456789
               </p>
             </div>
@@ -303,7 +308,7 @@ const ManageSettings = () => {
               </div>
               <div>
                 <h3 className="text-xl font-bold">Navigation Links</h3>
-                <p className="text-sm text-base-content/60">
+                <p className="text-sm text-base-content/65">
                   Customize navbar menu items
                 </p>
               </div>
@@ -320,8 +325,8 @@ const ManageSettings = () => {
 
           {navLinks.length === 0 ? (
             <div className="text-center py-12 border border-dashed border-base-300 rounded-2xl">
-              <Menu size={40} className="mx-auto text-base-content/30 mb-3" />
-              <p className="text-base-content/50">No navigation links added</p>
+              <Menu size={40} className="mx-auto text-base-content/65 mb-3" />
+              <p className="text-base-content/65">No navigation links added</p>
               <button
                 type="button"
                 onClick={addNavLink}
@@ -339,7 +344,7 @@ const ManageSettings = () => {
                   className="flex flex-col sm:flex-row gap-3 p-4 rounded-2xl bg-base-200/50 public-card"
                 >
                   <div className="flex-1">
-                    <label className="block text-xs font-medium text-base-content/60 mb-1">
+                    <label className="block text-xs font-medium text-base-content/65 mb-1">
                       Label
                     </label>
                     <input
@@ -352,7 +357,7 @@ const ManageSettings = () => {
                     />
                   </div>
                   <div className="flex-1">
-                    <label className="block text-xs font-medium text-base-content/60 mb-1">
+                    <label className="block text-xs font-medium text-base-content/65 mb-1">
                       Path
                     </label>
                     <input
@@ -386,7 +391,7 @@ const ManageSettings = () => {
             </div>
             <div>
               <h3 className="text-xl font-bold">SEO Meta Settings</h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Improve search engine visibility
               </p>
             </div>
@@ -423,7 +428,7 @@ const ManageSettings = () => {
                 className="input input-bordered rounded-xl"
                 placeholder="developer, portfolio, react, fullstack"
               />
-              <p className="text-xs text-base-content/50 mt-1">
+              <p className="text-xs text-base-content/65 mt-1">
                 Separate keywords with commas
               </p>
             </div>
@@ -431,18 +436,15 @@ const ManageSettings = () => {
         </div>
 
         {/* SAVE BUTTON */}
-        <button
+        <AsyncButton
           type="submit"
-          disabled={saving}
-          className="btn btn-primary w-full h-14 text-base font-semibold gap-3 rounded-2xl shadow-lg hover:shadow-xl transition-all"
+          busy={saving}
+          busyLabel="Saving…"
+          icon={<Save size={18} />}
+          className="btn-primary w-full h-14 text-base font-semibold gap-3 rounded-2xl shadow-lg hover:shadow-xl transition-all"
         >
-          {saving ? (
-            <span className="loading loading-spinner loading-sm"></span>
-          ) : (
-            <Save size={20} />
-          )}
-          {saving ? "Saving Settings..." : "Save All Settings"}
-        </button>
+          Save All Settings
+        </AsyncButton>
       </form>
     </div>
   );

@@ -111,7 +111,7 @@ const Projects = () => {
                   <div className="relative flex-1">
                     <Search
                       size={18}
-                      className="absolute left-5 top-1/2 -translate-y-1/2 text-base-content/40"
+                      className="absolute left-5 top-1/2 -translate-y-1/2 text-base-content/65"
                     />
                     <input
                       type="text"
@@ -165,7 +165,7 @@ const Projects = () => {
             {/* Results stats */}
             {!isLoading && projects.length > 0 && (
               <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-                <div className="flex items-center gap-2 text-sm text-base-content/60">
+                <div className="flex items-center gap-2 text-sm text-base-content/65">
                   <LayoutGrid size={16} />
                   <span>
                     Showing{" "}
@@ -269,7 +269,7 @@ const Projects = () => {
                                   href={project.githubUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="btn btn-circle btn-sm bg-base-100/90 backdrop-blur-md border-none hover:bg-primary hover:text-white transition-all"
+                                  className="btn btn-circle btn-sm bg-base-100/90 backdrop-blur-md border-none hover:bg-primary hover:text-base-content transition-all"
                                   aria-label="GitHub Repository"
                                 >
                                   <Github size={16} />
@@ -281,7 +281,7 @@ const Projects = () => {
                                   href={project.liveUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="btn btn-circle btn-sm bg-base-100/90 backdrop-blur-md border-none hover:bg-primary hover:text-white transition-all"
+                                  className="btn btn-circle btn-sm bg-base-100/90 backdrop-blur-md border-none hover:bg-primary hover:text-base-content transition-all"
                                   aria-label="Live Demo"
                                 >
                                   <ExternalLink size={16} />
@@ -343,7 +343,7 @@ const Projects = () => {
                                 View Project
                                 <ArrowRight size={16} />
                               </Link>
-                              <div className="flex items-center gap-1 text-xs text-base-content/50">
+                              <div className="flex items-center gap-1 text-xs text-base-content/65">
                                 <Code2 size={14} />
                                 <span>{project.technologies?.length || 0}</span>
                               </div>
@@ -367,7 +367,7 @@ const Projects = () => {
                     <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3">
                       No projects found
                     </h3>
-                    <p className="text-base-content/60 max-w-md mx-auto">
+                    <p className="text-base-content/65 max-w-md mx-auto">
                       Try adjusting your search or clearing the filters.
                     </p>
                     <button

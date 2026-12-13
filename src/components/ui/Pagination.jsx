@@ -15,7 +15,7 @@ export default function Pagination({
       aria-label="Pagination"
       className="flex flex-wrap items-center justify-between gap-4 mt-8 border-t border-base-300 pt-5"
     >
-      <p className="text-xs text-base-content/50">
+      <p className="text-xs text-base-content/65">
         Page {page} of {pagination.pages} · {pagination.total} items
       </p>
       <div className="flex gap-2">

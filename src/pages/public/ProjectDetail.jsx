@@ -44,7 +44,7 @@ const ProjectDetail = () => {
         <Navbar />
         <div className="flex flex-col items-center justify-center min-h-[70vh] gap-5">
           <span className="loading loading-spinner loading-lg text-primary" />
-          <p className="text-base-content/60 animate-pulse">
+          <p className="text-base-content/65 animate-pulse">
             Loading project...
           </p>
         </div>
@@ -58,11 +58,11 @@ const ProjectDetail = () => {
       <div className="public-page min-h-screen">
         <Navbar />
         <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 text-center">
-          <FileQuestion size={72} className="mb-5 text-primary/60" />
+          <FileQuestion size={72} className="mb-5 text-primary/65" />
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3">
             Project not found
           </h2>
-          <p className="text-base-content/60 mb-6 max-w-md">
+          <p className="text-base-content/65 mb-6 max-w-md">
             The project you’re looking for doesn’t exist or may have been
             removed.
           </p>
@@ -123,7 +123,7 @@ const ProjectDetail = () => {
                 <ArrowLeft size={18} /> Back to Projects
               </Link>
 
-              <div className="hidden sm:flex items-center gap-2 text-sm text-base-content/60">
+              <div className="hidden sm:flex items-center gap-2 text-sm text-base-content/65">
                 <Link to="/" className="hover:text-primary transition-colors">
                   Home
                 </Link>
@@ -281,7 +281,7 @@ const ProjectDetail = () => {
                             className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
                           />
                           <div className="absolute inset-0 bg-primary/10    opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                          <div className="image-caption-surface absolute bottom-4 left-4 right-4 flex items-center justify-between text-base-content opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                             <span className="text-sm font-medium">
                               Screenshot {i + 1}
                             </span>
@@ -308,7 +308,7 @@ const ProjectDetail = () => {
                       <h3 className="text-2xl font-black mb-1">
                         Project Links
                       </h3>
-                      <p className="text-sm text-base-content/60">
+                      <p className="text-sm text-base-content/65">
                         Explore the live project and source code.
                       </p>
                     </div>
@@ -347,7 +347,7 @@ const ProjectDetail = () => {
                       )}
 
                       {!project.liveUrl && !project.githubUrl && (
-                        <p className="text-sm text-base-content/50 text-center py-2">
+                        <p className="text-sm text-base-content/65 text-center py-2">
                           No external links available.
                         </p>
                       )}
@@ -359,7 +359,7 @@ const ProjectDetail = () => {
                           <p className="text-2xl font-black text-primary">
                             {project.views || 0}
                           </p>
-                          <p className="text-xs text-base-content/60 mt-1">
+                          <p className="text-xs text-base-content/65 mt-1">
                             Views
                           </p>
                         </div>
@@ -367,7 +367,7 @@ const ProjectDetail = () => {
                           <p className="text-2xl font-black text-secondary">
                             {project.technologies?.length || 0}
                           </p>
-                          <p className="text-xs text-base-content/60 mt-1">
+                          <p className="text-xs text-base-content/65 mt-1">
                             Tech Stack
                           </p>
                         </div>
@@ -405,7 +405,7 @@ const ProjectDetail = () => {
                   <div className="public-card rounded-4xl">
                     <div className="card-body p-6 space-y-3 text-sm">
                       <div className="flex items-center justify-between">
-                        <span className="text-base-content/60">Status</span>
+                        <span className="text-base-content/65">Status</span>
                         <span
                           className={`badge capitalize ${
                             project.status === "completed"
@@ -418,13 +418,13 @@ const ProjectDetail = () => {
                       </div>
                       {year && (
                         <div className="flex items-center justify-between">
-                          <span className="text-base-content/60">Year</span>
+                          <span className="text-base-content/65">Year</span>
                           <span className="font-semibold">{year}</span>
                         </div>
                       )}
                       {project.featured && (
                         <div className="flex items-center justify-between">
-                          <span className="text-base-content/60">
+                          <span className="text-base-content/65">
                             Highlight
                           </span>
                           <span className="badge badge-warning gap-1">

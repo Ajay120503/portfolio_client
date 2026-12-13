@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -27,10 +28,10 @@ const ManageAbout = () => {
   const about = Array.isArray(data)
     ? data
     : Array.isArray(data?.data)
-    ? data.data
-    : data
-    ? [data]
-    : [];
+      ? data.data
+      : data
+        ? [data]
+        : [];
 
   const queryClient = useQueryClient();
 
@@ -91,15 +92,15 @@ const ManageAbout = () => {
       "funFacts",
       Array.isArray(item.funFacts)
         ? item.funFacts.join(", ")
-        : item.funFacts || ""
+        : item.funFacts || "",
     );
     setValue(
       "highlights",
-      item.highlights ? JSON.stringify(item.highlights, null, 2) : ""
+      item.highlights ? JSON.stringify(item.highlights, null, 2) : "",
     );
     setValue(
       "personalDetails",
-      item.personalDetails ? JSON.stringify(item.personalDetails, null, 2) : ""
+      item.personalDetails ? JSON.stringify(item.personalDetails, null, 2) : "",
     );
   };
 
@@ -157,11 +158,11 @@ const ManageAbout = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   text-primary flex items-center gap-2">
             <User className="text-primary" size={28} />
             Manage About
           </h2>
-          <p className="text-base-content/60 mt-1 text-sm">
+          <p className="text-base-content/65 mt-1 text-sm">
             Customize your portfolio about section – tell your story.
           </p>
         </div>
@@ -191,7 +192,7 @@ const ManageAbout = () => {
               <h3 className="text-xl font-bold">
                 {editing ? "Edit About" : "Create About"}
               </h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Fill your portfolio about details
               </p>
             </div>
@@ -278,7 +279,7 @@ const ManageAbout = () => {
   }
 ]`}
                 />
-                <p className="text-xs text-base-content/50 mt-1">
+                <p className="text-xs text-base-content/65 mt-1">
                   Array of objects with icon, label, value
                 </p>
               </div>
@@ -312,7 +313,7 @@ const ManageAbout = () => {
   }
 ]`}
                 />
-                <p className="text-xs text-base-content/50 mt-1">
+                <p className="text-xs text-base-content/65 mt-1">
                   Array of objects with key and value
                 </p>
               </div>
@@ -333,18 +334,15 @@ const ManageAbout = () => {
             </div>
 
             {/* Submit */}
-            <button
+            <AsyncButton
               type="submit"
-              disabled={createMut.isPending || updateMut.isPending}
-              className="btn btn-primary w-full gap-2 rounded-xl shadow-lg"
+              busy={createMut.isPending || updateMut.isPending}
+              busyLabel="Saving…"
+              icon={<Check size={18} />}
+              className="btn-primary w-full gap-2 rounded-xl shadow-lg"
             >
-              {createMut.isPending || updateMut.isPending ? (
-                <span className="loading loading-spinner loading-sm"></span>
-              ) : (
-                <Check size={18} />
-              )}
               {editing ? "Update About" : "Create About"}
-            </button>
+            </AsyncButton>
           </form>
         </div>
       )}
@@ -361,7 +359,7 @@ const ManageAbout = () => {
             <User size={42} className="text-primary" />
           </div>
           <h3 className="text-2xl font-bold mb-3">No About Section Yet</h3>
-          <p className="text-base-content/60 max-w-md mx-auto mb-6">
+          <p className="text-base-content/65 max-w-md mx-auto mb-6">
             Create your portfolio about section and tell visitors about
             yourself.
           </p>

@@ -27,7 +27,7 @@ function PortfolioRoutes() {
         <h1 className="text-3xl font-bold text-center">
           A fresh perspective is on its way.
         </h1>
-        <p className="text-base-content/55 text-center">
+        <p className="text-base-content/65 text-center">
           The portfolio is being updated. Please check back soon.
         </p>
         <a href="/admin/login" className="text-xs underline">

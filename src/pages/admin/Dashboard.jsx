@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -62,18 +63,19 @@ export default function Dashboard() {
           <h1 className="text-3xl font-bold tracking-tight">
             Workspace overview<span className="text-primary">.</span>
           </h1>
-          <p className="text-sm text-base-content/55 mt-2">
+          <p className="text-sm text-base-content/65 mt-2">
             A clear view of your content and the people reaching out.
           </p>
         </div>
-        <button
-          className="btn btn-outline btn-sm"
+        <AsyncButton
           onClick={() => refetch()}
-          disabled={isFetching}
+          busy={isFetching}
+          busyLabel="Updating…"
+          icon={<RefreshCw size={14} />}
+          className="btn-outline btn-sm"
         >
-          <RefreshCw size={14} />
-          {isFetching ? "Updating…" : "Refresh"}
-        </button>
+          Refresh
+        </AsyncButton>
       </div>
       {isError && (
         <div role="alert" className="border border-primary rounded-lg p-5">
@@ -98,7 +100,7 @@ export default function Dashboard() {
               {isPending ? "…" : isError ? "—" : (value ?? 0)}
             </p>
             <p
-              className={`text-xs mt-2 ${i === 0 ? "text-black/70" : "text-base-content/60"}`}
+              className={`text-xs mt-2 ${i === 0 ? "text-black/80" : "text-base-content/65"}`}
             >
               {label}
             </p>
@@ -110,7 +112,7 @@ export default function Dashboard() {
           <div className="p-5 border-b border-base-300 flex items-center justify-between gap-3">
             <div>
               <h2 className="font-semibold">Latest messages</h2>
-              <p className="text-xs text-base-content/50 mt-1">
+              <p className="text-xs text-base-content/65 mt-1">
                 Conversations start here.
               </p>
             </div>
@@ -139,14 +141,14 @@ export default function Dashboard() {
                       <p className="font-semibold text-sm truncate">
                         {msg.name}
                       </p>
-                      <span className="text-xs text-base-content/40 shrink-0">
+                      <span className="text-xs text-base-content/65 shrink-0">
                         {new Date(msg.createdAt).toLocaleDateString(undefined, {
                           month: "short",
                           day: "numeric",
                         })}
                       </span>
                     </div>
-                    <p className="truncate text-sm text-base-content/60 mt-1">
+                    <p className="truncate text-sm text-base-content/65 mt-1">
                       {msg.subject}
                     </p>
                     {!msg.isRead && (
@@ -164,7 +166,7 @@ export default function Dashboard() {
               <p className="font-semibold">
                 {isError ? "Messages unavailable" : "Your inbox is clear"}
               </p>
-              <p className="text-sm text-base-content/45 mt-2">
+              <p className="text-sm text-base-content/65 mt-2">
                 {isError
                   ? "Refresh to reconnect to your portfolio."
                   : "Messages from your contact form will appear here."}
@@ -174,7 +176,7 @@ export default function Dashboard() {
         </section>
         <section className="admin-surface rounded-xl p-5">
           <h2 className="font-semibold mb-1">Make it yours</h2>
-          <p className="text-xs text-base-content/50 mb-6">
+          <p className="text-xs text-base-content/65 mb-6">
             Pick up where you left off.
           </p>
           <div className="space-y-2">
@@ -187,7 +189,7 @@ export default function Dashboard() {
                 <Icon size={18} className="text-primary shrink-0" />
                 <div className="flex-1">
                   <p className="font-semibold text-sm">{label}</p>
-                  <p className="text-xs text-base-content/45 mt-1 leading-relaxed">
+                  <p className="text-xs text-base-content/65 mt-1 leading-relaxed">
                     {desc}
                   </p>
                 </div>
@@ -197,7 +199,7 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
-      <p className="text-xs text-base-content/40">
+      <p className="text-xs text-base-content/65">
         {dataUpdatedAt
           ? `Last synced at ${new Date(dataUpdatedAt).toLocaleTimeString()}. Changes refresh automatically.`
           : "Connecting to your portfolio…"}

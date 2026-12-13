@@ -152,7 +152,7 @@ const Contact = () => {
                         </div>
 
                         <div>
-                          <p className="text-sm text-base-content/50">
+                          <p className="text-sm text-base-content/65">
                             Email Response
                           </p>
 
@@ -166,7 +166,7 @@ const Contact = () => {
                         </div>
 
                         <div>
-                          <p className="text-sm text-base-content/50">
+                          <p className="text-sm text-base-content/65">
                             Secure Communication
                           </p>
 
@@ -182,7 +182,7 @@ const Contact = () => {
                         </div>
 
                         <div>
-                          <p className="text-sm text-base-content/50">
+                          <p className="text-sm text-base-content/65">
                             Availability
                           </p>
 
@@ -221,7 +221,7 @@ const Contact = () => {
                                 {platform}
                               </p>
 
-                              <p className="text-sm text-base-content/50 truncate">
+                              <p className="text-sm text-base-content/65 truncate">
                                 {url}
                               </p>
                             </div>
@@ -249,7 +249,7 @@ const Contact = () => {
                       <div>
                         <h2 className="text-3xl font-bold">Send Message</h2>
 
-                        <p className="text-base-content/60">
+                        <p className="text-base-content/65">
                           Fill the form below
                         </p>
                       </div>

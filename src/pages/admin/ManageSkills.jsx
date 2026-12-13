@@ -1,3 +1,4 @@
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -50,8 +51,8 @@ const ManageSkills = () => {
   const skills = Array.isArray(data)
     ? data
     : Array.isArray(data?.data)
-    ? data.data
-    : [];
+      ? data.data
+      : [];
   const queryClient = useQueryClient();
 
   const [showForm, setShowForm] = useState(false);
@@ -149,11 +150,11 @@ const ManageSkills = () => {
 
   const grouped = CATEGORIES.reduce((acc, category) => {
     const filteredSkills = skills.filter(
-      (skill) => skill.category === category
+      (skill) => skill.category === category,
     );
     if (filteredSkills.length > 0) {
       acc[category] = filteredSkills.sort(
-        (a, b) => (a.order || 0) - (b.order || 0)
+        (a, b) => (a.order || 0) - (b.order || 0),
       );
     }
     return acc;
@@ -164,11 +165,11 @@ const ManageSkills = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black flex items-center gap-2 bg-primary/10   bg-clip-text text-transparent">
+          <h2 className="text-3xl font-black flex items-center gap-2 bg-primary/10   text-primary">
             <Sparkles className="text-primary" size={28} />
             Manage Skills
           </h2>
-          <p className="text-base-content/60 mt-1">
+          <p className="text-base-content/65 mt-1">
             Organize and showcase your technical expertise
           </p>
         </div>
@@ -188,7 +189,7 @@ const ManageSkills = () => {
         <div className="card bg-base-100/80 backdrop-blur-sm public-card shadow-xl rounded-3xl p-6 md:p-8">
           <div className="flex items-center gap-3 mb-6">
             <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-md"
+              className="w-12 h-12 rounded-2xl flex items-center justify-center text-base-content shadow-md"
               style={{ background: "var(--color-primary)" }}
             >
               {editingSkill ? <Pencil size={22} /> : <Plus size={22} />}
@@ -197,7 +198,7 @@ const ManageSkills = () => {
               <h3 className="text-xl font-bold">
                 {editingSkill ? "Edit Skill" : "Add New Skill"}
               </h3>
-              <p className="text-sm text-base-content/60">
+              <p className="text-sm text-base-content/65">
                 Fill all required details below
               </p>
             </div>
@@ -257,7 +258,7 @@ const ManageSkills = () => {
                 {...register("percentage")}
                 className="range range-primary"
               />
-              <div className="w-full flex justify-between text-xs text-base-content/50 px-2 mt-1">
+              <div className="w-full flex justify-between text-xs text-base-content/65 px-2 mt-1">
                 <span>Beginner</span>
                 <span>Intermediate</span>
                 <span>Advanced</span>
@@ -297,18 +298,15 @@ const ManageSkills = () => {
 
             {/* Buttons */}
             <div className="md:col-span-2 flex flex-col sm:flex-row gap-3 pt-2">
-              <button
+              <AsyncButton
                 type="submit"
-                disabled={createMutation.isPending || updateMutation.isPending}
-                className="btn btn-primary flex-1 gap-2 h-12 rounded-2xl shadow-lg"
+                busy={createMutation.isPending || updateMutation.isPending}
+                busyLabel="Saving…"
+                icon={<Check size={18} />}
+                className="btn-primary flex-1 gap-2 h-12 rounded-2xl shadow-lg"
               >
-                {createMutation.isPending || updateMutation.isPending ? (
-                  <span className="loading loading-spinner loading-sm"></span>
-                ) : (
-                  <Check size={18} />
-                )}
                 {editingSkill ? "Update Skill" : "Add Skill"}
-              </button>
+              </AsyncButton>
               <button
                 type="button"
                 onClick={cancelForm}
@@ -328,9 +326,9 @@ const ManageSkills = () => {
         </div>
       ) : skills.length === 0 ? (
         <div className="card bg-base-100/60 backdrop-blur-sm public-card rounded-3xl p-16 text-center">
-          <Layers3 size={60} className="mx-auto mb-4 text-base-content/20" />
+          <Layers3 size={60} className="mx-auto mb-4 text-base-content/65" />
           <h3 className="text-xl font-bold mb-2">No skills added yet</h3>
-          <p className="text-base-content/60 mb-6">
+          <p className="text-base-content/65 mb-6">
             Start building your skill showcase
           </p>
           <button
@@ -353,25 +351,25 @@ const ManageSkills = () => {
               >
                 {/* Category Header */}
                 <div
-                  className={`bg-primary/10 ${config.gradient} p-5 text-white relative overflow-hidden`}
+                  className={`bg-primary/10 ${config.gradient} p-5 text-base-content relative overflow-hidden`}
                 >
                   <div className="absolute right-0 top-0 opacity-10 text-8xl -translate-y-4 translate-x-4">
                     <Icon size={120} strokeWidth={0.5} />
                   </div>
                   <div className="flex items-center justify-between relative z-10">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-xl bg-primary/20 backdrop-blur flex items-center justify-center">
                         <Icon size={22} />
                       </div>
                       <div>
                         <h3 className="text-xl font-bold">{category}</h3>
-                        <p className="text-white/80 text-sm">
+                        <p className="text-base-content/80 text-sm">
                           {categorySkills.length} skill
                           {categorySkills.length > 1 ? "s" : ""}
                         </p>
                       </div>
                     </div>
-                    <div className="badge badge-ghost bg-white/20 border-none text-white">
+                    <div className="badge badge-ghost bg-primary/20 border-none text-base-content">
                       {categorySkills.length}
                     </div>
                   </div>
@@ -416,13 +414,13 @@ const ManageSkills = () => {
                           <div className="flex items-center gap-1">
                             <button
                               onClick={() => startEdit(skill)}
-                              className="btn btn-xs btn-circle btn-ghost text-base-content/60 hover:text-primary transition-colors"
+                              className="btn btn-xs btn-circle btn-ghost text-base-content/65 hover:text-primary transition-colors"
                             >
                               <Pencil size={14} />
                             </button>
                             <button
                               onClick={() => setDeleteId(skill._id)}
-                              className="btn btn-xs btn-circle btn-ghost text-base-content/60 hover:text-error transition-colors"
+                              className="btn btn-xs btn-circle btn-ghost text-base-content/65 hover:text-error transition-colors"
                             >
                               <Trash2 size={14} />
                             </button>

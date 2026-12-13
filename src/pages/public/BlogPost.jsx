@@ -35,7 +35,7 @@ const BlogPost = () => {
         <div className="flex flex-col items-center justify-center min-h-screen gap-5">
           <span className="loading loading-spinner loading-lg text-primary"></span>
 
-          <p className="text-base-content/60 animate-pulse">
+          <p className="text-base-content/65 animate-pulse">
             Loading amazing article...
           </p>
         </div>
@@ -50,13 +50,13 @@ const BlogPost = () => {
         <Navbar />
 
         <div className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
-          <FileQuestion size={76} className="mb-5 text-primary/60" />
+          <FileQuestion size={76} className="mb-5 text-primary/65" />
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3">
             Post Not Found
           </h2>
 
-          <p className="text-base-content/60 max-w-md mb-8">
+          <p className="text-base-content/65 max-w-md mb-8">
             The article you are looking for may have been removed or the URL
             might be incorrect.
           </p>
@@ -154,7 +154,7 @@ const BlogPost = () => {
 
               {/* META INFO */}
               <div className=" public-card rounded-2xl flex flex-wrap items-center justify-between gap-4 sm:gap-5 mb-8 sm:mb-10 p-5 sm:p-8">
-                <div className="flex flex-wrap gap-5 text-sm text-base-content/60">
+                <div className="flex flex-wrap gap-5 text-sm text-base-content/65">
                   {post.publishedAt && (
                     <div className="flex items-center gap-2">
                       <Calendar size={16} />

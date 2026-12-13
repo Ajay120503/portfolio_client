@@ -7,7 +7,7 @@ const Loader = ({ text = "Loading…" }) => (
     </div>
     <div className="text-center">
       <p className="eyebrow mb-3">Good things take a moment</p>
-      <p className="text-sm text-base-content/60">{text}</p>
+      <p className="text-sm text-base-content/65">{text}</p>
     </div>
   </div>
 );

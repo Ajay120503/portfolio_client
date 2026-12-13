@@ -182,7 +182,7 @@ export function SkillsSection({ showHero = true, hideWhenEmpty = false }) {
             </div>
           </div>
         ) : (
-          <p className="public-card rounded-lg p-8 mt-10 text-base-content/55">
+          <p className="public-card rounded-lg p-8 mt-10 text-base-content/65">
             The toolkit is being updated. Check back soon.
           </p>
         )}

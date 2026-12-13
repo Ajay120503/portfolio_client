@@ -1,5 +1,6 @@
+import AsyncButton from "./AsyncButton";
 import { useEffect, useId, useRef } from "react";
-import { X } from "lucide-react";
+import { X, Trash2 } from "lucide-react";
 
 const Modal = ({ isOpen, onClose, title, children, size = "md" }) => {
   const dialogRef = useRef(null);
@@ -95,13 +96,15 @@ export const ConfirmModal = ({
       <button onClick={onClose} className="btn btn-ghost">
         Cancel
       </button>
-      <button
+      <AsyncButton
         onClick={onConfirm}
-        className={`btn btn-error ${loading ? "loading" : ""}`}
-        disabled={loading}
+        busy={loading}
+        busyLabel="Deleting…"
+        icon={<Trash2 size={16} />}
+        className="btn-error"
       >
-        {loading ? "Deleting..." : "Delete"}
-      </button>
+        Delete
+      </AsyncButton>
     </div>
   </Modal>
 );
