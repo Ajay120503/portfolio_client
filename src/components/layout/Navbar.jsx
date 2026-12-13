@@ -32,7 +32,9 @@ export default function Navbar() {
           <span>
             <Code2 size={22} />
           </span>
-          {profile?.fullName || "Portfolio"}
+          <span className="site-brand-name">
+            {profile?.fullName || "Portfolio"}
+          </span>
           <span className="text-primary">.</span>
         </Link>
         <nav

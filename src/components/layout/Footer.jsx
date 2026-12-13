@@ -21,7 +21,7 @@ export default function Footer() {
   const { data: profile } = useProfile();
   const { data: settings } = useSettings();
   return (
-    <footer className="border-t border-base-300 px-6 pt-16 pb-8">
+    <footer className="site-footer border-t border-base-300 px-6 pt-16 pb-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap justify-between items-end gap-8 pb-12">
           <div>
@@ -47,7 +47,7 @@ export default function Footer() {
             {settings?.footerText ||
               `© ${new Date().getFullYear()} ${profile?.fullName || "Portfolio"}. Built with purpose.`}
           </p>
-          <div className="flex gap-5">
+          <div className="footer-social-links flex gap-5">
             {Object.entries(profile?.socialLinks || {})
               .filter(([platform, url]) => url && icons[platform])
               .map(([platform, url]) => {

@@ -61,3 +61,7 @@ Public page titles share the Projects typography, kicker, accent, description, a
 Contact pairs a project invitation with a numbered brief, suggested subjects, accessible validation, a stable submit button, and inline delivery feedback. Failed submissions retain the draft; only successful delivery clears it. Availability and social links use saved profile data. Testimonials use a lead quote and signed feedback wall, omitting hidden records and missing ratings.
 
 Article and project detail pages share loading/retry states, working share/copy controls, original-image galleries, and readable long-form typography. A heading index is generated from rendered sanitized HTML or Markdown. Project pages include stored case-study links, tools, and a chapter directory only when those sections have content. Edit descriptions also support sanitized rich text. All layouts retain the single black/lemon theme and stack on narrow screens.
+
+### Mobile section layout
+
+Public layouts use the Experience section’s single-column rhythm below 768px: shared 20px side gutters, full available content width, and wrapping controls. Catalogue cards, hero/About portraits, feedback, contact forms, and reading layouts no longer use conflicting phone width caps or negative side offsets. Contact and testimonials also stack on wider phones. Horizontal category browsing and content pagers remain available inside their section boundaries.
