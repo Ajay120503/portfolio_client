@@ -1,3 +1,5 @@
+import { useDebouncedValue } from '../../hooks/useDebouncedValue';
+import Pagination from '../../components/ui/Pagination';
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -22,8 +24,11 @@ const Blog = () => {
   const [search, setSearch] = useState("");
 
   const { data: settings } = useSettings();
+  const [page, setPage] = useState(1);
+  const debouncedSearch = useDebouncedValue(search);
   const { data, isLoading } = useBlogs({
-    search: search || undefined,
+    search: debouncedSearch || undefined,
+    page, limit: 12,
   });
 
   const blogs = useMemo(() => data?.data || [], [data]);
@@ -57,7 +62,7 @@ const Blog = () => {
 
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5">
                 Developer{" "}
-                <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                <span className="bg-primary/10    bg-clip-text text-transparent">
                   Blog
                 </span>
               </h1>
@@ -125,7 +130,7 @@ const Blog = () => {
                   type="text"
                   placeholder="Search articles, tutorials, technologies..."
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                   className="input input-bordered input-lg public-input w-full pl-14 shadow-xl"
                 />
               </div>
@@ -161,13 +166,13 @@ const Blog = () => {
                               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                             />
                           ) : (
-                            <div className="w-full h-full bg-linear-to-br from-primary/20 via-secondary/10 to-accent/20 flex items-center justify-center">
+                            <div className="w-full h-full bg-primary/10    flex items-center justify-center">
                               <FileText size={64} className="text-primary/60" />
                             </div>
                           )}
 
                           {/* OVERLAY */}
-                          <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent"></div>
+                          <div className="absolute inset-0 bg-primary/10   "></div>
 
                           {/* READ TIME */}
                           <div className="absolute bottom-4 left-4">
@@ -266,6 +271,7 @@ const Blog = () => {
           </div>
         </section>
 
+        <div className="max-w-7xl mx-auto px-6 pb-12"><Pagination pagination={data?.pagination} page={page} onChange={setPage} busy={isLoading} /></div>
         <Footer />
       </div>
     </HelmetProvider>

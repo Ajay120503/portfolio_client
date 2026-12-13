@@ -157,7 +157,7 @@ const ManageAbout = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
             <User className="text-primary" size={28} />
             Manage About
           </h2>

@@ -100,7 +100,7 @@ const ManageProfile = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
             <User className="text-primary" size={28} />
             Manage Profile
           </h2>
@@ -132,7 +132,7 @@ const ManageProfile = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                    <div className="w-full h-full bg-primary/10   flex items-center justify-center">
                       <User size={60} className="text-primary/60" />
                     </div>
                   )}

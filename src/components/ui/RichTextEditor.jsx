@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   Bold,
   Code,
@@ -29,6 +29,10 @@ const RichTextEditor = ({
   minHeight = 220,
 }) => {
   const editorRef = useRef(null);
+
+  useEffect(() => {
+    if (editorRef.current && editorRef.current.innerHTML !== value) editorRef.current.innerHTML = value || '';
+  }, [value]);
 
   const emitChange = () => {
     onChange?.(editorRef.current?.innerHTML || "");
@@ -105,7 +109,6 @@ const RichTextEditor = ({
           onBlur={emitChange}
           className="rich-content prose max-w-none overflow-y-auto p-4 text-base-content outline-none prose-headings:text-base-content prose-p:text-base-content/80 prose-a:text-primary prose-strong:text-base-content"
           style={{ minHeight }}
-          dangerouslySetInnerHTML={{ __html: value || "" }}
         />
       </div>
     </div>

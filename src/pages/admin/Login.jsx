@@ -17,8 +17,8 @@ import { useTheme } from "../../hooks/useTheme";
 import { useAuth } from "../../context/AuthContext";
 
 const Login = () => {
-  const [email, setEmail] = useState("admin@portfolio.com");
-  const [password, setPassword] = useState("admin123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { login, isAuthenticated } = useAuth();
@@ -45,7 +45,7 @@ const Login = () => {
   };
 
   return (
-    <div className="public-page relative flex min-h-screen items-center justify-center overflow-hidden bg-base-100 px-4 py-10">
+    <div className="admin-shell relative flex min-h-screen items-center justify-center overflow-hidden bg-base-100 px-4 py-10">
       {/* Animated background orbs */}
       {/* <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-40 -left-40 h-125 w-125 rounded-full bg-primary/20 blur-3xl animate-pulse" />
@@ -61,13 +61,13 @@ const Login = () => {
       <div className="relative z-10 w-full max-w-md">
         <div className="relative overflow-hidden rounded-4xl border border-base-200 bg-base-100/80 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:shadow-primary/10">
           {/* Top accent gradient */}
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-primary via-secondary to-primary" />
+          <div className="absolute inset-x-0 top-0 h-1.5 bg-primary/10   " />
 
           <div className="px-8 pt-10 text-center">
             {/* Logo / Icon */}
             <div className="relative mx-auto mb-6 w-fit">
               <div className="absolute inset-0 rounded-3xl bg-primary/40 blur-2xl animate-pulse" />
-              <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-linear-to-br from-primary to-secondary shadow-xl transition-transform hover:scale-105 duration-300">
+              <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-primary/10   shadow-xl transition-transform hover:scale-105 duration-300">
                 <Code2
                   size={40}
                   className={theme === "black" ? "text-black" : "text-white"}
@@ -83,7 +83,7 @@ const Login = () => {
               </span>
             </div>
 
-            <h1 className="mb-3 text-4xl font-black leading-tight bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <h1 className="mb-3 text-4xl font-black leading-tight bg-primary/10   bg-clip-text text-transparent">
               Welcome Back
             </h1>
             <p className="mx-auto max-w-sm leading-relaxed text-base-content/60">
@@ -108,7 +108,8 @@ const Login = () => {
                   />
                   <input
                     type="email"
-                    // value={email}
+                    value={email}
+                    autoComplete="username"
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="admin@portfolio.com"
                     className="input input-bordered h-14 w-full rounded-xl border-base-200 bg-base-200/50 pl-12 text-sm transition-all focus:border-primary focus:bg-base-100 focus:shadow-md"
@@ -131,7 +132,8 @@ const Login = () => {
                   />
                   <input
                     type={showPassword ? "text" : "password"}
-                    // value={password}
+                    value={password}
+                    autoComplete="current-password"
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="••••••••"
                     className="input input-bordered h-14 w-full rounded-xl border-base-200 bg-base-200/50 pl-12 pr-14 text-sm transition-all focus:border-primary focus:bg-base-100 focus:shadow-md"
@@ -154,7 +156,7 @@ const Login = () => {
                 className="btn mt-4 h-14 w-full rounded-xl border-none text-sm font-bold text-white shadow-lg transition-all hover:shadow-xl hover:scale-[1.02] disabled:scale-100"
                 style={{
                   background:
-                    "linear-gradient(135deg,var(--color-primary),var(--color-secondary))",
+                    "var(--color-primary)",
                 }}
               >
                 {loading ? (

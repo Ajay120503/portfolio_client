@@ -1,50 +1,41 @@
-const Loader = ({ size = "md", text = "Loading..." }) => {
-  const sizes = { sm: "loading-sm", md: "loading-md", lg: "loading-lg" };
-  return (
-    <div className="flex flex-col items-center justify-center gap-3 py-12">
-      <span
-        className={`loading loading-spinner ${sizes[size]} text-primary`}
-      ></span>
-      {text && <p className="text-base-content/60 text-sm">{text}</p>}
+const Loader = ({ text = "Loading…" }) => (
+  <div className="loading-studio" role="status" aria-live="polite">
+    <div className="loading-mark" aria-hidden="true">
+      <i />
+      <i />
+      <i />
     </div>
-  );
-};
-
-export const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-base-100">
-    <div className="flex flex-col items-center gap-4">
-      <div className="w-16 h-16 rounded-full border-4 border-primary/20 border-t-primary animate-spin"></div>
-      <p className="text-base-content/60">Loading...</p>
+    <div className="text-center">
+      <p className="eyebrow mb-3">Good things take a moment</p>
+      <p className="text-sm text-base-content/60">{text}</p>
     </div>
   </div>
 );
-
+export const PageLoader = () => <Loader text="Preparing your experience…" />;
 export const SkeletonCard = () => (
-  <div className="card bg-base-200 animate-pulse">
-    <div className="h-48 bg-base-300 rounded-t-2xl"></div>
-    <div className="card-body gap-3">
-      <div className="h-4 bg-base-300 rounded w-3/4"></div>
-      <div className="h-3 bg-base-300 rounded w-full"></div>
-      <div className="h-3 bg-base-300 rounded w-5/6"></div>
-      <div className="flex gap-2 mt-2">
-        <div className="h-6 w-16 bg-base-300 rounded-full"></div>
-        <div className="h-6 w-16 bg-base-300 rounded-full"></div>
-      </div>
+  <div
+    className="public-card rounded-xl overflow-hidden"
+    role="status"
+    aria-label="Loading content"
+  >
+    <div className="skeleton h-48" />
+    <div className="p-6 space-y-4">
+      <div className="skeleton h-5 w-3/4 rounded" />
+      <div className="skeleton h-3 rounded" />
+      <div className="skeleton h-3 w-4/5 rounded" />
+      <div className="skeleton h-8 w-1/3 rounded" />
     </div>
   </div>
 );
-
 export const SkeletonText = ({ lines = 3 }) => (
-  <div className="space-y-3 animate-pulse">
-    {Array.from({ length: lines }).map((_, i) => (
+  <div className="space-y-3" role="status" aria-label="Loading content">
+    {Array.from({ length: lines }, (_, i) => (
       <div
         key={i}
-        className={`h-3 bg-base-300 rounded ${
-          i === lines - 1 ? "w-4/5" : "w-full"
-        }`}
-      ></div>
+        className="skeleton h-3 rounded"
+        style={{ width: i === lines - 1 ? "80%" : "100%" }}
+      />
     ))}
   </div>
 );
-
 export default Loader;

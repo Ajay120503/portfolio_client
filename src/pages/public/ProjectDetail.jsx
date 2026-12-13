@@ -1,3 +1,4 @@
+import RichContent from '../../components/ui/RichContent';
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
@@ -105,7 +106,7 @@ const ProjectDetail = () => {
               className="absolute inset-0 opacity-[0.04]"
               style={{
                 backgroundImage:
-                  "radial-gradient(currentColor 1px, transparent 1px)",
+                  "var(--color-primary)",
                 backgroundSize: "22px 22px",
               }}
             />
@@ -148,7 +149,7 @@ const ProjectDetail = () => {
                 transition={{ duration: 0.6 }}
                 className="public-image-frame relative rounded-4xl overflow-hidden mb-12 group shadow-2xl"
               >
-                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/15 to-transparent z-10" />
+                <div className="absolute inset-0 bg-primary/10    z-10" />
                 <img
                   src={project.coverImage.url}
                   alt={project.title}
@@ -241,12 +242,7 @@ const ProjectDetail = () => {
                         </h2>
                       </div>
 
-                      <div
-                        className="prose prose-lg max-w-none prose-headings:text-base-content prose-p:text-base-content/80 prose-strong:text-primary prose-a:text-primary"
-                        dangerouslySetInnerHTML={{
-                          __html: project.longDescription,
-                        }}
-                      />
+                      <RichContent content={project.longDescription} />
                     </div>
                   </motion.div>
                 )}
@@ -284,7 +280,7 @@ const ProjectDetail = () => {
                             loading="lazy"
                             className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
                           />
-                          <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                          <div className="absolute inset-0 bg-primary/10    opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                             <span className="text-sm font-medium">
                               Screenshot {i + 1}
@@ -308,7 +304,7 @@ const ProjectDetail = () => {
                 <div className="sticky top-28 space-y-6">
                   {/* Action card */}
                   <div className="public-card rounded-4xl overflow-hidden">
-                    <div className="bg-linear-to-r from-primary/20 via-secondary/20 to-primary/20 p-6 border-b border-base-300">
+                    <div className="bg-primary/10    p-6 border-b border-base-300">
                       <h3 className="text-2xl font-black mb-1">
                         Project Links
                       </h3>
@@ -326,7 +322,7 @@ const ProjectDetail = () => {
                           className="btn rounded-2xl w-full justify-between border-none text-primary-content hover:brightness-110"
                           style={{
                             background:
-                              "linear-gradient(135deg,var(--color-primary),var(--color-secondary))",
+                              "var(--color-primary)",
                           }}
                         >
                           <span className="flex items-center gap-2">

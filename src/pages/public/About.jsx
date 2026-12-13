@@ -1,3 +1,4 @@
+import RichContent from '../../components/ui/RichContent';
 import { motion } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import {
@@ -79,7 +80,7 @@ const About = () => {
                     className="absolute -inset-4 rounded-full opacity-70 blur-md group-hover:opacity-100 transition duration-500"
                     style={{
                       background:
-                        "conic-gradient(from 0deg, var(--color-primary), var(--color-secondary), var(--color-accent), var(--color-primary))",
+                        "var(--color-primary)",
                       animation: "spin 8s linear infinite",
                     }}
                   />
@@ -93,7 +94,7 @@ const About = () => {
                           className="w-full h-full object-cover transition duration-700 group-hover:scale-110"
                         />
                       ) : (
-                        <div className="w-full h-full bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                        <div className="w-full h-full bg-primary/10   flex items-center justify-center">
                           <User size={80} className="text-primary/60" />
                         </div>
                       )}
@@ -135,7 +136,7 @@ const About = () => {
                   variants={fadeUp}
                   className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-tight"
                 >
-                  <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                  <span className="bg-primary/10    bg-clip-text text-transparent">
                     {about?.heading || "Creative Developer"}
                   </span>
                 </motion.h1>
@@ -154,10 +155,7 @@ const About = () => {
                     variants={fadeUp}
                     className="relative bg-base-200/50 backdrop-blur-sm rounded-2xl p-6 border-l-4 border-primary shadow-sm"
                   >
-                    <div
-                      className="prose prose-sm sm:prose-base max-w-none prose-p:text-base-content/80 prose-headings:text-base-content"
-                      dangerouslySetInnerHTML={{ __html: about.bio }}
-                    />
+                    <RichContent content={about.bio} />
                   </motion.div>
                 )}
 
@@ -193,7 +191,7 @@ const About = () => {
                     <User size={28} />
                   </div>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-5">
-                    <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                    <span className="bg-primary/10    bg-clip-text text-transparent">
                       Personal Details
                     </span>
                   </h2>
@@ -215,7 +213,7 @@ const About = () => {
                       >
                         <div className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-primary/5 group-hover:bg-primary/10 transition-colors" />
                         <div className="relative flex items-start gap-4">
-                          <div className="p-3 rounded-xl bg-linear-to-br from-primary/20 to-primary/5 text-primary shadow-sm group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                          <div className="p-3 rounded-xl bg-primary/10   text-primary shadow-sm group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                             <Icon size={20} />
                           </div>
                           <div className="flex-1 min-w-0">
@@ -248,7 +246,7 @@ const About = () => {
                     <Trophy size={28} />
                   </div>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-5">
-                    <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                    <span className="bg-primary/10    bg-clip-text text-transparent">
                       Achievements
                     </span>
                   </h2>
@@ -258,18 +256,18 @@ const About = () => {
                   {about.highlights.map((h, i) => (
                     <motion.div
                       key={i}
-                      className="group relative bg-linear-to-br from-base-100 to-base-200/80 backdrop-blur-sm public-card rounded-2xl p-6 text-center shadow-md hover:shadow-xl hover:-translate-y-1 hover:border-primary/40 transition-all duration-300 overflow-hidden"
+                      className="group relative bg-primary/10   backdrop-blur-sm public-card rounded-2xl p-6 text-center shadow-md hover:shadow-xl hover:-translate-y-1 hover:border-primary/40 transition-all duration-300 overflow-hidden"
                       initial={{ opacity: 0, y: 30 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.08 }}
                     >
-                      <div className="absolute inset-0 bg-linear-to-br from-primary/0 via-primary/0 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="absolute inset-0 bg-primary/10    opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                       <div className="relative z-10">
                         <div className="text-4xl mb-3 inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
                           {h.icon || <Trophy size={28} />}
                         </div>
-                        <div className="text-3xl md:text-4xl font-extrabold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent mb-1">
+                        <div className="text-3xl md:text-4xl font-extrabold bg-primary/10   bg-clip-text text-transparent mb-1">
                           {h.value}
                         </div>
                         <div className="text-xs md:text-sm text-base-content/70 font-medium uppercase tracking-wider">

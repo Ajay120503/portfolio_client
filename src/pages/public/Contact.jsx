@@ -29,13 +29,13 @@ import { useProfile, useSettings } from "../../hooks/usePortfolioData";
 import { contactAPI } from "../../api";
 
 const schema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  name: z.string().trim().max(100).min(2, "Name must be at least 2 characters"),
 
-  email: z.string().email("Invalid email address"),
+  email: z.string().trim().max(254).email("Invalid email address"),
 
-  subject: z.string().min(3, "Subject must be at least 3 characters"),
+  subject: z.string().trim().max(200).min(3, "Subject must be at least 3 characters"),
 
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  message: z.string().trim().max(5000).min(10, "Message must be at least 10 characters"),
 });
 
 const socialIcons = {
@@ -67,8 +67,8 @@ const Contact = () => {
       toast.success("Message sent successfully! I'll get back to you soon.");
 
       reset();
-    } catch {
-      toast.error("Failed to send message. Please try again.");
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to send message. Please try again.");
     }
   };
 
@@ -100,7 +100,7 @@ const Contact = () => {
               </div>
 
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5">
-                <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                <span className="bg-primary/10    bg-clip-text text-transparent">
                   Get In Touch
                 </span>
               </h1>
@@ -366,7 +366,7 @@ const Contact = () => {
                         className="btn btn-primary w-full h-14 rounded-2xl text-base font-semibold border-none shadow-xl hover:scale-[1.01] transition-all duration-300"
                         style={{
                           background:
-                            "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
+                            "var(--color-primary)",
                         }}
                       >
                         {isSubmitting ? (

@@ -13,8 +13,7 @@ import {
   Newspaper,
 } from "lucide-react";
 
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import RichContent from '../../components/ui/RichContent';
 
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
@@ -118,7 +117,7 @@ const BlogPost = () => {
                   />
 
                   {/* IMAGE OVERLAY */}
-                  <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent"></div>
+                  <div className="absolute inset-0 bg-primary/10   "></div>
 
                   {/* FLOATING BADGE */}
                   <div className="absolute bottom-5 left-5">
@@ -214,9 +213,7 @@ const BlogPost = () => {
                       prose-li:text-base-content/80
                     "
                   >
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                      {post.content}
-                    </ReactMarkdown>
+                    <RichContent content={post.content} />
                   </div>
                 </div>
               </div>

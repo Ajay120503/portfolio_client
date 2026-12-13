@@ -1,3 +1,4 @@
+import RichContent from '../../components/ui/RichContent';
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -90,7 +91,7 @@ const ExperienceCard = ({ item, index }) => {
       <div className={`md:w-1/2 md:ml-0 ${isEven ? "md:pr-10" : "md:pl-10"}`}>
         <div className="public-card rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/20">
           {/* Top color bar */}
-          <div className="h-1 w-full bg-linear-to-r from-primary to-secondary" />
+          <div className="h-1 w-full bg-primary/10  " />
 
           <div className="p-5 sm:p-6">
             {/* Header row */}
@@ -176,10 +177,7 @@ const ExperienceCard = ({ item, index }) => {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <div
-                        className="prose prose-sm max-w-none mt-4 text-base-content/65 leading-relaxed border-t border-base-200 pt-4"
-                        dangerouslySetInnerHTML={{ __html: item.description }}
-                      />
+                      <div className="mt-4 border-t border-base-300 pt-4 text-sm text-base-content/65"><RichContent content={item.description} /></div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -246,7 +244,7 @@ export const ExperienceSection = () => {
           </div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5">
             Work{" "}
-            <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            <span className="bg-primary/10    bg-clip-text text-transparent">
               Experience
             </span>
           </h1>
@@ -267,9 +265,9 @@ export const ExperienceSection = () => {
         ) : (
           <div className="relative max-w-5xl mx-auto">
             {/* Timeline center line */}
-            {/* <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-primary/30 via-primary/15 to-transparent -translate-x-1/2" /> */}
+            {/* <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-px bg-primary/10    -translate-x-1/2" /> */}
             {/* Timeline center line — hidden on mobile */}
-            <div className="hidden md:block absolute md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-primary/30 via-primary/15 to-transparent -translate-x-1/2" />
+            <div className="hidden md:block absolute md:left-1/2 top-0 bottom-0 w-px bg-primary/10    -translate-x-1/2" />
             <div className="space-y-10 sm:space-y-12">
               {experiences.map((item, index) => (
                 <ExperienceCard key={item._id} item={item} index={index} />

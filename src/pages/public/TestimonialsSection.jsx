@@ -58,7 +58,7 @@ export const TestimonialsSection = () => {
           </div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5">
             Client{" "}
-            <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            <span className="bg-primary/10    bg-clip-text text-transparent">
               Testimonials
             </span>
           </h1>
@@ -95,7 +95,7 @@ export const TestimonialsSection = () => {
                 className="group public-card public-card-hover relative bg-base-100/80 backdrop-blur-sm rounded-3xl p-6 flex flex-col gap-4"
               >
                 {/* Decorative shine */}
-                <div className="absolute inset-0 rounded-3xl bg-linear-to-r from-transparent via-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute inset-0 rounded-3xl bg-primary/10    opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                 {/* Quote icon */}
                 <div className="flex items-center justify-between">

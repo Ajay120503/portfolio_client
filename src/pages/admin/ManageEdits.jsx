@@ -101,7 +101,7 @@ const ManageEdits = () => {
     setValue("tools", item.tools?.join(", ") || "");
     setValue("isVisible", item.isVisible ?? true);
     setValue("isFeatured", item.isFeatured ?? false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   const closeForm = () => {
@@ -147,7 +147,7 @@ const ManageEdits = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
             <Sparkles className="text-primary" size={28} />
             Manage Edits
           </h2>

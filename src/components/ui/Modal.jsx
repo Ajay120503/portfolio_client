@@ -1,7 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useId, useRef } from "react";
 import { X } from "lucide-react";
 
 const Modal = ({ isOpen, onClose, title, children, size = "md" }) => {
+  const dialogRef = useRef(null);
+  const titleId = useId();
   const sizes = {
     sm: "max-w-md",
     md: "max-w-2xl",
@@ -10,15 +12,39 @@ const Modal = ({ isOpen, onClose, title, children, size = "md" }) => {
   };
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
+    if (!isOpen) return;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const dialog = dialogRef.current;
+    const focusable = () => [
+      ...dialog.querySelectorAll(
+        'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]',
+      ),
+    ];
+    focusable()[0]?.focus();
+    const handleKey = (event) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "Tab") {
+        const elements = focusable();
+        const first = elements[0];
+        const last = elements[elements.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
     };
-  }, [isOpen]);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKey);
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -31,10 +57,16 @@ const Modal = ({ isOpen, onClose, title, children, size = "md" }) => {
         onClick={onClose}
       />
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
         className={`relative w-full ${sizes[size]} max-h-[90vh] overflow-y-auto rounded-2xl border border-base-300 bg-base-200 shadow-2xl`}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-base-300 bg-base-200 p-5">
-          <h3 className="text-lg font-bold">{title}</h3>
+          <h3 id={titleId} className="text-lg font-bold">
+            {title}
+          </h3>
           <button
             onClick={onClose}
             className="btn btn-ghost btn-sm btn-circle"

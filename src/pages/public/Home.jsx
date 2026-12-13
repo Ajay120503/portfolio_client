@@ -1,429 +1,134 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  ArrowRight,
-  Code2,
+  ArrowUpRight,
+  ArrowDown,
   Download,
   Github,
-  Globe,
-  Instagram,
   Linkedin,
-  Twitter,
-  Youtube,
+  Code2,
 } from "lucide-react";
 import { HelmetProvider, Helmet } from "react-helmet-async";
-
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
-import { useProfile, useSettings } from "../../hooks/usePortfolioData";
+import {
+  useProfile,
+  useSettings,
+  useProjects,
+} from "../../hooks/usePortfolioData";
 import { ExperienceSection } from "./Experience";
-import { ServicesSection } from "./Services";
 import { SkillsSection } from "./Skills";
 import { TestimonialsSection } from "./TestimonialsSection";
+import Loader, { SkeletonCard } from "../../components/ui/Loader";
 
-const socialIcons = {
-  github: Github,
-  linkedin: Linkedin,
-  twitter: Twitter,
-  instagram: Instagram,
-  youtube: Youtube,
-  website: Globe,
+const reveal = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.1 },
+  transition: { duration: 0.45 },
 };
-
-// --- Hero Skeleton Loader ---
-const HeroSkeleton = () => (
-  <section className="relative flex min-h-screen items-center justify-center px-4 pt-24 sm:px-6 lg:px-8">
-    <div className="mx-auto w-full max-w-7xl">
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-        <div className="space-y-6">
-          <div className="skeleton h-8 w-48 rounded-full"></div>
-          <div className="skeleton h-12 w-3/4 rounded-2xl"></div>
-          <div className="skeleton h-6 w-1/2 rounded-xl"></div>
-          <div className="skeleton h-20 w-full rounded-2xl"></div>
-          <div className="flex gap-4">
-            <div className="skeleton h-12 w-32 rounded-2xl"></div>
-            <div className="skeleton h-12 w-32 rounded-2xl"></div>
-          </div>
-          <div className="flex gap-3">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="skeleton h-10 w-10 rounded-full"></div>
-            ))}
-          </div>
-        </div>
-        <div className="flex justify-center">
-          <div className="skeleton h-64 w-64 rounded-full md:h-80 md:w-80"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-const TypingText = ({
-  texts = [],
-  speed = 80,
-  deleteSpeed = 40,
-  pause = 1800,
-}) => {
-  const [displayed, setDisplayed] = useState("");
-  const [index, setIndex] = useState(0);
-  const [typing, setTyping] = useState(true);
-  const [waiting, setWaiting] = useState(false);
-
-  useEffect(() => {
-    if (!texts.length) return;
-    const current = texts[index];
-
-    if (waiting) {
-      const t = setTimeout(() => {
-        setWaiting(false);
-        setTyping(false);
-      }, pause);
-      return () => clearTimeout(t);
-    }
-
-    if (typing) {
-      if (displayed.length < current.length) {
-        const t = setTimeout(() => {
-          setDisplayed(current.slice(0, displayed.length + 1));
-        }, speed);
-        return () => clearTimeout(t);
-      } else {
-        setWaiting(true);
-      }
-    } else {
-      if (displayed.length > 0) {
-        const t = setTimeout(() => {
-          setDisplayed(displayed.slice(0, -1));
-        }, deleteSpeed);
-        return () => clearTimeout(t);
-      } else {
-        setIndex((i) => (i + 1) % texts.length);
-        setTyping(true);
-      }
-    }
-  }, [displayed, typing, waiting, index, texts, speed, deleteSpeed, pause]);
-
+function SelectedWork() {
+  const { data, isPending, isError, refetch } = useProjects({ limit: 3 });
+  const projects = data?.data || [];
   return (
-    <span className="relative inline-block">
-      <span className="public-gradient-text">{displayed}</span>
-      {/* Cursor */}
-      <span
-        className="inline-block w-0.5 h-[0.85em] bg-primary align-middle ml-0.5 animate-pulse"
-        style={{ verticalAlign: "middle" }}
-      />
-    </span>
-  );
-};
-
-// --- Hero Section (Improved) ---
-const HeroSection = ({ profile }) => {
-  const socialLinks = profile?.socialLinks
-    ? Object.entries(profile.socialLinks).filter(([, url]) => url)
-    : [];
-  // const ctaLink =
-  //   !profile?.ctaButtonLink ||
-  //   profile.ctaButtonLink === "#contact" ||
-  //   profile.ctaButtonLink === "/#contact"
-  //     ? "/contact"
-  //     : profile.ctaButtonLink;
-
-  return (
-    <section className="public-hero relative flex min-h-screen items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8">
-      {/* Enhanced background with animated particles */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />
-        {/* <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(circle_at_center,currentColor_1px,transparent_1px)] bg-size-[32px_32px]" /> */}
-        {/* <div className="absolute inset-0 mask-[radial-gradient(ellipse_at_center,black_0%,transparent_70%)]">
-          <div className="absolute left-[12%] top-[22%] h-20 w-20 rotate-12 rounded-4xl border border-primary/20 backdrop-blur-sm" />
-          <div className="absolute right-[16%] top-[18%] h-28 w-28 rounded-full border border-secondary/20 backdrop-blur-sm" />
-          <div className="absolute bottom-[18%] left-[44%] h-16 w-16 -rotate-12 rounded-2xl border border-accent/20 backdrop-blur-sm" />
-        </div> */}
-        {/* <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-base-100 to-transparent" /> */}
-      </div>
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl">
-        <div className="grid grid-cols-1 items-center gap-8 lg:gap-12 lg:grid-cols-2">
-          {/* Left Column */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-            className="flex flex-col gap-4 lg:gap-5"
-          >
-            {/* Top badges row */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-bold text-primary tracking-wide uppercase">
-                {/* <Code2 size={13} /> */}
-                Welcome to my Portfolio
-              </span>
-
-              {profile?.isAvailableForWork && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.2 }}
-                  className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-4 py-1.5 text-xs font-bold text-success"
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-                  </span>
-                  {profile.availabilityText || "Available for work"}
-                </motion.div>
-              )}
-            </div>
-
-            {/* Heading */}
-            <div>
-              <h1 className="font-black leading-[1.05] tracking-tight">
-                <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-base-content mb-2">
-                  Designing &amp; building
-                </span>
-                <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-base-content mb-3">
-                  digital experiences
-                </span>
-                <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
-                  <span className="text-base-content/50 font-medium mr-3">
-                    as
-                  </span>
-                  {/* Rotating text */}
-                  {/* <span
-                    className="rotating-name inline-grid align-bottom overflow-hidden"
-                    style={{ minWidth: "10ch" }}
+    <section id="selected-work" className="public-section">
+      <div className="public-container">
+        <div className="flex flex-wrap gap-5 items-end justify-between mb-10">
+          <div>
+            <p className="eyebrow mb-4">01 / Selected work</p>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+              Ideas made <span className="text-primary">real.</span>
+            </h2>
+          </div>
+          <Link to="/projects" className="btn btn-outline btn-sm">
+            All projects <ArrowUpRight size={16} />
+          </Link>
+        </div>
+        {isError ? (
+          <div role="alert" className="public-card p-6 rounded-lg">
+            Projects could not be loaded.{" "}
+            <button
+              className="btn btn-sm btn-outline ml-3"
+              onClick={() => refetch()}
+            >
+              Try again
+            </button>
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-3 gap-6">
+            {isPending
+              ? [1, 2, 3].map((n) => <SkeletonCard key={n} />)
+              : projects.map((project, index) => (
+                  <motion.article
+                    {...reveal}
+                    key={project._id}
+                    className="work-card public-card-hover"
                   >
-                    <span className="public-gradient-text">
-                      {profile?.fullName || "Developer"}
-                    </span>
-                    <span className="public-gradient-text">
-                      {profile?.tagline || "Creator"}
-                    </span>
-                  </span> */}
-                  <TypingText
-                    texts={[
-                      profile?.fullName || "Developer",
-                      ...(profile?.tagline
-                        ?.split(",")
-                        .map((s) => s.trim())
-                        .filter(Boolean) || ["Creator"]),
-                      // ...(profile?.subTagline
-                      //   ?.split(",")
-                      //   .map((s) => s.trim())
-                      //   .filter(Boolean) || ["Problem Solver"]),
-                    ]}
-                    speed={75}
-                    deleteSpeed={35}
-                    pause={2000}
-                  />
-                </span>
-              </h1>
-            </div>
-
-            {/* Sub tagline */}
-            <p className="max-w-lg text-base sm:text-lg text-base-content/60 leading-relaxed font-light">
-              {profile?.subTagline ||
-                "Building amazing digital experiences that blend creativity with performance."}
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="group btn btn-primary gap-2 rounded-2xl border-none px-6 shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:shadow-primary/30 hover:scale-105"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
-                }}
-              >
-                {profile?.ctaButtonText || "Hire Me"}
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-
-              {profile?.resumeUrl && (
-                <a
-                  href={profile.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group btn btn-outline gap-2 rounded-2xl px-6 backdrop-blur-sm transition-all hover:scale-105 hover:border-primary hover:text-primary hover:bg-primary/5"
-                >
-                  <Download size={16} />
-                  Download CV
-                </a>
-              )}
-            </div>
-
-            {/* Divider + Social — hidden on mobile */}
-            <div className="hidden sm:flex flex-col gap-4">
-              <div className="flex items-center gap-4">
-                <div className="h-px flex-1 bg-base-content/10" />
-                <span className="text-xs text-base-content/30 uppercase tracking-widest">
-                  Find me on
-                </span>
-                <div className="h-px flex-1 bg-base-content/10" />
-              </div>
-              <div className="flex gap-2">
-                {socialLinks.map(([platform, url], i) => {
-                  const Icon = socialIcons[platform];
-                  if (!Icon) return null;
-                  return (
-                    <motion.a
-                      key={platform}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.4 + i * 0.05 }}
-                      whileHover={{ y: -3, scale: 1.1 }}
-                      className="w-10 h-10 rounded-xl public-card bg-base-100/50 backdrop-blur-sm flex items-center justify-center text-base-content/50 hover:text-primary hover:border-primary/40 transition-colors duration-200"
-                      aria-label={`Visit my ${platform} profile`}
-                      title={platform}
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      aria-label={`View ${project.title}`}
                     >
-                      <Icon size={17} />
-                    </motion.a>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Social Links */}
-            {/* <div className="flex gap-2">
-              {socialLinks.map(([platform, url], i) => {
-                const Icon = socialIcons[platform];
-                if (!Icon) return null;
-                return (
-                  <motion.a
-                    key={platform}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 + i * 0.05 }}
-                    whileHover={{ y: -3, scale: 1.1 }}
-                    className="w-10 h-10 rounded-xl public-card bg-base-100/50 backdrop-blur-sm flex items-center justify-center text-base-content/50 hover:text-primary hover:border-primary/40 transition-colors duration-200"
-                    aria-label={`Visit my ${platform} profile`}
-                    title={platform}
-                  >
-                    <Icon size={17} />
-                  </motion.a>
-                );
-              })}
-            </div> */}
-          </motion.div>
-
-          {/* Right Column */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{
-              duration: 0.8,
-              delay: 0.2,
-              ease: [0.25, 0.1, 0.25, 1],
-            }}
-            className="flex justify-center items-center mt-4 lg:mt-0"
-          >
-            <div className="relative group">
-              {/* Outer ring */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                className="absolute -inset-3 lg:-inset-4 rounded-full border border-dashed border-primary/25"
-              />
-
-              {/* Inner ring */}
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-                className="absolute -inset-6 lg:-inset-8 rounded-full border border-dotted border-secondary/20"
-              />
-
-              {/* Glow */}
-              <div className="absolute inset-0 rounded-full bg-primary/20 blur-3xl scale-110 opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
-
-              {/* Floating badge top right — hidden on mobile */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="hidden sm:flex absolute -top-3 -right-6 z-20 items-center gap-1.5 px-3 py-1.5 rounded-full public-card bg-base-100/90 border border-primary/30 shadow-lg text-xs font-bold text-primary max-w-35"
-              >
-                <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-primary animate-pulse" />
-                <span className="truncate">
-                  {profile?.availabilityText || "Available"}
-                </span>
-              </motion.div>
-
-              {/* Floating badge bottom left — hidden on mobile */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 1,
-                }}
-                className="hidden sm:flex absolute -bottom-3 -left-6 z-20 items-center gap-1.5 px-3 py-1.5 rounded-full public-card bg-base-100/90 border border-secondary/30 shadow-lg text-xs font-bold text-secondary max-w-35"
-              >
-                <Code2 size={12} className="shrink-0" />
-                <span className="truncate">
-                  {profile?.tagline || "Full Stack"}
-                </span>
-              </motion.div>
-
-              {/* Main image — smaller on mobile */}
-              <div className="relative h-48 w-48 sm:h-56 sm:w-56 md:h-72 md:w-72 lg:h-80 lg:w-80 rounded-full overflow-hidden border-2 border-primary/40 shadow-2xl z-10">
-                <div className="absolute top-3 left-3 w-2 h-2 rounded-full bg-primary z-20 shadow-md shadow-primary/50" />
-                <div className="absolute bottom-3 right-3 w-2 h-2 rounded-full bg-secondary z-20 shadow-md shadow-secondary/50" />
-
-                {profile?.avatar?.url ? (
-                  <img
-                    src={profile.avatar.url}
-                    alt={profile.fullName || "Profile"}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-primary/20 to-secondary/20">
-                    <Code2 size={64} className="text-primary" />
-                  </div>
-                )}
-
-                <div className="absolute inset-0 bg-linear-to-tr from-primary/10 via-transparent to-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              </div>
-            </div>
-          </motion.div>
-        </div>
+                      {project.coverImage?.url ? (
+                        <img
+                          src={project.coverImage.url}
+                          alt={project.title}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <div className="work-placeholder">
+                          <Code2 size={72} strokeWidth={1} />
+                        </div>
+                      )}
+                      <div className="p-6">
+                        <div className="flex justify-between text-xs text-base-content/45 mb-4">
+                          <span>{project.category || "Digital project"}</span>
+                          <span>0{index + 1}</span>
+                        </div>
+                        <h3 className="font-bold text-xl flex items-start justify-between gap-2">
+                          {project.title}
+                          <ArrowUpRight
+                            className="text-primary shrink-0"
+                            size={20}
+                          />
+                        </h3>
+                        <p className="line-clamp-2 text-sm text-base-content/55 mt-3">
+                          {project.description}
+                        </p>
+                        <div className="flex flex-wrap gap-2 mt-5">
+                          {project.technologies?.slice(0, 3).map((tech) => (
+                            <span
+                              key={tech}
+                              className="border border-base-300 rounded-full px-3 py-1 text-xs"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.article>
+                ))}
+          </div>
+        )}
+        {!isPending && !isError && projects.length === 0 && (
+          <p className="border border-base-300 rounded-lg p-8 text-base-content/55">
+            New work is on the way. Let’s talk about what we could create
+            together.
+          </p>
+        )}
       </div>
     </section>
   );
-};
-
-// --- Main Home Component ---
-const Home = () => {
-  const { data: profile, isLoading: profileLoading } = useProfile();
+}
+export default function Home() {
+  const { data: profile, isPending, isError, refetch } = useProfile();
   const { data: settings } = useSettings();
-
-  // Apply theme color and smooth scroll
-  useEffect(() => {
-    if (settings?.themeColor) {
-      document.documentElement.style.setProperty(
-        "--color-primary",
-        settings.themeColor
-      );
-    }
-    // Smooth scroll for anchor links
-    document.documentElement.style.scrollBehavior = "smooth";
-    return () => {
-      document.documentElement.style.scrollBehavior = "";
-    };
-  }, [settings?.themeColor]);
-
+  const initials = (profile?.fullName || "Portfolio")
+    .split(" ")
+    .slice(0, 2)
+    .map((name) => name[0])
+    .join("");
   return (
     <HelmetProvider>
       <Helmet>
@@ -435,29 +140,149 @@ const Home = () => {
           content={
             settings?.seoMeta?.description ||
             settings?.siteDescription ||
-            "Portfolio website"
+            "Thoughtful digital experiences, built with purpose."
           }
         />
-        <meta name="theme-color" content={settings?.themeColor || "#3b82f6"} />
+        <meta name="theme-color" content="#e4ff43" />
       </Helmet>
-
-      <div className="public-page min-h-screen text-base-content overflow-x-hidden">
+      <div className="public-page min-h-screen">
         <Navbar />
-        {profileLoading ? (
-          <HeroSkeleton />
-        ) : (
-          <>
-            <HeroSection profile={profile} />
-            <ExperienceSection />
-            <SkillsSection showHero={true} />
-            {/* <ServicesSection showHero={false} showCta={false} /> */}
-            <TestimonialsSection />
-          </>
-        )}
+        <main id="main-content">
+          {isPending ? (
+            <Loader text="Bringing the portfolio together…" />
+          ) : isError ? (
+            <div className="loading-studio" role="alert">
+              <p className="text-2xl font-bold">A little trouble connecting.</p>
+              <p className="text-base-content/55 text-center">
+                The portfolio couldn’t load. Please try again.
+              </p>
+              <button onClick={() => refetch()} className="btn btn-primary">
+                Try again
+              </button>
+            </div>
+          ) : (
+            <section className="hero-layout">
+              <motion.div {...reveal}>
+                <div className="flex items-center gap-3">
+                  <span className="w-6 h-px bg-primary" />
+                  <p className="eyebrow">
+                    {profile?.tagline || "Developer & creative thinker"}
+                  </p>
+                </div>
+                <h1 className="hero-heading">
+                  Thoughtful
+                  <br />
+                  ideas.{" "}
+                  <em>
+                    Lasting
+                    <br />
+                    impact.
+                  </em>
+                </h1>
+                <p className="text-lg font-medium mb-3">
+                  Hi, I’m {profile?.fullName || "a digital creator"}.
+                </p>
+                <p className="text-sm md:text-base leading-relaxed text-base-content/55 max-w-lg">
+                  {profile?.bio ||
+                    profile?.subTagline ||
+                    "I turn complex challenges into useful, carefully crafted digital experiences. Explore my work and let’s build something meaningful."}
+                </p>
+                <div className="flex flex-wrap gap-3 mt-8">
+                  <Link className="btn btn-primary" to="/projects">
+                    Explore my work <ArrowUpRight size={18} />
+                  </Link>
+                  <Link
+                    className="btn btn-outline"
+                    to={
+                      profile?.ctaButtonLink?.startsWith("/")
+                        ? profile.ctaButtonLink
+                        : `/${profile?.ctaButtonLink || "contact"}`
+                    }
+                  >
+                    {profile?.ctaButtonText || "Let’s connect"}
+                  </Link>
+                  {profile?.resumeUrl && (
+                    <a
+                      href={profile.resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-ghost"
+                      aria-label="Download resume"
+                    >
+                      <Download size={18} />
+                    </a>
+                  )}
+                </div>
+                <div className="flex items-center gap-5 mt-10 text-base-content/50">
+                  {profile?.socialLinks?.github && (
+                    <a
+                      href={profile.socialLinks.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub"
+                    >
+                      <Github size={20} />
+                    </a>
+                  )}
+                  {profile?.socialLinks?.linkedin && (
+                    <a
+                      href={profile.socialLinks.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn"
+                    >
+                      <Linkedin size={20} />
+                    </a>
+                  )}
+                  <a
+                    href="#selected-work"
+                    className="inline-flex gap-2 items-center text-xs uppercase tracking-widest"
+                  >
+                    <ArrowDown size={16} />
+                    Scroll to explore
+                  </a>
+                </div>
+              </motion.div>
+              <motion.div
+                {...reveal}
+                transition={{ duration: 0.55, delay: 0.1 }}
+                className="hero-portrait"
+              >
+                {profile?.avatar?.url ? (
+                  <img
+                    src={profile.avatar.url}
+                    alt={profile.fullName || "Portfolio portrait"}
+                    fetchPriority="high"
+                  />
+                ) : (
+                  <div className="hero-monogram" aria-hidden="true">
+                    {initials}
+                    <span className="text-4xl">↗</span>
+                  </div>
+                )}
+                <div className="hero-caption">
+                  <div>
+                    <p className="text-xs uppercase tracking-widest font-bold">
+                      {profile?.isAvailableForWork
+                        ? profile.availabilityText || "Available for work"
+                        : "Made with purpose"}
+                    </p>
+                    <p className="text-sm mt-1">
+                      {profile?.location || "Ideas without boundaries"}
+                    </p>
+                  </div>
+                  <ArrowUpRight size={28} />
+                </div>
+              </motion.div>
+            </section>
+          )}
+          <SelectedWork />
+          <ExperienceSection />
+          <SkillsSection showHero={false} />
+          <TestimonialsSection />
+        </main>
         <Footer />
       </div>
     </HelmetProvider>
   );
-};
-
-export default Home;
+}

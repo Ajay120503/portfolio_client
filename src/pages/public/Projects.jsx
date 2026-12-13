@@ -1,3 +1,5 @@
+import { useDebouncedValue } from '../../hooks/useDebouncedValue';
+import Pagination from '../../components/ui/Pagination';
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -26,15 +28,18 @@ const Projects = () => {
   const [showFilters, setShowFilters] = useState(false);
 
   const { data: settings } = useSettings();
+  const [page, setPage] = useState(1);
+  const debouncedSearch = useDebouncedValue(search);
   const { data, isLoading } = useProjects({
     category: category !== "All" ? category : undefined,
-    search: search || undefined,
+    search: debouncedSearch || undefined,
+    page, limit: 12,
   });
 
   const projects = data?.data || [];
   const categories = [
     "All",
-    ...new Set(projects.map((p) => p.category).filter(Boolean)),
+    ...(data?.categories || []),
   ];
 
   // Animation variants
@@ -83,7 +88,7 @@ const Projects = () => {
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5">
                 My{" "}
-                <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                <span className="bg-primary/10    bg-clip-text text-transparent">
                   Projects
                 </span>
               </h1>
@@ -112,7 +117,7 @@ const Projects = () => {
                       type="text"
                       placeholder="Search projects by title, technology, or category..."
                       value={search}
-                      onChange={(e) => setSearch(e.target.value)}
+                      onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                       className="input input-bordered pl-14 h-12 rounded-xl text-base bg-base-100/50"
                     />
                   </div>
@@ -136,7 +141,7 @@ const Projects = () => {
                       <motion.button
                         key={cat}
                         whileTap={{ scale: 0.97 }}
-                        onClick={() => setCategory(cat)}
+                        onClick={() => { setCategory(cat); setPage(1); }}
                         className={`btn rounded-xl px-5 transition-all ${
                           category === cat
                             ? "btn-primary shadow-md"
@@ -169,7 +174,7 @@ const Projects = () => {
                 {(category !== "All" || search) && (
                   <button
                     onClick={() => {
-                      setCategory("All");
+                      setCategory("All"); setPage(1);
                       setSearch("");
                     }}
                     className="btn btn-xs btn-ghost gap-1"
@@ -223,12 +228,12 @@ const Projects = () => {
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                               />
                             ) : (
-                              <div className="w-full h-full bg-linear-to-br from-primary/20 via-secondary/20 to-accent/20 flex items-center justify-center text-6xl">
+                              <div className="w-full h-full bg-primary/10    flex items-center justify-center text-6xl">
                                 🚀
                               </div>
                             )}
                             {/* Dark overlay for text contrast */}
-                            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent opacity-80" />
+                            <div className="absolute inset-0 bg-primary/10    opacity-80" />
 
                             {/* Featured badge */}
                             {project.featured && (
@@ -370,7 +375,7 @@ const Projects = () => {
                     </p>
                     <button
                       onClick={() => {
-                        setCategory("All");
+                        setCategory("All"); setPage(1);
                         setSearch("");
                       }}
                       className="btn btn-primary mt-6 gap-2"
@@ -384,6 +389,7 @@ const Projects = () => {
           </div>
         </section>
 
+        <div className="max-w-7xl mx-auto px-6 pb-12"><Pagination pagination={data?.pagination} page={page} onChange={setPage} busy={isLoading} /></div>
         <Footer />
       </div>
     </HelmetProvider>

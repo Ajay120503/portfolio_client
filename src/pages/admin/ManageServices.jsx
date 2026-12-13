@@ -16,11 +16,11 @@ import {
 } from "lucide-react";
 
 import { servicesAPI } from "../../api";
-import { useServices } from "../../hooks/usePortfolioData";
+import { useAdminServices } from "../../hooks/usePortfolioData";
 import { ConfirmModal } from "../../components/ui/Modal";
 
 const ManageServices = () => {
-  const { data: services, isLoading } = useServices();
+  const { data: services, isLoading } = useAdminServices();
   const queryClient = useQueryClient();
 
   const [showForm, setShowForm] = useState(false);
@@ -124,7 +124,7 @@ const ManageServices = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
             <Sparkles className="text-primary" size={28} />
             Manage Services
           </h2>

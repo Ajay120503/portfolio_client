@@ -7,7 +7,7 @@ const ProtectedRoute = ({ children }) => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-base-100">
-        <span className="loading loading-spinner loading-lg text-primary"></span>
+        <p role="status" className="text-sm text-primary">Checking your session…</p>
       </div>
     );
   }

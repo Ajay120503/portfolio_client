@@ -1,3 +1,4 @@
+import Pagination from '../../components/ui/Pagination';
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -20,21 +21,14 @@ import {
 } from "lucide-react";
 
 import { blogAPI } from "../../api";
-import { useBlogs } from "../../hooks/usePortfolioData";
+import { useAdminBlogs } from "../../hooks/usePortfolioData";
 import { ConfirmModal } from "../../components/ui/Modal";
 import ImageUpload from "../../components/ui/ImageUpload";
 import RichTextEditor from "../../components/ui/RichTextEditor.jsx";
 
-// Helper to strip HTML tags
-const stripHtml = (html) => {
-  if (!html) return '';
-  const tmp = document.createElement('div');
-  tmp.innerHTML = html;
-  return tmp.textContent || tmp.innerText || '';
-};
-
 const ManageBlog = () => {
-  const { data, isLoading } = useBlogs();
+  const [page, setPage] = useState(1);
+  const { data, isLoading } = useAdminBlogs({ page, limit: 12 });
   const blogPosts = Array.isArray(data)
     ? data
     : Array.isArray(data?.data)
@@ -90,33 +84,17 @@ const ManageBlog = () => {
     onError: () => toast.error("Failed to delete post"),
   });
 
-  // const startEdit = (item) => {
-  //   setEditing(item);
-  //   setShowForm(true);
-  //   setValue("title", item.title || "");
-  //   setValue("slug", item.slug || "");
-  //   setValue("excerpt", item.excerpt || "");
-  //   setValue("content", item.content || "");
-  //   setValue("tags", item.tags?.join(", ") || "");
-  //   setValue("category", item.category || "");
-  //   setValue("published", item.published || false);
-  //   setValue("featured", item.featured || false);
-  //   window.scrollTo({ top: 0, behavior: "smooth" });
-  // };
-
-  const startEdit = (item) => {
-    setEditing(item);
-    setShowForm(true);
-    setValue("title", item.title || "");
-    setValue("slug", item.slug || "");
-    setValue("excerpt", item.excerpt || "");
-    // Strip HTML when populating the editor
-    setValue("content", stripHtml(item.content) || "");
-    setValue("tags", item.tags?.join(", ") || "");
-    setValue("category", item.category || "");
-    setValue("published", item.published || false);
-    setValue("featured", item.featured || false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const startEdit = async (summary) => {
+    try {
+      const { data } = await blogAPI.getById(summary._id);
+      const item = data.data;
+      reset({ title: item.title, slug: item.slug, excerpt: item.excerpt, content: item.content || '', tags: item.tags?.join(', ') || '', category: item.category || '', published: item.published, featured: item.featured });
+      setEditing(item);
+      setShowForm(true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch {
+      toast.error('Could not load the article. Please try again.');
+    }
   };
 
   const closeForm = () => {
@@ -167,9 +145,7 @@ const ManageBlog = () => {
           )
         );
       } else if (k === "content") {
-        // Strip HTML before saving
-        const plainText = stripHtml(v);
-        formData.append(k, plainText);
+        formData.append(k, v || '');
       } else {
         formData.append(k, v ?? "");
       }
@@ -188,7 +164,7 @@ const ManageBlog = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
             <Sparkles className="text-primary" size={28} />
             Manage Blog Posts
           </h2>
@@ -386,7 +362,7 @@ const ManageBlog = () => {
                     className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                   />
                 ) : (
-                  <div className="w-full h-full bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-6xl">
+                  <div className="w-full h-full bg-primary/10   flex items-center justify-center text-6xl">
                     ✍️
                   </div>
                 )}
@@ -514,6 +490,7 @@ const ManageBlog = () => {
       )}
 
       {/* DELETE MODAL */}
+      <Pagination pagination={data?.pagination} page={page} onChange={setPage} busy={isLoading} />
       <ConfirmModal
         isOpen={!!deleteId}
         onClose={() => setDeleteId(null)}

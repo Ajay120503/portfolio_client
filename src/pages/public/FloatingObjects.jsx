@@ -41,9 +41,9 @@ const FloatingDesignObjects = () => {
     window.addEventListener("resize", resize);
 
     // Black theme — high contrast neon on dark
-    const C1 = theme === "black" ? "#C6FF34" : "#1D4ED8"; // lime / deep blue
-    const C2 = theme === "black" ? "#39FF14" : "#0891B2"; // neon green / cyan
-    const C3 = theme === "black" ? "#CCFF00" : "#7C3AED"; // yellow-lime / purple
+    const C1 = "#e4ff43"; // lime / deep blue
+    const C2 = "#e4ff43"; // neon green / cyan
+    const C3 = "#e4ff43"; // yellow-lime / purple
 
     const colorSets = [
       { color: C1, opacity: 0.22 },

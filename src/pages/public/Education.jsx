@@ -38,7 +38,7 @@ export const EducationSection = () => {
   return (
     <section id="education" className="public-hero">
       {/* Background decoration */}
-      {/* <div className="absolute inset-0 bg-linear-to-b from-base-100/55 via-base-200/20 to-base-100/55" /> */}
+      {/* <div className="absolute inset-0 bg-primary/10   " /> */}
 
       <div className="container mx-auto px-4 relative z-10 mb-20">
         {/* Header */}
@@ -54,7 +54,7 @@ export const EducationSection = () => {
           </div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-5">
             Education &{" "}
-            <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            <span className="bg-primary/10    bg-clip-text text-transparent">
               Qualifications
             </span>
           </h1>
@@ -93,7 +93,7 @@ export const EducationSection = () => {
                 className="group public-card relative bg-base-100/80 backdrop-blur-sm rounded-3xl p-6 md:p-7"
               >
                 {/* Decorative shine */}
-                <div className="absolute inset-0 rounded-3xl bg-linear-to-r from-transparent via-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute inset-0 rounded-3xl bg-primary/10    opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                 <div className="flex gap-5">
                   {/* Logo / Icon */}
@@ -105,7 +105,7 @@ export const EducationSection = () => {
                         className="w-20 h-20 rounded-2xl object-cover border-2 border-base-300 shadow-md group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-primary/10 to-primary/5 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300">
+                      <div className="w-20 h-20 rounded-2xl bg-primary/10   flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300">
                         <Building2 size={32} className="text-primary/60" />
                       </div>
                     )}

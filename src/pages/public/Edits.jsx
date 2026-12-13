@@ -263,13 +263,13 @@ const Lightbox = ({ items, startIndex, onClose, onLike, onView }) => {
               onClick={() => handleLike(item._id)}
               className={`flex items-center gap-1.5 text-sm font-semibold transition-colors ${
                 likedLocal[item._id]
-                  ? "text-red-400"
-                  : "text-white/50 hover:text-red-400"
+                  ? "text-primary"
+                  : "text-white/50 hover:text-primary"
               }`}
             >
               <Heart
                 size={18}
-                className={likedLocal[item._id] ? "fill-red-400" : ""}
+                className={likedLocal[item._id] ? "fill-primary" : ""}
               />
               {item.likes + (likedLocal[item._id] ? 1 : 0)}
             </motion.button>
@@ -411,7 +411,7 @@ const EditCard = ({ item, index, onClick, onLike, isLikedByUser }) => {
         )}
 
         {/* Overlay on hover */}
-        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500">
+        <div className="absolute inset-0 bg-primary/10    opacity-0 group-hover:opacity-100 transition-all duration-500">
           <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
             <p className="text-white font-bold text-base line-clamp-1">
               {item.title}
@@ -426,13 +426,13 @@ const EditCard = ({ item, index, onClick, onLike, isLikedByUser }) => {
                   onClick={handleLikeClick}
                   className={`flex items-center gap-1 text-xs font-semibold transition-colors ${
                     isLikedByUser
-                      ? "text-red-400"
-                      : "text-white/70 hover:text-red-400"
+                      ? "text-primary"
+                      : "text-white/70 hover:text-primary"
                   }`}
                 >
                   <Heart
                     size={12}
-                    className={isLikedByUser ? "fill-red-400" : ""}
+                    className={isLikedByUser ? "fill-primary" : ""}
                   />
                   {item.likes + (isLikedByUser ? 1 : 0)}
                 </motion.button>
@@ -447,7 +447,7 @@ const EditCard = ({ item, index, onClick, onLike, isLikedByUser }) => {
         {/* Badges */}
         {item.isFeatured && (
           <div className="absolute top-3 left-3">
-            <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-linear-to-r from-amber-400 to-orange-500 text-black text-xs font-bold shadow-lg">
+            <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10   text-black text-xs font-bold shadow-lg">
               <Sparkles size={12} /> Featured
             </span>
           </div>
@@ -573,12 +573,12 @@ export const EditsSection = ({ showHero = true }) => {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="mb-16 text-center"
           >
-            <div className="relative z-10 inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-linear-to-br from-primary/20 to-secondary/20 text-primary mb-6 shadow-xl backdrop-blur-sm">
+            <div className="relative z-10 inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-primary/10   text-primary mb-6 shadow-xl backdrop-blur-sm">
               <Camera size={44} />
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight">
               Creative{" "}
-              <span className="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+              <span className="bg-primary/10    bg-clip-text text-transparent">
                 Edits
               </span>
             </h1>
@@ -723,7 +723,7 @@ const Edits = () => {
           content="Creative photo and video edits showcase - unique edits gallery with interactive features"
         />
       </Helmet>
-      <div className="public-page min-h-screen bg-linear-to-b from-base-100 to-base-200">
+      <div className="public-page min-h-screen bg-primary/10  ">
         <Navbar />
         <main>
           <EditsSection />

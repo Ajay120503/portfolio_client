@@ -1,3 +1,5 @@
+import { useDebouncedValue } from '../../hooks/useDebouncedValue';
+import Pagination from '../../components/ui/Pagination';
 import { useState } from "react";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
@@ -21,11 +23,13 @@ const ManageMessages = () => {
   const queryClient = useQueryClient();
   const [deleteId, setDeleteId] = useState(null);
   const [selectedMsg, setSelectedMsg] = useState(null);
+  const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
 
+  const debouncedSearch = useDebouncedValue(search);
   const { data, isLoading, refetch, isFetching } = useQuery({
-    queryKey: ["messages"],
-    queryFn: () => contactAPI.getAll().then((r) => r.data),
+    queryKey: ["messages", page, debouncedSearch],
+    queryFn: () => contactAPI.getAll({ page, search: debouncedSearch, limit: 20 }).then((r) => r.data),
   });
 
   const messages = Array.isArray(data?.data)
@@ -34,7 +38,7 @@ const ManageMessages = () => {
     ? data
     : [];
   const unreadCount =
-    data?.unreadCount || messages.filter((msg) => !msg.isRead).length || 0;
+    data?.unreadCount ?? messages.filter((msg) => !msg.isRead).length;
 
   const filteredMessages = messages.filter((msg) => {
     const q = search.toLowerCase();
@@ -50,11 +54,13 @@ const ManageMessages = () => {
 
   const readMutation = useMutation({
     mutationFn: contactAPI.markAsRead,
-    onSuccess: invalidate,
+    onSuccess: () => { invalidate(); setSelectedMsg(msg => msg ? { ...msg, isRead: true } : msg); },
+    onError: () => toast.error("Could not mark this message as read"),
   });
 
   const deleteMutation = useMutation({
     mutationFn: contactAPI.delete,
+    onError: () => toast.error("Could not delete the message"),
     onSuccess: () => {
       toast.success("Message deleted successfully");
       invalidate();
@@ -73,7 +79,7 @@ const ManageMessages = () => {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
             <Mail className="text-primary" size={28} />
             Inbox Messages
           </h2>
@@ -98,7 +104,7 @@ const ManageMessages = () => {
               className="grow"
               placeholder="Search by name, email, subject..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             />
           </label>
           <button
@@ -159,7 +165,7 @@ const ManageMessages = () => {
                       className={`shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center font-bold text-white shadow-sm ${
                         msg.isRead
                           ? "bg-base-400/50"
-                          : "bg-linear-to-br from-primary to-secondary"
+                          : "bg-primary/10  "
                       }`}
                     >
                       {msg?.name?.[0]?.toUpperCase() || "U"}
@@ -284,6 +290,7 @@ const ManageMessages = () => {
       )}
 
       {/* Delete Modal */}
+      <Pagination pagination={data?.pagination} page={page} onChange={setPage} busy={isFetching} />
       <ConfirmModal
         isOpen={!!deleteId}
         onClose={() => setDeleteId(null)}

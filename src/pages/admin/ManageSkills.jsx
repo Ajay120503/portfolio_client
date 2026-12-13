@@ -35,14 +35,14 @@ const CATEGORIES = [
 ];
 
 const categoryConfig = {
-  Frontend: { icon: Code2, gradient: "from-cyan-500 to-blue-500" },
-  Backend: { icon: Server, gradient: "from-emerald-500 to-green-500" },
-  DevOps: { icon: Wrench, gradient: "from-orange-500 to-amber-500" },
-  Tools: { icon: Hash, gradient: "from-violet-500 to-purple-500" },
-  Languages: { icon: Globe, gradient: "from-pink-500 to-rose-500" },
-  Database: { icon: Database, gradient: "from-indigo-500 to-blue-600" },
-  Mobile: { icon: Smartphone, gradient: "from-teal-500 to-cyan-500" },
-  Other: { icon: Layers3, gradient: "from-slate-500 to-gray-500" },
+  Frontend: { icon: Code2, gradient: " " },
+  Backend: { icon: Server, gradient: " " },
+  DevOps: { icon: Wrench, gradient: " " },
+  Tools: { icon: Hash, gradient: " " },
+  Languages: { icon: Globe, gradient: " " },
+  Database: { icon: Database, gradient: " " },
+  Mobile: { icon: Smartphone, gradient: " " },
+  Other: { icon: Layers3, gradient: " " },
 };
 
 const ManageSkills = () => {
@@ -164,7 +164,7 @@ const ManageSkills = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black flex items-center gap-2 bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
+          <h2 className="text-3xl font-black flex items-center gap-2 bg-primary/10   bg-clip-text text-transparent">
             <Sparkles className="text-primary" size={28} />
             Manage Skills
           </h2>
@@ -353,7 +353,7 @@ const ManageSkills = () => {
               >
                 {/* Category Header */}
                 <div
-                  className={`bg-linear-to-r ${config.gradient} p-5 text-white relative overflow-hidden`}
+                  className={`bg-primary/10 ${config.gradient} p-5 text-white relative overflow-hidden`}
                 >
                   <div className="absolute right-0 top-0 opacity-10 text-8xl -translate-y-4 translate-x-4">
                     <Icon size={120} strokeWidth={0.5} />

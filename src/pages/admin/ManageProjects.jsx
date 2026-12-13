@@ -1,3 +1,4 @@
+import Pagination from '../../components/ui/Pagination';
 import { useState } from "react";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -28,7 +29,8 @@ import RichTextEditor from "../../components/ui/RichTextEditor";
 
 const ManageProjects = () => {
   const queryClient = useQueryClient();
-  const { data, isLoading } = useProjects();
+  const [page, setPage] = useState(1);
+  const { data, isLoading } = useProjects({ page, limit: 12 });
   const projects = Array.isArray(data)
     ? data
     : Array.isArray(data?.data)
@@ -148,7 +150,7 @@ const ManageProjects = () => {
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-2">
+          <h2 className="text-3xl font-black bg-primary/10   bg-clip-text text-transparent flex items-center gap-2">
             <Sparkles className="text-primary" size={28} />
             Manage Projects
           </h2>
@@ -396,7 +398,7 @@ const ManageProjects = () => {
                     className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                   />
                 ) : (
-                  <div className="w-full h-full bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-5xl">
+                  <div className="w-full h-full bg-primary/10   flex items-center justify-center text-5xl">
                     🚀
                   </div>
                 )}
@@ -532,6 +534,7 @@ const ManageProjects = () => {
       )}
 
       {/* DELETE MODAL */}
+      <Pagination pagination={data?.pagination} page={page} onChange={setPage} busy={isLoading} />
       <ConfirmModal
         isOpen={!!deleteId}
         onClose={() => setDeleteId(null)}
