@@ -17,7 +17,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Interactive portfolio
 
-The homepage uses the React Bits Circular Carousel with saved projects, drag/swipe support, keyboard arrows, explicit previous/next and pause controls, and links to project detail pages. A single project and reduced-motion preferences use static cards. Empty portfolios do not display sample projects.
+The homepage and project page share a saved-project showcase with React Bits Circular Gallery and Flex Carousel views, keyboard and previous/next navigation, and links to project detail pages. Mobile screens, reduced-motion preferences, single projects, and unavailable GPU rendering use a full-width native card pager. Empty portfolios do not display sample projects.
 
 Creative Edits opens with a React Bits Drift Wall, with a conventional grid available beside it. Tiles open the photo/video viewer and before/after comparison. Videos use thumbnails or local SVG previews until opened. The wall pauses on hover, when manually paused, outside the viewport, in hidden tabs, and while the viewer is open. Reduced-motion visitors get the static grid.
 
@@ -40,3 +40,10 @@ Creative edits open in a full-screen viewer with a contained media stage and an 
 The homepage idea room provides Sketch/Shape/Share previews alongside the portrait. It does not invent project metrics or availability.
 
 `AsyncButton` reserves a shared grid cell for both its idle and busy labels and a fixed icon slot. All admin submit, delete, and refresh controls use it so loading does not change button dimensions. Admin busy icons remain static. Opacity-based white utility remapping was removed; muted text now uses a readable minimum opacity, with contrast regression tests covering black, translucent lemon surfaces, and solid lemon controls.
+
+
+### Catalogue presentation
+
+Services use Accordion Gallery with a single selected service summary and optional full-description disclosure. Catalogues larger than four services reuse the accordion for subsequent groups. Every feature and description remains available. Mobile service cards occupy the full page width and use swipe/previous/next navigation.
+
+Education uses Depth Carousel for multiple records on desktop, with real text content and an optional description disclosure. Mobile and reduced-motion views show one full-width record at a time, with no 3D scaling or side previews. The three catalogue sections use the same native ContentPager for touch navigation, and mobile galleries extend to the viewport edges while keeping readable internal padding.

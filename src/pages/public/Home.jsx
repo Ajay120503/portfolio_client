@@ -3,7 +3,7 @@ import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
 import BlurText from "../../components/reactbits/BlurText";
 import { ServicesSection } from "./Services";
 import { EducationSection } from "./Education";
-import ProjectCarousel from "../../components/ui/ProjectCarousel";
+import ProjectShowcase from "../../components/ui/ProjectShowcase";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Download, Github, Linkedin } from "lucide-react";
@@ -54,7 +54,7 @@ function SelectedWork() {
             ))}
           </div>
         ) : (
-          <ProjectCarousel projects={projects} />
+          <ProjectShowcase projects={projects} />
         )}
       </div>
     </section>

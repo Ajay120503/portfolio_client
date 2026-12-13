@@ -1,9 +1,8 @@
+import EducationShowcase from "../../components/ui/EducationShowcase";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import { GraduationCap, ArrowUpRight } from "lucide-react";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
-import SectionReveal from "../../components/ui/SectionReveal";
 import CollectionState from "../../components/ui/CollectionState";
 import { useEducation, useSettings } from "../../hooks/usePortfolioData";
 export function EducationSection({ hideWhenEmpty = false, showHero = false }) {
@@ -30,38 +29,7 @@ export function EducationSection({ hideWhenEmpty = false, showHero = false }) {
             empty="Education details will appear here when available."
           />
         ) : (
-          <div className="education-editorial">
-            {items.map((item, index) => (
-              <SectionReveal key={item._id} delay={Math.min(index * 0.06, 0.2)}>
-                <article className="education-entry">
-                  <div className="education-entry-top">
-                    <span className="eyebrow">
-                      {item.startYear} —{" "}
-                      {item.isCurrent ? "Present" : item.endYear || "Completed"}
-                    </span>
-                    <GraduationCap size={30} strokeWidth={1.2} />
-                  </div>
-                  <h3>{item.degree}</h3>
-                  {item.field && (
-                    <p className="education-field">{item.field}</p>
-                  )}
-                  <div className="education-institution">
-                    {item.logo?.url && (
-                      <img src={item.logo.url} alt="" loading="lazy" />
-                    )}
-                    <span>{item.institution}</span>
-                    <ArrowUpRight size={18} />
-                  </div>
-                  {item.grade && (
-                    <p className="education-grade">{item.grade}</p>
-                  )}
-                  {item.description && (
-                    <p className="education-description">{item.description}</p>
-                  )}
-                </article>
-              </SectionReveal>
-            ))}
-          </div>
+          <EducationShowcase items={items} />
         )}
       </div>
     </section>

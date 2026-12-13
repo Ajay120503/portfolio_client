@@ -39,15 +39,6 @@ vi.mock("../components/ui/SectionReveal", () => ({
 vi.mock("../components/ui/PortfolioTilt", () => ({
   default: ({ src, alt }) => <img src={src} alt={alt} />,
 }));
-vi.mock("../components/ui/ProjectCarousel", () => ({
-  default: ({ projects }) => (
-    <div aria-label="Saved project carousel">
-      {projects.map((item) => (
-        <p key={item._id}>{item.title}</p>
-      ))}
-    </div>
-  ),
-}));
 
 const settled = (data) => ({ data, isPending: false, isError: false });
 const home = () => (
