@@ -346,6 +346,7 @@ a {
   }
 }
 .admin-shell {
+  --admin-header-height: 5rem;
   min-height: 100vh;
   background: #000;
 }
@@ -359,12 +360,20 @@ a {
   flex-direction: column;
   z-index: 60;
 }
+.admin-brand,
+.admin-topbar {
+  box-sizing: border-box;
+  height: var(--admin-header-height);
+  min-height: var(--admin-header-height);
+}
 .admin-brand {
-  padding: 1.5rem;
+  flex-shrink: 0;
+  padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--color-base-300);
 }
 .admin-sidebar nav {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 1rem;
 }
@@ -399,7 +408,6 @@ a {
   min-width: 0;
 }
 .admin-topbar {
-  min-height: 5rem;
   border-bottom: 1px solid var(--color-base-300);
   display: flex;
   justify-content: space-between;
