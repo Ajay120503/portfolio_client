@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import AppRouter from "./router/AppRouter";
 import { useSettings } from "./hooks/usePortfolioData";
 import DataStatus from "./components/ui/DataStatus";
+import PortfolioCursor from "./components/ui/PortfolioCursor";
 import ThemeController from "./components/ui/ThemeController";
 
 function RouteAppearance() {
@@ -42,6 +43,7 @@ export default function App() {
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
         <RouteAppearance />
+        <PortfolioCursor />
         <ThemeController />
         <DataStatus />
         <PortfolioRoutes />

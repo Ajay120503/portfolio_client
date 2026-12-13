@@ -1,96 +1,199 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import { Code2 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Braces,
+  Server,
+  Database,
+  Wrench,
+  Smartphone,
+  Layers,
+  Terminal,
+  Workflow,
+} from "lucide-react";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import { useSettings, useSkills } from "../../hooks/usePortfolioData";
 import { SkeletonCard } from "../../components/ui/Loader";
+const categoryIcons = {
+  Frontend: Braces,
+  Backend: Server,
+  Database,
+  Tools: Wrench,
+  Mobile: Smartphone,
+  DevOps: Workflow,
+  Languages: Terminal,
+  Other: Layers,
+};
 
 export function SkillsSection({ showHero = true }) {
   const { data: skills = [], isPending, isError, refetch } = useSkills();
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
   const categories = [
-    "All",
-    ...new Set(skills.map((skill) => skill.category).filter(Boolean)),
+    ...new Set(skills.map((skill) => skill.category || "Other")),
   ];
-  const visible =
-    category === "All"
-      ? skills
-      : skills.filter((skill) => skill.category === category);
+  const currentCategory = categories.includes(category)
+    ? category
+    : categories[0];
+  const visible = skills.filter(
+    (skill) => (skill.category || "Other") === currentCategory,
+  );
+  const selected =
+    visible.find((skill) => skill._id === selectedId) || visible[0];
+  const Icon = categoryIcons[currentCategory] || Layers;
   return (
-    <section className="public-section" id="skills">
+    <section className="public-section stack-section" id="skills">
       <div className="public-container">
-        <p className="eyebrow mb-4">02 / Toolkit</p>
-        <h2
-          className={
-            showHero
-              ? "public-title"
-              : "text-4xl md:text-5xl font-bold tracking-tight"
-          }
-        >
-          The tools behind <span className="text-primary">the craft.</span>
-        </h2>
-        <p className="text-base-content/55 mt-5 max-w-xl leading-relaxed">
-          A practical toolkit for bringing ideas to life, from the first
-          interface to the systems behind it.
-        </p>
-        <div className="flex flex-wrap gap-2 my-8" aria-label="Filter skills">
-          {categories.map((item) => (
-            <button
-              key={item}
-              onClick={() => setCategory(item)}
-              aria-pressed={item === category}
-              className={`btn btn-sm ${item === category ? "btn-primary" : "btn-outline"}`}
+        <div className="stack-heading">
+          <div>
+            <p className="eyebrow mb-4">02 / The working stack</p>
+            <h2
+              className={
+                showHero
+                  ? "public-title"
+                  : "text-4xl md:text-5xl font-bold tracking-tight"
+              }
             >
-              {item}
-            </button>
-          ))}
+              My stack.
+              <br />
+              <span className="text-primary">Your next idea.</span>
+            </h2>
+          </div>
+          <p>
+            From what you see to what makes it work. Explore the technologies I
+            bring to every build.
+          </p>
         </div>
-        {isError ? (
-          <div role="alert">
-            Skills couldn’t load.{" "}
+        {isPending ? (
+          <div className="grid md:grid-cols-3 gap-4 mt-10">
+            {[1, 2, 3].map((n) => (
+              <SkeletonCard key={n} />
+            ))}
+          </div>
+        ) : isError ? (
+          <div role="alert" className="public-card p-6 mt-8">
+            The stack couldn’t load.{" "}
             <button
-              className="btn btn-sm btn-outline"
+              className="btn btn-sm btn-outline ml-2"
               onClick={() => refetch()}
             >
               Try again
             </button>
           </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {isPending
-              ? [1, 2, 3, 4].map((n) => <SkeletonCard key={n} />)
-              : visible.map((skill) => (
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3 }}
-                    key={skill._id}
-                    className="public-card rounded-xl p-5"
+        ) : skills.length ? (
+          <div className="stack-explorer">
+            <div
+              className="stack-categories"
+              aria-label="Technology categories"
+            >
+              {categories.map((item, index) => {
+                const CategoryIcon = categoryIcons[item] || Layers;
+                return (
+                  <button
+                    type="button"
+                    key={item}
+                    aria-pressed={item === currentCategory}
+                    onClick={() => {
+                      setCategory(item);
+                      setSelectedId(null);
+                    }}
+                    className={item === currentCategory ? "is-active" : ""}
                   >
-                    <Code2 size={23} className="text-primary mb-6" />
-                    <p className="text-xs text-base-content/40 mb-2">
-                      {skill.category}
-                    </p>
-                    <h3 className="font-bold">{skill.name}</h3>
-                    <div className="flex justify-between text-xs mt-5 mb-2 text-base-content/50">
-                      <span>Proficiency</span>
-                      <span>{skill.percentage}%</span>
-                    </div>
-                    <progress
-                      className="progress progress-primary w-full h-1"
-                      value={skill.percentage}
-                      max="100"
-                      aria-label={`${skill.name} proficiency`}
-                    />
-                  </motion.div>
+                    <span className="stack-category-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <CategoryIcon size={19} />
+                    <span className="flex-1 text-left">{item}</span>
+                    <small>
+                      {
+                        skills.filter(
+                          (skill) => (skill.category || "Other") === item,
+                        ).length
+                      }
+                    </small>
+                    <ArrowUpRight size={17} />
+                  </button>
+                );
+              })}
+              <div className="stack-total">
+                <span className="eyebrow">Always learning</span>
+                <p>
+                  {skills.length}
+                  <span>
+                    technologies
+                    <br />
+                    and counting.
+                  </span>
+                </p>
+              </div>
+            </div>
+            <div className="stack-workbench">
+              <div className="stack-workbench-top">
+                <span>
+                  <i /> STACK EXPLORER
+                </span>
+                <span>
+                  {currentCategory} / {String(visible.length).padStart(2, "0")}
+                </span>
+              </div>
+              <div className="stack-feature">
+                <div className="stack-orbit" aria-hidden="true">
+                  <span />
+                  <span />
+                  <Icon size={52} strokeWidth={1.1} />
+                </div>
+                <div className="min-w-0">
+                  <p className="eyebrow">In my toolkit</p>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.h3
+                      key={selected?._id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      {selected?.name}
+                    </motion.h3>
+                  </AnimatePresence>
+                  <p className="stack-proficiency">
+                    Proficiency{" "}
+                    <strong>
+                      {selected?.percentage ?? 0}
+                      <small>%</small>
+                    </strong>
+                  </p>
+                </div>
+              </div>
+              <div
+                className="stack-skills"
+                aria-label={`${currentCategory} technologies`}
+              >
+                {visible.map((skill) => (
+                  <button
+                    type="button"
+                    key={skill._id}
+                    onClick={() => setSelectedId(skill._id)}
+                    aria-pressed={selected?._id === skill._id}
+                    data-cursor="view"
+                  >
+                    <span className="stack-skill-monogram" aria-hidden="true">
+                      {skill.name.slice(0, 2)}
+                    </span>
+                    <span>{skill.name}</span>
+                    <ArrowUpRight size={16} />
+                  </button>
                 ))}
+              </div>
+              <div className="stack-workbench-bottom">
+                <span>Pick a technology to explore</span>
+                <span>Built to keep evolving ↗</span>
+              </div>
+            </div>
           </div>
-        )}
-        {!isPending && !isError && !visible.length && (
-          <p className="text-base-content/50 py-8">
+        ) : (
+          <p className="public-card rounded-lg p-8 mt-10 text-base-content/55">
             The toolkit is being updated. Check back soon.
           </p>
         )}

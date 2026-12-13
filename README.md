@@ -14,3 +14,15 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Interactive portfolio
+
+The homepage uses the React Bits Circular Carousel with saved projects, drag/swipe support, keyboard arrows, explicit previous/next and pause controls, and links to project detail pages. A single project and reduced-motion preferences use static cards. Empty portfolios do not display sample projects.
+
+Creative Edits opens with a React Bits Drift Wall, with a conventional grid available beside it. Tiles open the photo/video viewer and before/after comparison. Videos use thumbnails or local SVG previews until opened. The wall pauses on hover, when manually paused, outside the viewport, in hidden tabs, and while the viewer is open. Reduced-motion visitors get the static grid.
+
+The skills section is an interactive category/technology explorer. The public cursor uses lemon pointer artwork and contextual DRAG/VIEW indicators on fine mouse pointers; it retains native text and resize cursors, disables the decorative indicator for reduced motion and touch pointers, and does not mount on admin routes.
+
+React Bits source attribution, license, and portfolio modifications are documented in `src/components/reactbits/`. Both effects retain the black/lemon styling without gradient surfaces.
+
+Run interaction checks with `npm test`, lint with `npm run lint`, and build with `npm run build`.

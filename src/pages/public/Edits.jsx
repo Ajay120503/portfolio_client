@@ -1,5 +1,13 @@
+import { mediaPreview } from "../../lib/mediaPreview";
+import CreativeDriftWall from "../../components/ui/CreativeDriftWall";
+import { createPortal } from "react-dom";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
-import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  LayoutGroup,
+  useReducedMotion,
+} from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import {
   Heart,
@@ -20,6 +28,9 @@ import {
   Star,
   Volume2,
   VolumeX,
+  Pause,
+  LayoutGrid,
+  Layers,
 } from "lucide-react";
 
 import Navbar from "../../components/layout/Navbar";
@@ -47,7 +58,7 @@ const BeforeAfterSlider = ({ before, after }) => {
     if (!rect) return;
     const pct = Math.max(
       0,
-      Math.min(100, ((clientX - rect.left) / rect.width) * 100)
+      Math.min(100, ((clientX - rect.left) / rect.width) * 100),
     );
     setPos(pct);
   }, []);
@@ -92,12 +103,11 @@ const BeforeAfterSlider = ({ before, after }) => {
       />
       <div
         className="absolute inset-0 overflow-hidden"
-        style={{ width: `${pos}%` }}
+        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
       >
         <img
           src={before}
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ width: `${100 / (pos / 100)}%` }}
           alt="before"
         />
       </div>
@@ -111,6 +121,17 @@ const BeforeAfterSlider = ({ before, after }) => {
           <ChevronRight size={14} className="text-black" />
         </div>
       </div>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value={pos}
+        onChange={(event) => setPos(Number(event.target.value))}
+        onMouseDown={(event) => event.stopPropagation()}
+        onTouchStart={(event) => event.stopPropagation()}
+        aria-label="Compare before and after"
+        className="absolute bottom-4 left-4 z-20 range range-primary range-xs w-[calc(100%-2rem)]"
+      />
       <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-white text-xs font-bold tracking-wide shadow-sm">
         BEFORE
       </span>
@@ -122,12 +143,43 @@ const BeforeAfterSlider = ({ before, after }) => {
 };
 
 // ── Enhanced Lightbox with gestures and interactions ─────────────────────────
-const Lightbox = ({ items, startIndex, onClose, onLike, onView }) => {
+const Lightbox = ({ items, startIndex, onClose, onLike, onView, likedIds }) => {
   const [current, setCurrent] = useState(startIndex);
   const [likedLocal, setLikedLocal] = useState({});
   const [touchStart, setTouchStart] = useState(0);
   const countedRef = useRef(new Set());
+  const dialogRef = useRef(null);
   const item = items[current];
+  useEffect(() => {
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const root = dialogRef.current;
+    root.querySelector("button")?.focus();
+    const trap = (event) => {
+      if (event.key !== "Tab") return;
+      const elements = [
+        ...root.querySelectorAll(
+          "button:not(:disabled), a[href], input, video[controls]",
+        ),
+      ];
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    document.addEventListener("keydown", trap);
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener("keydown", trap);
+      if (previous?.isConnected) previous.focus();
+    };
+  }, []);
 
   useEffect(() => {
     const itemId = items[current]?._id;
@@ -149,9 +201,13 @@ const Lightbox = ({ items, startIndex, onClose, onLike, onView }) => {
   }, [items.length, onClose]);
 
   const handleLike = async (id) => {
-    if (likedLocal[id]) return;
+    if (likedLocal[id] || likedIds[id]) return;
     setLikedLocal((l) => ({ ...l, [id]: true }));
-    if (onLike) await onLike(id);
+    if (onLike) {
+      const saved = await onLike(id);
+      if (saved === false)
+        setLikedLocal((previous) => ({ ...previous, [id]: false }));
+    }
   };
 
   const handleTouchStart = (e) => setTouchStart(e.touches[0].clientX);
@@ -169,11 +225,16 @@ const Lightbox = ({ items, startIndex, onClose, onLike, onView }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="absolute inset-0 z-100 bg-black/95 backdrop-blur-xl flex items-center justify-center"
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Creative edit viewer"
+      className="fixed inset-0 z-100 bg-black/95 backdrop-blur-xl flex items-center justify-center"
       onClick={onClose}
     >
       <button
         onClick={onClose}
+        aria-label="Close creative edit viewer"
         className="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-all flex items-center justify-center backdrop-blur-sm"
       >
         <X size={22} className="text-white" />
@@ -185,6 +246,7 @@ const Lightbox = ({ items, startIndex, onClose, onLike, onView }) => {
             e.stopPropagation();
             setCurrent((c) => c - 1);
           }}
+          aria-label="Previous creative edit"
           className="absolute left-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition-all flex items-center justify-center backdrop-blur-sm"
         >
           <ChevronLeft size={24} className="text-white" />
@@ -196,6 +258,7 @@ const Lightbox = ({ items, startIndex, onClose, onLike, onView }) => {
             e.stopPropagation();
             setCurrent((c) => c + 1);
           }}
+          aria-label="Next creative edit"
           className="absolute right-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition-all flex items-center justify-center backdrop-blur-sm"
         >
           <ChevronRight size={24} className="text-white" />
@@ -261,15 +324,21 @@ const Lightbox = ({ items, startIndex, onClose, onLike, onView }) => {
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => handleLike(item._id)}
+              aria-label={`Like ${item.title}`}
+              disabled={likedLocal[item._id] || likedIds[item._id]}
               className={`flex items-center gap-1.5 text-sm font-semibold transition-colors ${
-                likedLocal[item._id]
+                likedLocal[item._id] || likedIds[item._id]
                   ? "text-primary"
                   : "text-white/50 hover:text-primary"
               }`}
             >
               <Heart
                 size={18}
-                className={likedLocal[item._id] ? "fill-primary" : ""}
+                className={
+                  likedLocal[item._id] || likedIds[item._id]
+                    ? "fill-primary"
+                    : ""
+                }
               />
               {item.likes + (likedLocal[item._id] ? 1 : 0)}
             </motion.button>
@@ -323,151 +392,68 @@ const Lightbox = ({ items, startIndex, onClose, onLike, onView }) => {
   );
 };
 
-// ── Enhanced Edit Card with hover video preview & inline like ─────────────────
+// A static grid keeps every edit reachable with a keyboard or reduced motion.
 const EditCard = ({ item, index, onClick, onLike, isLikedByUser }) => {
   const isVideo = item.mediaType === "video";
-  const isBeforeAfter = item.category === "before-after";
-  const [isHovering, setIsHovering] = useState(false);
-  const videoRef = useRef(null);
-  const [isMuted, setIsMuted] = useState(true);
-
-  useEffect(() => {
-    if (isVideo && videoRef.current && isHovering) {
-      videoRef.current.play().catch(() => {});
-      videoRef.current.muted = isMuted;
-    } else if (isVideo && videoRef.current && !isHovering) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
-  }, [isHovering, isVideo, isMuted]);
-
-  const handleLikeClick = (e) => {
-    e.stopPropagation();
-    if (!isLikedByUser) onLike(item._id);
-  };
-
-  const handleVideoMute = (e) => {
-    e.stopPropagation();
-    setIsMuted(!isMuted);
-    if (videoRef.current) videoRef.current.muted = !isMuted;
-  };
-
+  const preview =
+    item.media?.thumbnail ||
+    item.afterImage?.url ||
+    (!isVideo && item.media?.url) ||
+    mediaPreview(item.title, isVideo ? "PLAY VIDEO" : "CREATIVE EDIT");
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: (index % 8) * 0.05 }}
-      className="group relative cursor-pointer"
-      onClick={() => onClick(index)}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
+      viewport={{ once: true }}
+      transition={{ duration: 0.3 }}
+      className="creative-grid-card"
     >
-      <div className="relative overflow-hidden rounded-2xl bg-base-200 shadow-lg hover:shadow-2xl transition-shadow duration-500">
-        {isVideo ? (
-          <div className="aspect-video relative">
-            <video
-              ref={videoRef}
-              src={item.media.url}
-              poster={item.media.thumbnail}
-              className="w-full h-full object-cover"
-              loop
-              muted={isMuted}
-              playsInline
-            />
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-all duration-300" />
-            <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button
-                onClick={handleVideoMute}
-                className="w-7 h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white"
-              >
-                {isMuted ? <VolumeX size={12} /> : <Volume2 size={12} />}
-              </button>
-            </div>
-          </div>
-        ) : isBeforeAfter ? (
-          <div className="aspect-video relative">
-            <img
-              src={item.afterImage?.url || item.media.url}
-              className="w-full h-full object-cover"
-              alt={item.title}
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-all duration-300" />
-          </div>
-        ) : (
-          <div className="relative overflow-hidden">
-            <img
-              src={item.media.url}
-              className="w-full object-cover transition-transform duration-700 group-hover:scale-110"
-              alt={item.title}
-              style={{
-                aspectRatio:
-                  index % 3 === 0 ? "3/4" : index % 5 === 0 ? "1/1" : "4/3",
-              }}
-              loading="lazy"
-            />
-          </div>
+      <button
+        type="button"
+        onClick={() => onClick(index)}
+        aria-label={`View ${item.title}`}
+        data-cursor="view"
+        className="creative-grid-preview"
+      >
+        <img
+          src={preview}
+          alt={item.title}
+          loading="lazy"
+          decoding="async"
+          onError={(event) => {
+            event.currentTarget.src = mediaPreview(item.title);
+          }}
+        />
+        {isVideo && (
+          <span className="creative-grid-play">
+            <Play size={22} />
+          </span>
         )}
-
-        {/* Overlay on hover */}
-        <div className="absolute inset-0 bg-primary/10    opacity-0 group-hover:opacity-100 transition-all duration-500">
-          <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-            <p className="text-white font-bold text-base line-clamp-1">
-              {item.title}
-            </p>
-            <div className="flex items-center justify-between mt-2">
-              <div className="flex items-center gap-3">
-                <span className="text-white/70 text-xs flex items-center gap-1">
-                  <Eye size={12} /> {item.views}
-                </span>
-                <motion.button
-                  whileTap={{ scale: 0.85 }}
-                  onClick={handleLikeClick}
-                  className={`flex items-center gap-1 text-xs font-semibold transition-colors ${
-                    isLikedByUser
-                      ? "text-primary"
-                      : "text-white/70 hover:text-primary"
-                  }`}
-                >
-                  <Heart
-                    size={12}
-                    className={isLikedByUser ? "fill-primary" : ""}
-                  />
-                  {item.likes + (isLikedByUser ? 1 : 0)}
-                </motion.button>
-              </div>
-              <div className="w-7 h-7 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
-                <Maximize2 size={14} className="text-white" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Badges */}
         {item.isFeatured && (
-          <div className="absolute top-3 left-3">
-            <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10   text-black text-xs font-bold shadow-lg">
-              <Sparkles size={12} /> Featured
-            </span>
-          </div>
+          <span className="creative-grid-featured">Featured ↗</span>
         )}
-        {isVideo && !isBeforeAfter && (
-          <div className="absolute top-3 right-3">
-            <div className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center">
-              <Play size={14} className="text-white ml-0.5" />
-            </div>
-          </div>
-        )}
-        {isBeforeAfter && (
-          <div className="absolute top-3 left-3">
-            <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-white text-xs font-bold shadow-md">
-              BEFORE/AFTER
-            </span>
-          </div>
-        )}
+      </button>
+      <div className="creative-grid-caption">
+        <div>
+          <p className="eyebrow">
+            {CATEGORY_LABELS[item.category] || "Creative edit"}
+          </p>
+          <h3>
+            <button onClick={() => onClick(index)}>{item.title}</button>
+          </h3>
+        </div>
+        <button
+          className="creative-grid-like"
+          aria-label={`Like ${item.title}`}
+          disabled={isLikedByUser}
+          aria-pressed={!!isLikedByUser}
+          onClick={() => onLike(item._id)}
+        >
+          <Heart size={16} className={isLikedByUser ? "fill-primary" : ""} />
+          {item.likes || 0}
+        </button>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 
@@ -479,6 +465,11 @@ export const EditsSection = ({ showHero = true }) => {
   const [activeCategory, setActiveCategory] = useState("all");
   const [orderType, setOrderType] = useState("default");
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [viewMode, setViewMode] = useState("wall");
+  const [wallPaused, setWallPaused] = useState(false);
+  const [viewerItems, setViewerItems] = useState([]);
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     setLightboxIndex(null); // close lightbox on category/sort change
@@ -496,26 +487,42 @@ export const EditsSection = ({ showHero = true }) => {
     setLikedMap((prev) => ({ ...prev, [id]: true }));
     setLocalEdits((prev) =>
       prev.map((item) =>
-        item._id === id ? { ...item, likes: item.likes + 1 } : item
-      )
+        item._id === id ? { ...item, likes: item.likes + 1 } : item,
+      ),
     );
     try {
       await editsAPI.like(id);
+      return true;
     } catch (error) {
+      setLikedMap((prev) => ({ ...prev, [id]: false }));
+      setLocalEdits((prev) =>
+        prev.map((item) =>
+          item._id === id
+            ? { ...item, likes: Math.max(0, item.likes - 1) }
+            : item,
+        ),
+      );
       console.error("Like failed", error);
+      return false;
     }
   };
 
-  // Inside EditsSection component
   const handleView = useCallback(async (id) => {
-    // Only update if not already counted in current session
-    setLocalEdits((prev) =>
-      prev.map((item) =>
-        item._id === id ? { ...item, views: item.views + 1 } : item
-      )
-    );
-    // Optional: call API (be careful to not double-call)
-    if (editsAPI.incrementView) await editsAPI.incrementView(id);
+    try {
+      const { data } = await editsAPI.getById(id);
+      setLocalEdits((prev) =>
+        prev.map((item) =>
+          item._id === id ? { ...item, views: data.data.views } : item,
+        ),
+      );
+      setViewerItems((prev) =>
+        prev.map((item) =>
+          item._id === id ? { ...item, views: data.data.views } : item,
+        ),
+      );
+    } catch (error) {
+      console.error("Could not record this view", error);
+    }
   }, []);
 
   // Filter and sort logic
@@ -534,9 +541,14 @@ export const EditsSection = ({ showHero = true }) => {
     return filtered;
   }, [localEdits, activeCategory, orderType]);
 
+  const openLightbox = (index) => {
+    setViewerItems(filteredEdits);
+    setLightboxIndex(index);
+  };
+
   const categories = useMemo(
     () => ["all", ...new Set(localEdits.map((e) => e.category))],
-    [localEdits]
+    [localEdits],
   );
 
   if (isLoading) {
@@ -667,6 +679,50 @@ export const EditsSection = ({ showHero = true }) => {
           </div>
         </div>
 
+        {filteredEdits.length > 0 && (
+          <div className="creative-gallery-toolbar">
+            <div>
+              <p className="eyebrow">The creative playground</p>
+              <p>
+                {reduced
+                  ? "Motion reduced. Explore each piece at your pace."
+                  : "A moving collection. Hover to pause, click to explore."}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                className={`btn btn-sm ${viewMode === "wall" && !reduced ? "btn-primary" : "btn-outline"}`}
+                disabled={!!reduced}
+                aria-pressed={viewMode === "wall" && !reduced}
+                onClick={() => setViewMode("wall")}
+              >
+                <Layers size={15} />
+                Drift wall
+              </button>
+              <button
+                className={`btn btn-sm ${viewMode === "grid" || reduced ? "btn-primary" : "btn-outline"}`}
+                aria-pressed={viewMode === "grid" || !!reduced}
+                onClick={() => setViewMode("grid")}
+              >
+                <LayoutGrid size={15} />
+                Browse grid
+              </button>
+              {viewMode === "wall" && !reduced && (
+                <button
+                  className="btn btn-sm btn-outline"
+                  aria-label={
+                    wallPaused ? "Play drift wall" : "Pause drift wall"
+                  }
+                  aria-pressed={wallPaused}
+                  onClick={() => setWallPaused(!wallPaused)}
+                >
+                  {wallPaused ? <Play size={15} /> : <Pause size={15} />}
+                  {wallPaused ? "Play" : "Pause"}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
         {filteredEdits.length === 0 ? (
           <div className="text-center py-24">
             <Camera size={56} className="mx-auto text-base-content/20 mb-4" />
@@ -674,6 +730,12 @@ export const EditsSection = ({ showHero = true }) => {
               No edits in this category yet.
             </p>
           </div>
+        ) : viewMode === "wall" && !reduced ? (
+          <CreativeDriftWall
+            items={filteredEdits}
+            onSelect={openLightbox}
+            paused={wallPaused || lightboxIndex !== null}
+          />
         ) : (
           <LayoutGroup>
             <motion.div
@@ -685,7 +747,7 @@ export const EditsSection = ({ showHero = true }) => {
                   <EditCard
                     item={item}
                     index={i}
-                    onClick={(idx) => setLightboxIndex(idx)}
+                    onClick={openLightbox}
                     onLike={handleLike}
                     isLikedByUser={likedMap[item._id]}
                   />
@@ -696,17 +758,20 @@ export const EditsSection = ({ showHero = true }) => {
         )}
       </div>
 
-      <AnimatePresence>
-        {lightboxIndex !== null && (
-          <Lightbox
-            items={filteredEdits}
-            startIndex={lightboxIndex}
-            onClose={() => setLightboxIndex(null)}
-            onLike={handleLike}
-            onView={handleView}
-          />
+      {lightboxIndex !== null &&
+        createPortal(
+          <AnimatePresence>
+            <Lightbox
+              items={viewerItems}
+              startIndex={lightboxIndex}
+              onClose={closeLightbox}
+              onLike={handleLike}
+              likedIds={likedMap}
+              onView={handleView}
+            />
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </section>
   );
 };

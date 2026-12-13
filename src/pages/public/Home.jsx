@@ -1,3 +1,4 @@
+import ProjectCarousel from "../../components/ui/ProjectCarousel";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -28,7 +29,7 @@ const reveal = {
   transition: { duration: 0.45 },
 };
 function SelectedWork() {
-  const { data, isPending, isError, refetch } = useProjects({ limit: 3 });
+  const { data, isPending, isError, refetch } = useProjects({ limit: 8 });
   const projects = data?.data || [];
   return (
     <section id="selected-work" className="public-section">
@@ -54,63 +55,16 @@ function SelectedWork() {
               Try again
             </button>
           </div>
-        ) : (
+        ) : isPending ? (
           <div className="grid md:grid-cols-3 gap-6">
-            {isPending
-              ? [1, 2, 3].map((n) => <SkeletonCard key={n} />)
-              : projects.map((project, index) => (
-                  <motion.article
-                    {...reveal}
-                    key={project._id}
-                    className="work-card public-card-hover"
-                  >
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      aria-label={`View ${project.title}`}
-                    >
-                      {project.coverImage?.url ? (
-                        <img
-                          src={project.coverImage.url}
-                          alt={project.title}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : (
-                        <div className="work-placeholder">
-                          <Code2 size={72} strokeWidth={1} />
-                        </div>
-                      )}
-                      <div className="p-6">
-                        <div className="flex justify-between text-xs text-base-content/45 mb-4">
-                          <span>{project.category || "Digital project"}</span>
-                          <span>0{index + 1}</span>
-                        </div>
-                        <h3 className="font-bold text-xl flex items-start justify-between gap-2">
-                          {project.title}
-                          <ArrowUpRight
-                            className="text-primary shrink-0"
-                            size={20}
-                          />
-                        </h3>
-                        <p className="line-clamp-2 text-sm text-base-content/55 mt-3">
-                          {project.description}
-                        </p>
-                        <div className="flex flex-wrap gap-2 mt-5">
-                          {project.technologies?.slice(0, 3).map((tech) => (
-                            <span
-                              key={tech}
-                              className="border border-base-300 rounded-full px-3 py-1 text-xs"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </Link>
-                  </motion.article>
-                ))}
+            {[1, 2, 3].map((n) => (
+              <SkeletonCard key={n} />
+            ))}
           </div>
+        ) : (
+          <ProjectCarousel projects={projects} />
         )}
+
         {!isPending && !isError && projects.length === 0 && (
           <p className="border border-base-300 rounded-lg p-8 text-base-content/55">
             New work is on the way. Let’s talk about what we could create
