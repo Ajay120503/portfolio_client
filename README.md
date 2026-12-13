@@ -55,3 +55,9 @@ The About page uses an editorial profile spread: a typographic chapter heading, 
 ### Consistent page headings
 
 Public page titles share the Projects typography, kicker, accent, description, and responsive spacing through `PublicSectionHeading`, including About, Home, article and project details. Admin routes share `AdminPageHeading`, using the Overview typography and a static title with a lemon full stop. Toolbar actions stay in a wrapping `admin-page-header` so titles and actions remain readable on narrow screens.
+
+### Contact, feedback, and long-form reading
+
+Contact pairs a project invitation with a numbered brief, suggested subjects, accessible validation, a stable submit button, and inline delivery feedback. Failed submissions retain the draft; only successful delivery clears it. Availability and social links use saved profile data. Testimonials use a lead quote and signed feedback wall, omitting hidden records and missing ratings.
+
+Article and project detail pages share loading/retry states, working share/copy controls, original-image galleries, and readable long-form typography. A heading index is generated from rendered sanitized HTML or Markdown. Project pages include stored case-study links, tools, and a chapter directory only when those sections have content. Edit descriptions also support sanitized rich text. All layouts retain the single black/lemon theme and stack on narrow screens.

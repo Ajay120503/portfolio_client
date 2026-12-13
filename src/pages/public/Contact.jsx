@@ -1,52 +1,48 @@
-import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
-import { motion } from "framer-motion";
+import { useState } from "react";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-
 import {
+  ArrowUpRight,
+  Send,
   Github,
   Linkedin,
   Twitter,
   Instagram,
   Youtube,
   Globe,
-  Send,
-  Mail,
-  MessageSquare,
-  ShieldCheck,
-  Clock3,
+  Check,
 } from "lucide-react";
-
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-
-import toast from "react-hot-toast";
-
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
-
+import PublicSectionHeading from "../../components/ui/PublicSectionHeading";
+import SectionReveal from "../../components/ui/SectionReveal";
+import AsyncButton from "../../components/ui/AsyncButton";
 import { useProfile, useSettings } from "../../hooks/usePortfolioData";
-
 import { contactAPI } from "../../api";
-
 const schema = z.object({
-  name: z.string().trim().max(100).min(2, "Name must be at least 2 characters"),
-
-  email: z.string().trim().max(254).email("Invalid email address"),
-
+  name: z
+    .string()
+    .trim()
+    .min(2, "Please enter at least 2 characters.")
+    .max(100),
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid email address.")
+    .max(254),
   subject: z
     .string()
     .trim()
-    .max(200)
-    .min(3, "Subject must be at least 3 characters"),
-
+    .min(3, "Give your message a short subject.")
+    .max(200),
   message: z
     .string()
     .trim()
-    .max(5000)
-    .min(10, "Message must be at least 10 characters"),
+    .min(10, "Please share at least 10 characters about your idea.")
+    .max(5000),
 });
-
 const socialIcons = {
   github: Github,
   linkedin: Linkedin,
@@ -55,348 +51,268 @@ const socialIcons = {
   youtube: Youtube,
   website: Globe,
 };
-
-const Contact = () => {
+export default function Contact() {
   const { data: profile } = useProfile();
   const { data: settings } = useSettings();
-
+  const [result, setResult] = useState(null);
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(schema),
+    defaultValues: { name: "", email: "", subject: "", message: "" },
   });
-
+  const subject = watch("subject");
+  const message = watch("message");
+  const socialLinks = Object.entries(profile?.socialLinks || {}).filter(
+    ([platform, url]) => socialIcons[platform] && /^https?:\/\//i.test(url),
+  );
   const onSubmit = async (data) => {
+    setResult(null);
     try {
       await contactAPI.submit(data);
-
-      toast.success("Message sent successfully! I'll get back to you soon.");
-
       reset();
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message ||
-          "Failed to send message. Please try again.",
-      );
+      setResult({
+        success: true,
+        text: "Your message is on its way. Thank you for sharing your idea — I’ll reply using the email you provided.",
+      });
+    } catch {
+      setResult({
+        success: false,
+        text: "Your message couldn’t be sent. Your draft is still here. Please try again.",
+      });
     }
   };
-
-  const socialLinks = profile?.socialLinks
-    ? Object.entries(profile.socialLinks).filter(([, url]) => url)
-    : [];
-
+  const field = (name, label, number, placeholder, type = "text") => (
+    <div className={`brief-field brief-field--${name}`}>
+      <label htmlFor={`contact-${name}`}>
+        <span>{number}</span>
+        {label}
+      </label>
+      <input
+        id={`contact-${name}`}
+        {...register(name)}
+        type={type}
+        autoComplete={
+          name === "name" ? "name" : name === "email" ? "email" : "off"
+        }
+        maxLength={name === "email" ? 254 : name === "name" ? 100 : 200}
+        placeholder={placeholder}
+        aria-invalid={!!errors[name]}
+        aria-describedby={errors[name] ? `contact-${name}-error` : undefined}
+      />
+      {errors[name] && (
+        <p id={`contact-${name}-error`} className="brief-error" role="alert">
+          {errors[name].message}
+        </p>
+      )}
+    </div>
+  );
   return (
     <HelmetProvider>
       <Helmet>
         <title>Contact | {settings?.siteTitle || "Portfolio"}</title>
       </Helmet>
-
-      <div className="public-page min-h-screen text-base-content overflow-hidden">
+      <div className="public-page min-h-screen">
         <Navbar />
-
-        {/* HERO SECTION */}
-        <section className="public-hero relative pt-10 pb-12 sm:pb-16 md:pb-20 px-4 sm:px-6 lg:px-8">
-          <div className="relative max-w-7xl mx-auto">
-            {/* HEADER */}
-            <motion.div
-              initial={{ opacity: 0, y: 35 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="public-page-heading"
-            >
-              <PublicSectionHeading
-                as="h1"
-                kicker="Get in touch"
-                title="A good idea"
-                accent="starts here."
-                description="Have a project idea, collaboration opportunity, or just want to say hello? I’d love to hear from you."
-              />
-            </motion.div>
-
-            {/* MAIN GRID */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-start">
-              {/* LEFT SIDE */}
-              <motion.div
-                initial={{ opacity: 0, x: -35 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
-                className="space-y-8"
-              >
-                {/* INFO CARD */}
-                <div className="public-card rounded-4xl">
-                  <div className="card-body p-8">
-                    <h2 className="text-3xl font-bold mb-4">Let’s Talk 👋</h2>
-
-                    <p className="text-base-content/70 leading-relaxed mb-8">
-                      I’m always open to discussing new opportunities, freelance
-                      projects, innovative ideas, or partnerships in web
-                      development and cybersecurity.
+        <main id="main-content" className="public-section">
+          <div className="public-container">
+            <PublicSectionHeading
+              as="h1"
+              kicker="Get in touch"
+              title="A good idea"
+              accent="starts here."
+              description="A project, a collaboration, or a simple hello. Tell me what you’re thinking."
+            />
+            <div className="contact-studio">
+              <SectionReveal className="contact-intro">
+                <div className="contact-invitation">
+                  <p className="eyebrow">An open conversation / 01</p>
+                  <ArrowUpRight
+                    className="contact-invitation-arrow"
+                    strokeWidth={1}
+                    aria-hidden="true"
+                  />
+                  <h2>
+                    Big idea.
+                    <br />
+                    Small first step.
+                  </h2>
+                  <p>
+                    Start with what you know. The goal, the challenge, or the
+                    thing you wish existed.
+                  </p>
+                  {profile?.isAvailableForWork === true && (
+                    <p className="contact-availability">
+                      <span />
+                      <span>
+                        {profile.availabilityText ||
+                          "Available for new projects"}
+                      </span>
                     </p>
-
-                    {/* QUICK INFO */}
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-4 p-4 rounded-2xl bg-base-100 public-card">
-                        <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-                          <Mail size={22} />
-                        </div>
-
-                        <div>
-                          <p className="text-sm text-base-content/65">
-                            Email Response
-                          </p>
-
-                          <p className="font-semibold">Within 24 Hours</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-4 p-4 rounded-2xl bg-base-100 public-card">
-                        <div className="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary">
-                          <ShieldCheck size={22} />
-                        </div>
-
-                        <div>
-                          <p className="text-sm text-base-content/65">
-                            Secure Communication
-                          </p>
-
-                          <p className="font-semibold">
-                            Your data stays private
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-4 p-4 rounded-2xl bg-base-100 public-card">
-                        <div className="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center text-accent">
-                          <Clock3 size={22} />
-                        </div>
-
-                        <div>
-                          <p className="text-sm text-base-content/65">
-                            Availability
-                          </p>
-
-                          <p className="font-semibold">Open for Projects</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  )}
                 </div>
-
-                {/* SOCIAL LINKS */}
-                <div className="public-card rounded-4xl">
-                  <div className="card-body p-8">
-                    <h3 className="text-2xl font-bold mb-6">Connect With Me</h3>
-
-                    <div className="space-y-4">
-                      {socialLinks.map(([platform, url]) => {
-                        const Icon = socialIcons[platform];
-
-                        if (!Icon) return null;
-
-                        return (
-                          <motion.a
-                            key={platform}
-                            href={url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-4 p-4 rounded-2xl public-card bg-base-100"
-                          >
-                            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-                              <Icon size={22} />
-                            </div>
-
-                            <div className="flex-1 overflow-hidden">
-                              <p className="font-semibold capitalize">
-                                {platform}
-                              </p>
-
-                              <p className="text-sm text-base-content/65 truncate">
-                                {url}
-                              </p>
-                            </div>
-                          </motion.a>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* CONTACT FORM */}
-              <motion.div
-                initial={{ opacity: 0, x: 35 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                <div className="public-card rounded-4xl">
-                  <div className="card-body p-8 sm:p-10">
-                    <div className="flex items-center gap-3 mb-8">
-                      <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-                        <MessageSquare size={28} />
-                      </div>
-
+                <div className="contact-guide">
+                  <p className="eyebrow">A helpful starting point</p>
+                  <ol>
+                    <li>
+                      <span>01</span>
                       <div>
-                        <h2 className="text-3xl font-bold">Send Message</h2>
-
-                        <p className="text-base-content/65">
-                          Fill the form below
-                        </p>
+                        <h3>The idea</h3>
+                        <p>What would you like to create or improve?</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span>02</span>
+                      <div>
+                        <h3>The context</h3>
+                        <p>Share your audience, timeline, or a reference.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span>03</span>
+                      <div>
+                        <h3>The conversation</h3>
+                        <p>We can work through the next steps together.</p>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+                {!!socialLinks.length && (
+                  <nav className="contact-socials" aria-label="Social profiles">
+                    <p className="eyebrow">Elsewhere on the internet</p>
+                    {socialLinks.map(([platform, url]) => {
+                      const Icon = socialIcons[platform];
+                      return (
+                        <a
+                          key={platform}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <Icon size={18} />
+                          <span>{platform}</span>
+                          <ArrowUpRight size={17} />
+                        </a>
+                      );
+                    })}
+                  </nav>
+                )}
+              </SectionReveal>
+              <SectionReveal className="contact-brief">
+                <div className="brief-heading">
+                  <div>
+                    <p className="eyebrow">Your project brief / 02</p>
+                    <h2>Let’s hear it.</h2>
+                  </div>
+                  <span aria-hidden="true">↗</span>
+                </div>
+                <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                  <fieldset disabled={isSubmitting}>
+                    <legend className="sr-only">Tell me about your idea</legend>
+                    <div className="brief-identity">
+                      {field(
+                        "name",
+                        "Your name",
+                        "01",
+                        "How should I call you?",
+                      )}
+                      {field(
+                        "email",
+                        "Email address",
+                        "02",
+                        "you@example.com",
+                        "email",
+                      )}
+                    </div>
+                    {field(
+                      "subject",
+                      "What’s on your mind?",
+                      "03",
+                      "Give your idea a name",
+                    )}
+                    <div
+                      className="brief-topics"
+                      aria-label="Suggested subjects"
+                    >
+                      {[
+                        "A new project",
+                        "A creative collaboration",
+                        "Just saying hello",
+                      ].map((topic) => (
+                        <button
+                          key={topic}
+                          type="button"
+                          aria-pressed={subject === topic}
+                          onClick={() =>
+                            setValue("subject", topic, {
+                              shouldValidate: !!errors.subject,
+                            })
+                          }
+                        >
+                          {topic}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="brief-field">
+                      <label htmlFor="contact-message">
+                        <span>04</span>A little more about it
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        {...register("message")}
+                        rows={7}
+                        maxLength={5000}
+                        placeholder="The idea, the audience, the ambition…"
+                        aria-invalid={!!errors.message}
+                        aria-describedby={`contact-message-count${errors.message ? " contact-message-error" : ""}`}
+                      />
+                      <div className="brief-message-bottom">
+                        {errors.message && (
+                          <p
+                            id="contact-message-error"
+                            className="brief-error"
+                            role="alert"
+                          >
+                            {errors.message.message}
+                          </p>
+                        )}
+                        <span id="contact-message-count">
+                          {message.length} / 5,000
+                        </span>
                       </div>
                     </div>
-
-                    <form
-                      onSubmit={handleSubmit(onSubmit)}
-                      className="space-y-6"
+                    <AsyncButton
+                      type="submit"
+                      busy={isSubmitting}
+                      busyLabel="Sending your message…"
+                      icon={<Send size={18} />}
+                      className="btn-primary brief-submit"
                     >
-                      {/* NAME + EMAIL */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div className="form-control">
-                          <label className="label">
-                            <span className="label-text font-medium">
-                              Your Name
-                            </span>
-                          </label>
-
-                          <input
-                            {...register("name")}
-                            type="text"
-                            placeholder="John Doe"
-                            className={`input input-bordered public-input h-14 w-full ${
-                              errors.name
-                                ? "input-error"
-                                : "focus:border-primary"
-                            }`}
-                          />
-
-                          {errors.name && (
-                            <label className="label">
-                              <span className="label-text-alt text-error">
-                                {errors.name.message}
-                              </span>
-                            </label>
-                          )}
-                        </div>
-
-                        <div className="form-control">
-                          <label className="label">
-                            <span className="label-text font-medium">
-                              Email Address
-                            </span>
-                          </label>
-
-                          <input
-                            {...register("email")}
-                            type="email"
-                            placeholder="john@example.com"
-                            className={`input input-bordered public-input h-14 w-full ${
-                              errors.email
-                                ? "input-error"
-                                : "focus:border-primary"
-                            }`}
-                          />
-
-                          {errors.email && (
-                            <label className="label">
-                              <span className="label-text-alt text-error">
-                                {errors.email.message}
-                              </span>
-                            </label>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* SUBJECT */}
-                      <div className="form-control">
-                        <label className="label">
-                          <span className="label-text font-medium">
-                            Subject
-                          </span>
-                        </label>
-
-                        <input
-                          {...register("subject")}
-                          type="text"
-                          placeholder="Project Discussion"
-                          className={`input input-bordered public-input h-14 w-full ${
-                            errors.subject
-                              ? "input-error"
-                              : "focus:border-primary"
-                          }`}
-                        />
-
-                        {errors.subject && (
-                          <label className="label">
-                            <span className="label-text-alt text-error">
-                              {errors.subject.message}
-                            </span>
-                          </label>
-                        )}
-                      </div>
-
-                      {/* MESSAGE */}
-                      <div className="form-control">
-                        <label className="label">
-                          <span className="label-text font-medium">
-                            Message
-                          </span>
-                        </label>
-
-                        <textarea
-                          {...register("message")}
-                          rows={7}
-                          placeholder="Tell me about your project..."
-                          className={`textarea textarea-bordered public-input w-full ${
-                            errors.message
-                              ? "textarea-error"
-                              : "focus:border-primary"
-                          }`}
-                        />
-
-                        {errors.message && (
-                          <label className="label">
-                            <span className="label-text-alt text-error">
-                              {errors.message.message}
-                            </span>
-                          </label>
-                        )}
-                      </div>
-
-                      {/* SUBMIT BUTTON */}
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="btn btn-primary w-full h-14 rounded-2xl text-base font-semibold border-none shadow-xl hover:scale-[1.01] transition-all duration-300"
-                        style={{
-                          background: "var(--color-primary)",
-                        }}
-                      >
-                        {isSubmitting ? (
-                          <>
-                            <span className="loading loading-spinner loading-sm"></span>
-                            Sending Message...
-                          </>
-                        ) : (
-                          <>
-                            <Send size={20} />
-                            Send Message
-                          </>
-                        )}
-                      </button>
-                    </form>
-                  </div>
-                </div>
-              </motion.div>
+                      Send your message
+                      <ArrowUpRight size={18} />
+                    </AsyncButton>
+                  </fieldset>
+                  {result && (
+                    <div
+                      className={`brief-result ${result.success ? "brief-result--success" : ""}`}
+                      role={result.success ? "status" : "alert"}
+                    >
+                      {result.success && <Check size={20} />}
+                      <p>{result.text}</p>
+                    </div>
+                  )}
+                </form>
+              </SectionReveal>
             </div>
           </div>
-        </section>
-
+        </main>
         <Footer />
       </div>
     </HelmetProvider>
   );
-};
-
-export default Contact;
+}

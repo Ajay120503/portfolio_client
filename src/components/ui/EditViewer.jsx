@@ -1,3 +1,4 @@
+import RichContent from "./RichContent";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -271,7 +272,9 @@ export default function EditViewer({
           {item.description && (
             <section className="edit-viewer-description">
               <h3>Behind the edit</h3>
-              <p>{item.description}</p>
+              <div className="edit-story-content">
+                <RichContent content={item.description} />
+              </div>
             </section>
           )}
           {!!item.tools?.length && (
