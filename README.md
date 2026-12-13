@@ -47,3 +47,7 @@ The homepage idea room provides Sketch/Shape/Share previews alongside the portra
 Services use Accordion Gallery with a single selected service summary and optional full-description disclosure. Catalogues larger than four services reuse the accordion for subsequent groups. Every feature and description remains available. Mobile service cards occupy the full page width and use swipe/previous/next navigation.
 
 Education uses Depth Carousel for multiple records on desktop, with real text content and an optional description disclosure. Mobile and reduced-motion views show one full-width record at a time, with no 3D scaling or side previews. The three catalogue sections use the same native ContentPager for touch navigation, and mobile galleries extend to the viewport edges while keeping readable internal padding.
+
+### About page identity dossier
+
+The About page uses an editorial profile spread: a typographic chapter heading, a portrait identity card, formatted biography, compact linked personal details, and a highlights strip populated from the existing About/Profile records. Personal notes cycle through saved fun facts with explicit previous/next controls. Empty optional groups are omitted. Availability appears only when enabled, and the résumé action is shown only when a stored résumé URL exists. The desktop portrait stays beside the story; mobile layouts stack into a full-width portrait and single-column details. No new data fields or animation dependencies are required.
